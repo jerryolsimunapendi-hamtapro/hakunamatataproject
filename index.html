@@ -97,10 +97,13 @@
 
   <!-- ADMIN FLOATING LIVE TEXT EDITOR BAR -->
   <div id="adminEditorBar" class="admin-only fixed bottom-5 left-5 z-50 bg-forest-950/95 text-white px-4 py-3 rounded-2xl shadow-2xl border border-sun-400/50 backdrop-blur-md flex flex-wrap items-center gap-2.5 text-xs">
-    <span class="font-extrabold text-sun-400">✏️ Mode Edit Teks Aktif</span>
-    <span class="hidden sm:inline text-white/75">Klik tulisan mana saja di layar untuk menyunting</span>
+    <span class="font-extrabold text-sun-400">✏️ Mode Admin</span>
+    <span id="cloudStatusBadge" class="px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-bold text-white">☁️ Cek Cloud...</span>
+    <button type="button" onclick="forceSyncAllToCloud()" class="px-3.5 py-1.5 rounded-full bg-ocean-600 text-white font-extrabold hover:bg-ocean-500 transition">
+      ☁️ Kirim Semua Foto &amp; Data ke Cloud
+    </button>
     <button type="button" onclick="saveAllEditedTexts()" class="px-3.5 py-1.5 rounded-full bg-sun-500 text-forest-950 font-extrabold hover:bg-sun-400 transition">
-      💾 Simpan Teks ke Cloud
+      💾 Simpan Teks
     </button>
     <button type="button" onclick="resetEditedTexts()" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold transition" title="Kembalikan tulisan bawaan awal">
       ↺ Reset Teks
@@ -1746,35 +1749,8 @@
         localStorage.setItem('hm_impact_cleanup', JSON.stringify(cleanupImpactsList));
       }
       if (Array.isArray(payload.cityImpacts)) {
-        cityImpactsList = payload.cityImpacts;
-        localStorage.setItem('hm_impact_cities', JSON.stringify(cityImpactsList));
-      }
-      if (payload.canvaUrl) {
-        localStorage.setItem('hm_canva_bulletin_url', payload.canvaUrl);
-      }
-      if (payload.customLogo) {
-        localStorage.setItem('hm_custom_logo', payload.customLogo);
-        applyCustomLogo(payload.customLogo);
-      }
-      if (payload.dashboardCover) {
-        localStorage.setItem('hm_dashboard_cover', payload.dashboardCover);
-        const coverEl = document.getElementById('dashboardCoverImg');
-        if (coverEl) coverEl.src = payload.dashboardCover;
-      }
-
-      applyCanvaLink();
-      renderGallery();
-      renderChildren();
-      renderExpenses();
-      renderDonors();
-      renderNews();
-      renderTeam();
-      renderSubscribers();
-      renderImpactMetrics();
-      applySavedCustomTexts();
-    }
-
-    async function pushStateToCloud() {
+    async function pushStateToCloud(manualTrigger = false) {
+      const statusBadge = document.getElementById('cloudStatusBadge');
       try {
         const res = await fetch(`${SUPABASE_URL}/rest/v1/site_state?on_conflict=id`, {
           method: 'POST',
@@ -1790,20 +1766,37 @@
             updated_at: new Date().toISOString()
           }])
         });
-        if (!res.ok) {
-          console.warn('Cloud sync status:', res.status);
+        if (res.ok) {
+          if (statusBadge) {
+            statusBadge.textContent = '☁️ Cloud Aktif ✓';
+            statusBadge.className = 'px-2.5 py-0.5 rounded-full bg-forest-700 text-[11px] font-bold text-white';
+          }
+          if (manualTrigger) showToast('Berhasil! Semua foto & data kini tersimpan di Cloud dan terlihat di semua perangkat.');
+        } else {
+          if (statusBadge) {
+            statusBadge.textContent = '⚠️ Tabel Cloud Belum Siap (' + res.status + ')';
+            statusBadge.className = 'px-2.5 py-0.5 rounded-full bg-red-600 text-[11px] font-bold text-white';
+          }
+          if (manualTrigger) showToast('Gagal kirim ke Cloud (Error ' + res.status + '). Pastikan SQL tabel site_state sudah dijalankan di Supabase!');
         }
       } catch (err) {
         console.warn('Cloud sync offline fallback:', err);
+        if (manualTrigger) showToast('Koneksi jaringan terganggu saat mengirim ke Cloud.');
       }
+    }
+
+    function forceSyncAllToCloud() {
+      saveAllEditedTexts();
+      pushStateToCloud(true);
     }
 
     function scheduleCloudSave() {
       clearTimeout(_cloudSyncTimer);
-      _cloudSyncTimer = setTimeout(pushStateToCloud, 350);
+      _cloudSyncTimer = setTimeout(() => pushStateToCloud(false), 350);
     }
 
     async function pullStateFromCloud() {
+      const statusBadge = document.getElementById('cloudStatusBadge');
       try {
         const res = await fetch(
           `${SUPABASE_URL}/rest/v1/site_state?id=eq.${encodeURIComponent(CLOUD_ROW_ID)}&select=data`,
@@ -1814,12 +1807,22 @@
             }
           }
         );
-        if (!res.ok) return;
+        if (!res.ok) {
+          if (statusBadge) {
+            statusBadge.textContent = '⚠️ Tabel Cloud Belum Siap (' + res.status + ')';
+            statusBadge.className = 'px-2.5 py-0.5 rounded-full bg-red-600 text-[11px] font-bold text-white';
+          }
+          return;
+        }
+        if (statusBadge) {
+          statusBadge.textContent = '☁️ Cloud Aktif ✓';
+          statusBadge.className = 'px-2.5 py-0.5 rounded-full bg-forest-700 text-[11px] font-bold text-white';
+        }
         const rows = await res.json();
         if (Array.isArray(rows) && rows.length > 0 && rows[0].data) {
           applyStatePayload(rows[0].data);
         } else {
-          await pushStateToCloud();
+          await pushStateToCloud(false);
         }
       } catch (err) {
         console.warn('Initial cloud load fallback to localStorage:', err);
