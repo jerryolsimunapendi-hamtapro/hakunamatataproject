@@ -147,13 +147,13 @@
         </div>
         <div class="truncate">
           <span class="block font-extrabold tracking-tight text-forest-950 text-xs sm:text-base leading-none truncate">HAKUNA MATATA PROJECT</span>
-          <span class="block text-[10px] sm:text-[11px] font-bold text-forest-700 tracking-wider mt-1 truncate">NO WORRIES • NABIRE, CENTRAL PAPUA</span>
+          <span class="block text-[10px] sm:text-[11px] font-bold text-forest-700 tracking-wider mt-1 truncate">NO WORRIES • NABIRE &amp; MULTI-CITY PAPUA</span>
         </div>
       </a>
 
       <!-- Desktop Navigation -->
       <nav class="hidden lg:flex items-center gap-1.5 text-xs font-bold text-forest-900/85">
-        <button type="button" onclick="switchPage('home')" data-page-btn="home" class="page-tab-active px-3 py-2 rounded-full hover:bg-forest-100 transition" data-i18n="nav_home">Beranda</button>
+        <button type="button" onclick="switchPage('home')" data-page-btn="home" class="page-tab-active px-3 py-2 rounded-full hover:bg-forest-100 transition" data-i18n="nav_home">Beranda &amp; Dampak</button>
         <button type="button" onclick="switchPage('profile')" data-page-btn="profile" class="px-3 py-2 rounded-full hover:bg-forest-100 transition" data-i18n="nav_profile">Profil &amp; Kisah</button>
         <button type="button" onclick="switchPage('pillars')" data-page-btn="pillars" class="px-3 py-2 rounded-full hover:bg-forest-100 transition" data-i18n="nav_pillars">3 Pilar &amp; Kegiatan</button>
         <button type="button" onclick="switchPage('donation')" data-page-btn="donation" class="px-3 py-2 rounded-full text-sun-600 hover:bg-sun-100 transition" data-i18n="nav_donate">♥ Sponsor &amp; Donasi</button>
@@ -179,7 +179,7 @@
 
     <!-- Mobile Dropdown Menu -->
     <div id="mobileNav" class="hidden lg:hidden bg-white border-t border-forest-900/10 px-4 py-3.5 space-y-1.5 text-sm font-semibold">
-      <button type="button" onclick="switchPage('home'); toggleMobileNav()" class="w-full text-left block py-2 px-3 rounded-xl hover:bg-sand" data-i18n="nav_home">Beranda</button>
+      <button type="button" onclick="switchPage('home'); toggleMobileNav()" class="w-full text-left block py-2 px-3 rounded-xl hover:bg-sand" data-i18n="nav_home">Beranda &amp; Dampak</button>
       <button type="button" onclick="switchPage('profile'); toggleMobileNav()" class="w-full text-left block py-2 px-3 rounded-xl hover:bg-sand" data-i18n="nav_profile">Profil &amp; Kisah</button>
       <button type="button" onclick="switchPage('pillars'); toggleMobileNav()" class="w-full text-left block py-2 px-3 rounded-xl hover:bg-sand" data-i18n="nav_pillars">3 Pilar &amp; Kegiatan</button>
       <button type="button" onclick="switchPage('donation'); toggleMobileNav()" class="w-full text-left block py-2 px-3 rounded-xl bg-sun-100/70 text-sun-600 font-bold" data-i18n="nav_donate">♥ Sponsor &amp; Donasi</button>
@@ -237,7 +237,7 @@
             Memberdayakan Generasi, Merawat Bumi, Membangun Masa Depan
           </h1>
           <p class="mt-4 text-sm sm:text-base text-white/90 font-normal leading-relaxed max-w-xl" data-i18n="hero_desc">
-            Inisiatif sosial-lingkungan holistik di Nabire, Papua Tengah yang memadukan beasiswa pendidikan, penguatan bahasa Inggris &amp; riset terapan, serta aksi pelestarian lingkungan bersama masyarakat.
+            Inisiatif sosial-lingkungan holistik yang berpusat di Nabire dan menjangkau kota-kota mitra di Papua—memadukan beasiswa pendidikan, penguatan bahasa Inggris &amp; riset terapan, serta aksi pelestarian lingkungan bersama masyarakat.
           </p>
 
           <div class="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
@@ -264,7 +264,7 @@
             <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/25 to-transparent flex flex-col justify-between p-5 sm:p-6">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <span class="px-3.5 py-1.5 rounded-full bg-white/95 text-forest-900 text-xs font-extrabold shadow-xs">
-                  🐋 Teluk Cenderawasih • Nabire, Papua Tengah
+                  🐋 Teluk Cenderawasih • Nabire &amp; Kota Mitra
                 </span>
                 <label class="admin-only cursor-pointer px-3.5 py-1.5 rounded-full bg-forest-950/80 hover:bg-forest-950 text-white text-xs font-bold border border-white/25 transition">
                   <span>📷 Ganti Foto Sampul</span>
@@ -305,8 +305,121 @@
   <!-- PAPUAN BATIK GEOMETRIC DIVIDER -->
   <div class="papua-batik-strip" aria-hidden="true"></div>
 
+  <!-- INTERACTIVE IMPACT COUNTER DASHBOARD (KALKULATOR & PETA DAMPAK LINTAS KOTA) -->
+  <section id="impactCounterSection" data-page-section="home" class="pt-12 pb-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-3xl p-6 sm:p-9 shadow-sm border border-forest-900/10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-forest-900/10 pb-5">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-[11px] font-extrabold uppercase tracking-wider">
+            📊 Transparansi Dampak Lintas Kota
+          </span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-2">
+            Penghitung Dampak Nyata Hakuna Matata Project
+          </h2>
+          <p class="text-xs sm:text-sm text-forest-900/75 mt-1">
+            Klik pada <strong>setiap kartu angka dampak</strong> di bawah ini untuk melihat rincian lokasi kota, jumlah per titik kegiatan, serta <strong>persentase tingkat tumbuh pohon</strong> dan volume pembersihan sampah.
+          </p>
+        </div>
+        <div class="admin-only flex flex-wrap gap-2 shrink-0">
+          <button type="button" onclick="openImpactAdminModal('trees')" class="px-3.5 py-2 rounded-full bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 transition">
+            + Catat Penanaman Pohon
+          </button>
+          <button type="button" onclick="openImpactAdminModal('cleanup')" class="px-3.5 py-2 rounded-full bg-ocean-600 text-white text-xs font-bold hover:bg-ocean-800 transition">
+            + Catat Bersih Sampah
+          </button>
+          <button type="button" onclick="openImpactAdminModal('cities')" class="px-3.5 py-2 rounded-full bg-sun-500 text-forest-950 text-xs font-bold hover:bg-sun-400 transition">
+            + Tambah Kota Jangkauan
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 Clickable Metric Cards -->
+      <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- Metric 1: Total Uang Keluar -->
+        <button type="button" onclick="openImpactDetail('funds')" data-impact-card="funds" class="text-left p-5 rounded-2xl bg-forest-50 hover:bg-forest-100/70 border-2 border-forest-700/20 transition card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xl">💸</span>
+              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white text-forest-800">Klik Detail →</span>
+            </div>
+            <div id="metricFundsTotal" class="font-serif text-xl sm:text-2xl font-bold text-forest-900 mt-3">Rp 100.000</div>
+            <div class="text-xs font-extrabold text-forest-900 mt-1">Dana Tersalurkan</div>
+          </div>
+          <p class="text-[11px] text-forest-900/70 mt-2">Beasiswa langsung &amp; logistik aksi lapangan</p>
+        </button>
+
+        <!-- Metric 2: Pohon Ditanam & % Tumbuh -->
+        <button type="button" onclick="openImpactDetail('trees')" data-impact-card="trees" class="text-left p-5 rounded-2xl bg-forest-900 text-white hover:bg-forest-800 border-2 border-forest-900 transition card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🌳</span>
+              <span id="metricTreeSurvivalBadge" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-sun-500 text-forest-950">Tumbuh 88%</span>
+            </div>
+            <div id="metricTreesTotal" class="font-serif text-2xl sm:text-3xl font-bold text-white mt-3">1.000+</div>
+            <div class="text-xs font-extrabold text-sun-400 mt-1">Pohon Ditanam</div>
+          </div>
+          <p class="text-[11px] text-white/80 mt-2">Klik untuk sebaran lokasi &amp; % tumbuh →</p>
+        </button>
+
+        <!-- Metric 3: Kota Terdampak -->
+        <button type="button" onclick="openImpactDetail('cities')" data-impact-card="cities" class="text-left p-5 rounded-2xl bg-ocean-100/60 hover:bg-ocean-100 border-2 border-ocean-600/20 transition card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xl">📍</span>
+              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white text-ocean-800">Klik Peta →</span>
+            </div>
+            <div id="metricCitiesTotal" class="font-serif text-2xl sm:text-3xl font-bold text-ocean-800 mt-3">1 Kota</div>
+            <div class="text-xs font-extrabold text-ocean-800 mt-1">Kota Terjangkau</div>
+          </div>
+          <p class="text-[11px] text-forest-900/75 mt-2">Basis Nabire &amp; jaringan kota mitra BPEC</p>
+        </button>
+
+        <!-- Metric 4: Anak & Pemuda Terjangkau -->
+        <button type="button" onclick="openImpactDetail('youth')" data-impact-card="youth" class="text-left p-5 rounded-2xl bg-sun-100/80 hover:bg-sun-100 border-2 border-sun-500/30 transition card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xl">🎓</span>
+              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white text-sun-600">Klik Detail →</span>
+            </div>
+            <div id="metricYouthTotal" class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-3">1 Anak</div>
+            <div class="text-xs font-extrabold text-sun-600 mt-1">Anak &amp; Pemuda Terjangkau</div>
+          </div>
+          <p class="text-[11px] text-forest-900/75 mt-2">Penerima beasiswa, siswa &amp; pemuda kampung</p>
+        </button>
+
+        <!-- Metric 5: Pembersihan Sampah -->
+        <button type="button" onclick="openImpactDetail('cleanup')" data-impact-card="cleanup" class="text-left p-5 rounded-2xl bg-sand hover:bg-forest-50 border-2 border-forest-900/15 transition card-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-xl">♻️</span>
+              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-forest-100 text-forest-900">Klik Detail →</span>
+            </div>
+            <div id="metricCleanupTotal" class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-3">250 Kg</div>
+            <div class="text-xs font-extrabold text-forest-800 mt-1">Sampah Terkumpul</div>
+          </div>
+          <p class="text-[11px] text-forest-900/75 mt-2">Klik untuk titik lokasi &amp; volume aksi →</p>
+        </button>
+      </div>
+
+      <!-- EXPANDABLE BREAKDOWN DRAWER FOR CLICKED IMPACT CARD -->
+      <div id="impactDetailDrawer" class="hidden mt-6 rounded-2xl bg-sand border-2 border-forest-900/15 p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-forest-900/10 pb-4">
+          <div>
+            <span id="impactDrawerTag" class="text-[11px] font-extrabold uppercase tracking-wider text-ocean-600">Rincian Dampak</span>
+            <h3 id="impactDrawerTitle" class="font-serif text-xl sm:text-2xl font-bold text-forest-900 mt-0.5">Judul Rincian</h3>
+            <p id="impactDrawerSubtitle" class="text-xs text-forest-900/75 mt-1"></p>
+          </div>
+          <button type="button" onclick="closeImpactDetail()" class="self-start sm:self-auto px-4 py-2 rounded-full bg-white border border-forest-900/20 text-xs font-bold text-forest-900 hover:bg-forest-50">
+            ✕ Tutup Rincian
+          </button>
+        </div>
+        <div id="impactDrawerBody" class="mt-5"></div>
+      </div>
+    </div>
+  </section>
+
   <!-- QUICK PAGE OVERVIEW CARDS ON HOME PAGE -->
-  <section id="homeOverview" data-page-section="home" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="homeOverview" data-page-section="home" class="py-8 pb-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <button type="button" onclick="switchPage('profile')" class="text-left p-5 rounded-3xl bg-white border border-forest-900/10 shadow-xs card-lift">
         <span class="text-xs font-extrabold text-ocean-600 uppercase">Halaman 01</span>
@@ -445,7 +558,7 @@
               </li>
               <li class="flex gap-2.5">
                 <span class="font-extrabold text-sun-600 shrink-0">2027</span>
-                <span data-i18n="fs_m5">Peluncuran aksi nyata Hakuna Matata Project (HaMtaPro) di Nabire.</span>
+                <span data-i18n="fs_m5">Peluncuran aksi nyata Hakuna Matata Project (HaMtaPro) di Nabire &amp; kota mitra.</span>
               </li>
             </ul>
           </div>
@@ -475,7 +588,7 @@
             <span class="text-xs font-bold uppercase text-sun-400">Pilar 01 • Akses Pendidikan</span>
             <h3 class="font-serif text-2xl font-bold mt-1">Hakuna Matata Scholarship</h3>
             <p class="text-sm text-white/80 mt-3 leading-relaxed">
-              Beasiswa berbasis rekomendasi guru/tim lapangan yang disalurkan langsung ke sekolah atau lembaga kursus (tanpa uang saku tunai), dipadukan dengan pendampingan karakter bagi para <em>Fellows</em>.
+              Beasiswa berbasis rekomendasi guru/tim lapangan yang disalurkan langsung ke sekolah atau lembaga kursus seperti BPEC di Nabire maupun kota mitra lainnya (tanpa uang saku tunai), dipadukan dengan pendampingan karakter bagi para <em>Fellows</em>.
             </p>
           </div>
           <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-sun-300 font-semibold">
@@ -513,7 +626,7 @@
             <span class="text-xs font-bold uppercase text-sun-400" data-i18n="p3_tag">Pilar 03 • Aksi &amp; Pengabdian</span>
             <h3 class="font-serif text-2xl font-bold mt-1">Hakuna Matata Action</h3>
             <p class="text-sm text-white/85 mt-3 leading-relaxed" data-i18n="p3_desc">
-              Penanaman pohon (target hidup ≥80%), Climate-Smart Agriculture di sekolah-sekolah Nabire, dan pemberdayaan ekonomi pemuda kampung berbasis potensi lokal.
+              Penanaman pohon (target hidup ≥80%), aksi bersih sampah pesisir &amp; sekolah, Climate-Smart Agriculture di sekolah-sekolah Nabire, dan pemberdayaan ekonomi pemuda kampung berbasis potensi lokal.
             </p>
           </div>
           <div class="mt-5 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-sun-300 font-semibold">
@@ -603,7 +716,7 @@
       <div>
         <span class="text-xs font-extrabold uppercase tracking-widest text-ocean-600">Field Documentation</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-900 mt-1">Galeri Foto Kegiatan Lapangan</h2>
-        <p class="text-sm text-forest-900/75 mt-2">Dokumentasi visual penanaman pohon, pendampingan belajar, dan aksi bersih lingkungan di Nabire.</p>
+        <p class="text-sm text-forest-900/75 mt-2">Dokumentasi visual penanaman pohon, pendampingan belajar, dan aksi bersih lingkungan di Nabire &amp; kota mitra.</p>
       </div>
       <button type="button" onclick="openModal('galleryModal')" class="admin-only self-start sm:self-auto px-4 py-2.5 rounded-full bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 transition shadow-xs">
         + Upload Foto Kegiatan
@@ -716,7 +829,7 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-forest-900 mb-1.5">Pesan Semangat untuk Anak-Anak di Nabire</label>
+              <label class="block text-xs font-bold text-forest-900 mb-1.5">Pesan Semangat untuk Anak-Anak di Nabire &amp; Papua</label>
               <textarea id="donorMessage" rows="2" placeholder="Tuliskan doa atau pesan dukungan Anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-forest-900/20 text-sm bg-sand"></textarea>
             </div>
 
@@ -835,13 +948,13 @@
               Menutup tahun 2026 dan menyongsong langkah perdana <strong>Hakuna Matata Project (HaMtaPro)</strong> di tahun 2027, kami menyapa seluruh Sahabat Bumi, mitra sekolah, dan pendukung pendidikan dari Nabire, Papua Tengah. Berawal dari semangat <em>"No Worries"</em> dan filosofi <em>"Learn from the tree"</em>, kami percaya perubahan besar bagi generasi muda Papua lahir ketika akses pendidikan berjalan beriringan dengan kepedulian merawat alam.
             </p>
             <p>
-              Saat ini struktur pengurus dan sekretariat telah aktif memetakan rekomendasi calon penerima <strong>Hakuna Matata Scholarship</strong> bersama para guru sekolah di wilayah sasaran, sekaligus mempersiapkan kelengkapan administrasi dan pembukaan rekening resmi organisasi demi menjamin akuntabilitas penuh.
+              Saat ini struktur pengurus dan sekretariat telah aktif memetakan rekomendasi calon penerima <strong>Hakuna Matata Scholarship</strong> bersama para guru sekolah di Nabire maupun kota mitra jaringan BPEC, sekaligus mempersiapkan kelengkapan administrasi dan pembukaan rekening resmi organisasi demi menjamin akuntabilitas penuh.
             </p>
           </div>
           <div class="lg:col-span-5 bg-sand rounded-2xl p-5 border border-forest-900/10 space-y-2.5">
             <h4 class="font-serif text-base font-bold text-forest-900">3 Fokus Aksi Menuju 2027:</h4>
             <ul class="space-y-2 text-xs">
-              <li><strong>1. Scholarship &amp; Academy:</strong> Beasiswa berbasis rekomendasi guru, <em>mentorship</em> karakter, klub bahasa Inggris aktif, dan eko-literasi.</li>
+              <li><strong>1. Scholarship &amp; Academy:</strong> Beasiswa berbasis rekomendasi guru, <em>mentorship</em> karakter, klub bahasa Inggris aktif, dan eko-literasi lintas kota.</li>
               <li><strong>2. Climate-Smart Agriculture di Sekolah:</strong> Edukasi pertanian ramah iklim (pohon buah/pelindung &amp; hortikultura) bagi siswa SD, SMP, &amp; SMA bersama DLH dan Dinas Pertanian Nabire.</li>
               <li><strong>3. Ekonomi Pemuda Kampung:</strong> Wirausaha sosial peternakan ayam petelur komunal bersama Dinas Peternakan Kab. Nabire.</li>
             </ul>
@@ -983,6 +1096,108 @@
     </div>
   </footer>
 
+  <!-- MODAL: ADMIN TAMBAH DATA DAMPAK LINTAS KOTA (POHON / SAMPAH / KOTA) -->
+  <div id="impactAdminModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="impactAdminModalTitle" class="font-serif text-xl font-bold text-forest-900">Catat Data Dampak Baru</h3>
+        <button type="button" onclick="closeModal('impactAdminModal')" class="text-forest-900 font-bold">✕</button>
+      </div>
+
+      <!-- Form 1: Penanaman Pohon -->
+      <form id="impactTreeForm" onsubmit="saveTreeImpact(event)" class="hidden space-y-3.5 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Kota Penanaman *</label>
+            <input type="text" id="impTreeCity" required placeholder="Mis. Nabire / Jayapura" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Titik Lokasi Spesifik *</label>
+            <input type="text" id="impTreeLocation" required placeholder="Mis. Pesisir Pantai Maf / SMP YPK" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Jumlah Pohon Ditanam *</label>
+            <input type="number" id="impTreeCount" min="1" required placeholder="Mis. 250" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Persentase Tumbuh (%) *</label>
+            <input type="number" id="impTreeSurvival" min="0" max="100" required value="85" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Jenis Pohon *</label>
+            <input type="text" id="impTreeSpecies" required placeholder="Mis. Ketapang Laut, Matoa, Mangga" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Bulan &amp; Tahun *</label>
+            <input type="text" id="impTreeDate" required placeholder="Mis. Januari 2027" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('impactAdminModal')" class="px-4 py-2 rounded-full border text-xs font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white text-xs font-bold">Simpan Data Pohon</button>
+        </div>
+      </form>
+
+      <!-- Form 2: Pembersihan Sampah -->
+      <form id="impactCleanupForm" onsubmit="saveCleanupImpact(event)" class="hidden space-y-3.5 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Kota Kegiatan *</label>
+            <input type="text" id="impCleanCity" required placeholder="Mis. Nabire / Biak" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Titik Lokasi Pembersihan *</label>
+            <input type="text" id="impCleanLocation" required placeholder="Mis. Pantai Nabire / Pasar Karang" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Berat Sampah Terkumpul (Kg) *</label>
+            <input type="number" id="impCleanKg" min="1" required placeholder="Mis. 120" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Jumlah Relawan / Peserta *</label>
+            <input type="number" id="impCleanVolunteers" min="1" required placeholder="Mis. 35" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Jenis Sampah &amp; Tanggal Kegiatan *</label>
+          <input type="text" id="impCleanNote" required placeholder="Mis. Plastik kemasan & botol • Februari 2027" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('impactAdminModal')" class="px-4 py-2 rounded-full border text-xs font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-ocean-600 text-white text-xs font-bold">Simpan Aksi Sampah</button>
+        </div>
+      </form>
+
+      <!-- Form 3: Kota & Jangkauan Anak -->
+      <form id="impactCityForm" onsubmit="saveCityImpact(event)" class="hidden space-y-3.5 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Nama Kota / Kabupaten *</label>
+            <input type="text" id="impCityName" required placeholder="Mis. Jayapura / Manokwari / Sorong" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Jumlah Anak / Siswa Terjangkau *</label>
+            <input type="number" id="impCityYouthCount" min="0" required placeholder="Mis. 25" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Mitra Lokal &amp; Fokus Kegiatan *</label>
+          <input type="text" id="impCityFocus" required placeholder="Mis. Beasiswa BPEC Jayapura & Klub Bahasa Inggris" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('impactAdminModal')" class="px-4 py-2 rounded-full border text-xs font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-sun-500 text-forest-950 text-xs font-bold">Simpan Kota Jangkauan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: LOGIN ADMIN PENGURUS -->
   <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl">
@@ -1020,8 +1235,8 @@
           </div>
         </div>
         <div>
-          <label class="block text-xs font-bold mb-1">Program / Penerima Manfaat *</label>
-          <input type="text" id="expProgram" required placeholder="Mis. Beasiswa Farissa (BPEC) / Kebun Sekolah YPK" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          <label class="block text-xs font-bold mb-1">Program / Penerima Manfaat &amp; Kota *</label>
+          <input type="text" id="expProgram" required placeholder="Mis. Beasiswa Farissa (BPEC Nabire)" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
         </div>
         <div>
           <label class="block text-xs font-bold mb-1">Rincian Item yang Dibeli / Dibayarkan *</label>
@@ -1146,8 +1361,8 @@
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold mb-1">Asal Sekolah / Kursus *</label>
-            <input type="text" id="newChildOrigin" required placeholder="Mis. BPEC Nabire / SD YPK" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+            <label class="block text-xs font-bold mb-1">Asal Sekolah / Kursus &amp; Kota *</label>
+            <input type="text" id="newChildOrigin" required placeholder="Mis. BPEC Nabire / BPEC Jayapura" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
           </div>
           <div>
             <label class="block text-xs font-bold mb-1">Cita-cita *</label>
@@ -1348,13 +1563,46 @@
       {
         id: 'exp-1',
         date: 'Desember 2026',
-        program: 'Hakuna Matata Scholarship — Farissa F. P. Kayoi',
+        program: 'Hakuna Matata Scholarship — Farissa F. P. Kayoi (Nabire)',
         item: 'Pembayaran Biaya Kursus Bahasa Inggris Kelas Beginner A (BPEC Nabire)',
         amount: 100000,
         receiptImg: ''
       }
     ];
     const defaultNews = [];
+
+    // --- IMPACT TRACKING DEFAULT DATA (POHON, SAMPAH, KOTA) ---
+    const defaultTreeImpacts = [
+      {
+        id: 'tree-1',
+        city: 'Nabire',
+        location: 'Wilayah Pesisir & Sekolah Mitra Nabire (Bersama PTS Nabire)',
+        count: 1000,
+        survivalRate: 86,
+        species: 'Pohon Pelindung, Ketapang Laut & Pohon Buah Lokal',
+        date: '2025 – 2026'
+      }
+    ];
+
+    const defaultCleanupImpacts = [
+      {
+        id: 'clean-1',
+        city: 'Nabire',
+        location: 'Kawasan Pesisir Pantai & Ruang Publik Nabire',
+        kg: 250,
+        volunteers: 45,
+        note: 'Aksi bersih sampah plastik & edukasi pilah sampah pesisir bersama Papua Trada Sampah (PTS) Nabire'
+      }
+    ];
+
+    const defaultCityImpacts = [
+      {
+        id: 'city-1',
+        city: 'Nabire, Papua Tengah',
+        youthCount: 1,
+        focus: 'Pusat Sekretariat, Beasiswa BPEC Nabire, Penanaman >1.000 Pohon, & Climate-Smart Agriculture Sekolah'
+      }
+    ];
 
     const defaultTeam = [
       {
@@ -1426,10 +1674,15 @@
     let newsList = JSON.parse(localStorage.getItem('hm_news')) || defaultNews;
     let teamList = JSON.parse(localStorage.getItem('hm_team')) || defaultTeam;
     let subscribersList = JSON.parse(localStorage.getItem('hm_subscribers')) || defaultSubscribers;
+    let treeImpactsList = JSON.parse(localStorage.getItem('hm_impact_trees')) || defaultTreeImpacts;
+    let cleanupImpactsList = JSON.parse(localStorage.getItem('hm_impact_cleanup')) || defaultCleanupImpacts;
+    let cityImpactsList = JSON.parse(localStorage.getItem('hm_impact_cities')) || defaultCityImpacts;
+
     let manageMode = false;
     let currentPage = 'home';
     let activePillarKey = null;
     let activeChildId = null;
+    let activeImpactTab = null;
 
     function buildStatePayload() {
       return {
@@ -1440,6 +1693,9 @@
         news: newsList,
         team: teamList,
         subscribers: subscribersList,
+        treeImpacts: treeImpactsList,
+        cleanupImpacts: cleanupImpactsList,
+        cityImpacts: cityImpactsList,
         canvaUrl: localStorage.getItem('hm_canva_bulletin_url') || '',
         customLogo: localStorage.getItem('hm_custom_logo') || '',
         dashboardCover: localStorage.getItem('hm_dashboard_cover') || '',
@@ -1481,6 +1737,18 @@
         subscribersList = payload.subscribers;
         localStorage.setItem('hm_subscribers', JSON.stringify(subscribersList));
       }
+      if (Array.isArray(payload.treeImpacts)) {
+        treeImpactsList = payload.treeImpacts;
+        localStorage.setItem('hm_impact_trees', JSON.stringify(treeImpactsList));
+      }
+      if (Array.isArray(payload.cleanupImpacts)) {
+        cleanupImpactsList = payload.cleanupImpacts;
+        localStorage.setItem('hm_impact_cleanup', JSON.stringify(cleanupImpactsList));
+      }
+      if (Array.isArray(payload.cityImpacts)) {
+        cityImpactsList = payload.cityImpacts;
+        localStorage.setItem('hm_impact_cities', JSON.stringify(cityImpactsList));
+      }
       if (payload.canvaUrl) {
         localStorage.setItem('hm_canva_bulletin_url', payload.canvaUrl);
       }
@@ -1502,6 +1770,7 @@
       renderNews();
       renderTeam();
       renderSubscribers();
+      renderImpactMetrics();
       applySavedCustomTexts();
     }
 
@@ -1555,6 +1824,286 @@
       } catch (err) {
         console.warn('Initial cloud load fallback to localStorage:', err);
       }
+    }
+
+    // --- INTERACTIVE IMPACT COUNTER RENDERER & DRILLDOWN ---
+    function renderImpactMetrics() {
+      const totalFunds = expensesList.reduce((acc, item) => acc + Number(item.amount || 0), 0);
+      const totalTrees = treeImpactsList.reduce((acc, item) => acc + Number(item.count || 0), 0);
+      const avgSurvival = totalTrees > 0
+        ? Math.round(treeImpactsList.reduce((acc, item) => acc + (Number(item.count || 0) * Number(item.survivalRate || 0)), 0) / totalTrees)
+        : 0;
+      const totalCleanupKg = cleanupImpactsList.reduce((acc, item) => acc + Number(item.kg || 0), 0);
+
+      const citySet = new Set([
+        ...cityImpactsList.map(c => c.city.split(',')[0].trim()),
+        ...treeImpactsList.map(t => t.city.trim()),
+        ...cleanupImpactsList.map(cl => cl.city.trim())
+      ]);
+      const extraCityYouth = cityImpactsList.reduce((acc, c) => acc + Number(c.youthCount || 0), 0);
+      const totalYouth = Math.max(childrenList.length, extraCityYouth);
+
+      const elFunds = document.getElementById('metricFundsTotal');
+      const elTrees = document.getElementById('metricTreesTotal');
+      const elSurv = document.getElementById('metricTreeSurvivalBadge');
+      const elCities = document.getElementById('metricCitiesTotal');
+      const elYouth = document.getElementById('metricYouthTotal');
+      const elCleanup = document.getElementById('metricCleanupTotal');
+
+      if (elFunds) elFunds.textContent = formatRupiah(totalFunds);
+      if (elTrees) elTrees.textContent = `${totalTrees.toLocaleString('id-ID')} Pohon`;
+      if (elSurv) elSurv.textContent = `Tumbuh ${avgSurvival}%`;
+      if (elCities) elCities.textContent = `${citySet.size} Kota`;
+      if (elYouth) elYouth.textContent = `${totalYouth.toLocaleString('id-ID')} Anak`;
+      if (elCleanup) elCleanup.textContent = `${totalCleanupKg.toLocaleString('id-ID')} Kg`;
+
+      if (activeImpactTab) {
+        openImpactDetail(activeImpactTab, false);
+      }
+    }
+
+    function openImpactDetail(type, shouldScroll = true) {
+      activeImpactTab = type;
+      const drawer = document.getElementById('impactDetailDrawer');
+      const tag = document.getElementById('impactDrawerTag');
+      const title = document.getElementById('impactDrawerTitle');
+      const sub = document.getElementById('impactDrawerSubtitle');
+      const body = document.getElementById('impactDrawerBody');
+      if (!drawer || !body) return;
+
+      document.querySelectorAll('[data-impact-card]').forEach(btn => {
+        btn.classList.toggle('ring-4', btn.getAttribute('data-impact-card') === type);
+        btn.classList.toggle('ring-sun-400', btn.getAttribute('data-impact-card') === type);
+      });
+
+      if (type === 'funds') {
+        const total = expensesList.reduce((acc, x) => acc + Number(x.amount || 0), 0);
+        tag.textContent = 'Transparansi Arus Dana Keluar';
+        title.textContent = `Rincian Dana Tersalurkan (${formatRupiah(total)})`;
+        sub.textContent = 'Setiap pengeluaran tercatat untuk pembayaran beasiswa langsung ke sekolah/kursus (seperti BPEC) maupun kebutuhan aksi lapangan.';
+        body.innerHTML = `
+          <div class="space-y-2.5">
+            ${expensesList.map(exp => `
+              <div class="p-4 rounded-2xl bg-white border border-forest-900/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div>
+                  <span class="font-extrabold text-ocean-600">${exp.date} • ${exp.program}</span>
+                  <p class="text-forest-900 font-semibold mt-0.5">${exp.item}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <strong class="text-sm font-extrabold text-forest-900">${formatRupiah(exp.amount)}</strong>
+                  ${exp.receiptImg ? `<button type="button" onclick="openReceiptPreview('${exp.receiptImg}', '${exp.program.replace(/'/g, "\\'")}', '${exp.item.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-full bg-ocean-100 text-ocean-800 font-bold">🧾 Struk</button>` : ''}
+                </div>
+              </div>
+            `).join('')}
+            <div class="pt-2">
+              <button type="button" onclick="switchPage('donation')" class="px-4 py-2 rounded-full bg-forest-900 text-white text-xs font-bold hover:bg-forest-800">
+                Buka Tabel Lengkap &amp; Bukti Struk →
+              </button>
+            </div>
+          </div>
+        `;
+      } else if (type === 'trees') {
+        const totalTrees = treeImpactsList.reduce((acc, item) => acc + Number(item.count || 0), 0);
+        tag.textContent = 'Monitoring Konservasi & Tingkat Hidup Pohon';
+        title.textContent = `Sebaran Penanaman ${totalTrees.toLocaleString('id-ID')} Pohon & Persentase Tumbuh`;
+        sub.textContent = 'Kami tidak sekadar menanam, tetapi memantau persentase pertumbuhan bibit di setiap kota dan lokasi tanam (target kelangsungan hidup ≥80%).';
+        body.innerHTML = `
+          <div class="grid md:grid-cols-2 gap-4">
+            ${treeImpactsList.map(tr => `
+              <div class="p-5 rounded-2xl bg-white border border-forest-900/10 space-y-2.5 text-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-forest-100 text-forest-900 font-extrabold text-[10px]">📍 Kota ${tr.city} • ${tr.date}</span>
+                    <h4 class="font-serif text-base font-bold text-forest-900 mt-1.5">${tr.location}</h4>
+                  </div>
+                  <button type="button" onclick="deleteTreeImpact('${tr.id}')" class="admin-only px-2 py-1 rounded-lg bg-red-100 text-red-700 text-[10px] font-bold">🗑️</button>
+                </div>
+                <p class="text-forest-900/75"><strong>Jenis Pohon:</strong> ${tr.species}</p>
+                <div class="flex items-center justify-between font-extrabold text-forest-900 pt-1">
+                  <span>Jumlah Ditanam: ${Number(tr.count).toLocaleString('id-ID')} Bibit</span>
+                  <span class="text-forest-700">Persentase Tumbuh: ${tr.survivalRate}%</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-forest-100 overflow-hidden">
+                  <div class="h-full rounded-full bg-forest-700" style="width: ${Math.min(100, Math.max(0, Number(tr.survivalRate)))}%"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (type === 'cities') {
+        tag.textContent = 'Jangkauan Wilayah & Jejaring Mitra BPEC';
+        title.textContent = `Kota-Kota Terjangkau Program Hakuna Matata Project`;
+        sub.textContent = 'Berbasis di Nabire dan terbuka menjangkau kota-kota lain di Tanah Papua melalui kolaborasi beasiswa BPEC, sekolah, dan komunitas lingkungan.';
+        body.innerHTML = `
+          <div class="grid md:grid-cols-2 gap-4">
+            ${cityImpactsList.map(ct => `
+              <div class="p-5 rounded-2xl bg-white border border-forest-900/10 flex items-start justify-between gap-3 text-xs">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-ocean-100 text-ocean-800 font-extrabold text-[10px]">📍 ${ct.city}</span>
+                  <h4 class="font-serif text-base font-bold text-forest-900 mt-1.5">Jangkauan: ${ct.youthCount} Anak / Penerima Manfaat</h4>
+                  <p class="text-forest-900/80 mt-1 leading-relaxed">${ct.focus}</p>
+                </div>
+                <button type="button" onclick="deleteCityImpact('${ct.id}')" class="admin-only px-2 py-1 rounded-lg bg-red-100 text-red-700 text-[10px] font-bold shrink-0">🗑️</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (type === 'youth') {
+        tag.textContent = 'Penerima Beasiswa & Peserta Edukasi';
+        title.textContent = `Anak & Pemuda yang Terjangkau Pendidikan & Pendampingan`;
+        sub.textContent = 'Meliputi penerima Hakuna Matata Scholarship di lembaga kursus BPEC/sekolah serta peserta program edukasi lintas kota.';
+        body.innerHTML = `
+          <div class="grid md:grid-cols-2 gap-4">
+            ${childrenList.map(ch => `
+              <div class="p-4 rounded-2xl bg-white border border-forest-900/10 flex items-center justify-between gap-3 text-xs">
+                <div>
+                  <span class="font-extrabold text-ocean-600">${ch.origin}</span>
+                  <h4 class="font-serif text-base font-bold text-forest-900 mt-0.5">${ch.name}</h4>
+                  <p class="text-forest-900/75 mt-0.5">Cita-cita: ${ch.dream} • Sejak ${ch.startDate || '2026'}</p>
+                </div>
+                <button type="button" onclick="openChildDetail('${ch.id}')" class="px-3 py-1.5 rounded-full bg-forest-900 text-white text-[11px] font-bold shrink-0">
+                  Profil &amp; Bukti →
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (type === 'cleanup') {
+        const totalKg = cleanupImpactsList.reduce((acc, x) => acc + Number(x.kg || 0), 0);
+        tag.textContent = 'Aksi Bersih Pesisir & Lingkungan';
+        title.textContent = `Rincian Pembersihan Sampah (${totalKg.toLocaleString('id-ID')} Kg Terkumpul)`;
+        sub.textContent = 'Dokumentasi volume sampah terangkut, titik lokasi pembersihan, dan keterlibatan relawan muda di tiap kota.';
+        body.innerHTML = `
+          <div class="grid md:grid-cols-2 gap-4">
+            ${cleanupImpactsList.map(cl => `
+              <div class="p-5 rounded-2xl bg-white border border-forest-900/10 space-y-2 text-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-sun-100 text-sun-600 font-extrabold text-[10px]">♻️ Kota ${cl.city}</span>
+                    <h4 class="font-serif text-base font-bold text-forest-900 mt-1.5">${cl.location}</h4>
+                  </div>
+                  <button type="button" onclick="deleteCleanupImpact('${cl.id}')" class="admin-only px-2 py-1 rounded-lg bg-red-100 text-red-700 text-[10px] font-bold">🗑️</button>
+                </div>
+                <div class="flex flex-wrap gap-3 font-extrabold text-forest-900">
+                  <span>📦 Volume: ${Number(cl.kg).toLocaleString('id-ID')} Kg Sampah</span>
+                  <span>🤝 Relawan: ${cl.volunteers} Orang</span>
+                </div>
+                <p class="text-forest-900/75 leading-relaxed">${cl.note}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      drawer.classList.remove('hidden');
+      if (shouldScroll) {
+        drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function closeImpactDetail() {
+      activeImpactTab = null;
+      document.querySelectorAll('[data-impact-card]').forEach(btn => btn.classList.remove('ring-4', 'ring-sun-400'));
+      document.getElementById('impactDetailDrawer').classList.add('hidden');
+    }
+
+    function openImpactAdminModal(mode) {
+      document.getElementById('impactTreeForm').classList.add('hidden');
+      document.getElementById('impactCleanupForm').classList.add('hidden');
+      document.getElementById('impactCityForm').classList.add('hidden');
+
+      if (mode === 'trees') {
+        document.getElementById('impactAdminModalTitle').textContent = 'Catat Penanaman Pohon & % Tumbuh';
+        document.getElementById('impactTreeForm').reset();
+        document.getElementById('impTreeSurvival').value = 85;
+        document.getElementById('impactTreeForm').classList.remove('hidden');
+      } else if (mode === 'cleanup') {
+        document.getElementById('impactAdminModalTitle').textContent = 'Catat Aksi Pembersihan Sampah';
+        document.getElementById('impactCleanupForm').reset();
+        document.getElementById('impactCleanupForm').classList.remove('hidden');
+      } else if (mode === 'cities') {
+        document.getElementById('impactAdminModalTitle').textContent = 'Tambah Kota Jangkauan Program';
+        document.getElementById('impactCityForm').reset();
+        document.getElementById('impactCityForm').classList.remove('hidden');
+      }
+      openModal('impactAdminModal');
+    }
+
+    function saveTreeImpact(e) {
+      e.preventDefault();
+      treeImpactsList.unshift({
+        id: 'tree-' + Date.now(),
+        city: document.getElementById('impTreeCity').value.trim(),
+        location: document.getElementById('impTreeLocation').value.trim(),
+        count: Number(document.getElementById('impTreeCount').value),
+        survivalRate: Number(document.getElementById('impTreeSurvival').value),
+        species: document.getElementById('impTreeSpecies').value.trim(),
+        date: document.getElementById('impTreeDate').value.trim()
+      });
+      localStorage.setItem('hm_impact_trees', JSON.stringify(treeImpactsList));
+      renderImpactMetrics();
+      openImpactDetail('trees', false);
+      scheduleCloudSave();
+      closeModal('impactAdminModal');
+      showToast('Data penanaman pohon & persentase tumbuh tersimpan ke Cloud!');
+    }
+
+    function deleteTreeImpact(id) {
+      treeImpactsList = treeImpactsList.filter(x => x.id !== id);
+      localStorage.setItem('hm_impact_trees', JSON.stringify(treeImpactsList));
+      renderImpactMetrics();
+      scheduleCloudSave();
+      showToast('Catatan penanaman pohon dihapus.');
+    }
+
+    function saveCleanupImpact(e) {
+      e.preventDefault();
+      cleanupImpactsList.unshift({
+        id: 'clean-' + Date.now(),
+        city: document.getElementById('impCleanCity').value.trim(),
+        location: document.getElementById('impCleanLocation').value.trim(),
+        kg: Number(document.getElementById('impCleanKg').value),
+        volunteers: Number(document.getElementById('impCleanVolunteers').value),
+        note: document.getElementById('impCleanNote').value.trim()
+      });
+      localStorage.setItem('hm_impact_cleanup', JSON.stringify(cleanupImpactsList));
+      renderImpactMetrics();
+      openImpactDetail('cleanup', false);
+      scheduleCloudSave();
+      closeModal('impactAdminModal');
+      showToast('Data aksi pembersihan sampah tersimpan ke Cloud!');
+    }
+
+    function deleteCleanupImpact(id) {
+      cleanupImpactsList = cleanupImpactsList.filter(x => x.id !== id);
+      localStorage.setItem('hm_impact_cleanup', JSON.stringify(cleanupImpactsList));
+      renderImpactMetrics();
+      scheduleCloudSave();
+      showToast('Catatan aksi sampah dihapus.');
+    }
+
+    function saveCityImpact(e) {
+      e.preventDefault();
+      cityImpactsList.unshift({
+        id: 'city-' + Date.now(),
+        city: document.getElementById('impCityName').value.trim(),
+        youthCount: Number(document.getElementById('impCityYouthCount').value),
+        focus: document.getElementById('impCityFocus').value.trim()
+      });
+      localStorage.setItem('hm_impact_cities', JSON.stringify(cityImpactsList));
+      renderImpactMetrics();
+      openImpactDetail('cities', false);
+      scheduleCloudSave();
+      closeModal('impactAdminModal');
+      showToast('Kota jangkauan baru tersimpan ke Cloud!');
+    }
+
+    function deleteCityImpact(id) {
+      cityImpactsList = cityImpactsList.filter(x => x.id !== id);
+      localStorage.setItem('hm_impact_cities', JSON.stringify(cityImpactsList));
+      renderImpactMetrics();
+      scheduleCloudSave();
+      showToast('Data kota dihapus.');
     }
 
     // --- RECEIPT / PROOF LIGHTBOX ---
@@ -1641,6 +2190,7 @@
           });
           localStorage.setItem('hm_expenses', JSON.stringify(expensesList));
           renderExpenses();
+          renderImpactMetrics();
           scheduleCloudSave();
           closeModal('expenseModal');
           showToast('Catatan pembelanjaan & bukti struk tersimpan ke Cloud!');
@@ -1652,6 +2202,7 @@
       expensesList = expensesList.filter(x => x.id !== id);
       localStorage.setItem('hm_expenses', JSON.stringify(expensesList));
       renderExpenses();
+      renderImpactMetrics();
       scheduleCloudSave();
       showToast('Baris catatan pembelanjaan dihapus.');
     }
@@ -1662,11 +2213,11 @@
         badge: 'Pilar 01 • Akses Pendidikan',
         title: 'Hakuna Matata Scholarship',
         categoryName: 'Hakuna Matata Scholarship',
-        subtitle: 'Membuka akses pendidikan dan pendampingan karakter (mentorship) bagi anak-anak dan pemuda berpotensi di Nabire yang direkomendasikan langsung oleh guru dan tim lapangan.',
+        subtitle: 'Membuka akses pendidikan dan pendampingan karakter (mentorship) bagi anak-anak dan pemuda berpotensi di Nabire maupun kota mitra BPEC yang direkomendasikan langsung oleh guru dan tim lapangan.',
         scope: [
           '• Seleksi inklusif berdasarkan rekomendasi guru sekolah & tim lokal (tanpa sekat kriteria administratif yang kaku).',
-          '• Penyaluran beasiswa melalui pembayaran langsung ke pihak sekolah atau lembaga kursus (bukan uang tunai/uang saku) agar 100% tepat sasaran.',
-          '• Pendampingan karakter (mentorship) berkala oleh pengurus dan relawan mentor.',
+          '• Penyaluran beasiswa melalui pembayaran langsung ke pihak sekolah atau lembaga kursus seperti BPEC (bukan uang tunai/uang saku) agar 100% tepat sasaran.',
+          '• Pendampingan karakter (mentorship) berkala oleh pengurus dan relawan mentor lintas kota.',
           '• Persetujuan penggunaan foto & perlindungan privasi anak yang etis.'
         ],
         ctaHtml: `<div class="flex flex-wrap gap-2">
@@ -1680,7 +2231,7 @@
         categoryName: 'Hakuna Matata Academy',
         subtitle: 'Inkubasi kapasitas intelektual, kepercayaan diri komunikasi bahasa Inggris aktif, eko-literasi, dan riset aksi lokal bersama sekolah dan komunitas.',
         scope: [
-          '• English Active Club: Kelas praktik bahasa Inggris kontekstual untuk siswa dan pemuda Nabire.',
+          '• English Active Club: Kelas praktik bahasa Inggris kontekstual untuk siswa dan pemuda.',
           '• Eko-Literasi & Menulis Kreatif: Mengasah kemampuan berpikir kritis dan menulis tentang alam Papua.',
           '• Riset Aksi Lokal: Pemetaan sederhana persoalan sampah, pesisir, dan pertanian bersama pelajar.',
           '• Jejaring Pertukaran Ilmu lintas mentor nasional dan internasional.'
@@ -1691,11 +2242,11 @@
         badge: 'Pilar 03 • Aksi & Pengabdian',
         title: 'Hakuna Matata Action',
         categoryName: 'Hakuna Matata Action',
-        subtitle: 'Gerakan nyata pelestarian lingkungan, edukasi Climate-Smart Agriculture di sekolah, serta penguatan ekonomi pemuda kampung berbasis potensi lokal.',
+        subtitle: 'Gerakan nyata pelestarian lingkungan, aksi bersih sampah, edukasi Climate-Smart Agriculture di sekolah, serta penguatan ekonomi pemuda kampung berbasis potensi lokal.',
         scope: [
           '• Penanaman & Perawatan Pohon Pelindung/Buah (target tingkat hidup ≥80%) di lingkungan sekolah dan pesisir.',
           '• Climate-Smart Agriculture di Sekolah (SD, SMP, & SMA): Budidaya cabai, tomat, dan sawi bersama DLH & Dinas Pertanian Nabire.',
-          '• Aksi Bersih Lingkungan & Edukasi Pilah Sampah di sekolah serta ruang publik.',
+          '• Aksi Bersih Lingkungan & Edukasi Pilah Sampah di pesisir, sekolah, dan ruang publik.',
           '• Pemberdayaan Ekonomi Pemuda Kampung: Percontohan peternakan ayam petelur komunal bersama Dinas Peternakan Kab. Nabire.'
         ],
         ctaHtml: `<a href="https://wa.me/6285255000731?text=Halo%20HaMtaPro,%20kami%20ingin%20berkolaborasi%20program%20sekolah/lingkungan%20Hakuna%20Matata%20Action." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-forest-900 text-white text-xs font-extrabold hover:bg-forest-800 transition">🌱 Ajukan Kemitraan Sekolah / Kampung</a>`
@@ -2050,7 +2601,7 @@
         grid.innerHTML = `
           <div class="col-span-full rounded-3xl bg-white border-2 border-dashed border-forest-900/15 p-8 text-center">
             <p class="font-serif text-lg font-bold text-forest-900">Profil Calon Fellow Sedang dalam Tahap Seleksi</p>
-            <p class="text-xs text-forest-900/70 mt-1 max-w-xl mx-auto">Data profil anak asuh resmi akan dipublikasikan setelah seleksi perdana <em>Hakuna Matata Scholarship</em> di Nabire selesai. Anda tetap dapat mendaftarkan komitmen dukungan umum melalui formulir di bawah.</p>
+            <p class="text-xs text-forest-900/70 mt-1 max-w-xl mx-auto">Data profil anak asuh resmi akan dipublikasikan setelah seleksi perdana <em>Hakuna Matata Scholarship</em> di Nabire &amp; kota mitra selesai.</p>
           </div>
         `;
         return;
@@ -2156,6 +2707,7 @@
       childrenList = childrenList.filter(c => c.id !== id);
       localStorage.setItem('hm_children', JSON.stringify(childrenList));
       renderChildren();
+      renderImpactMetrics();
       scheduleCloudSave();
       showToast('Kartu profil penerima beasiswa telah dihapus.');
     }
@@ -2288,6 +2840,7 @@
         }
         localStorage.setItem('hm_children', JSON.stringify(childrenList));
         renderChildren();
+        renderImpactMetrics();
         scheduleCloudSave();
         document.getElementById('editChildId').value = '';
         document.getElementById('childFormModalTitle').textContent = 'Tambah Profil Anak / Calon Fellow';
@@ -2310,7 +2863,7 @@
       badge.textContent = `${donorsList.length} Pendonor`;
       list.innerHTML = '';
       if (donorsList.length === 0) {
-        list.innerHTML = `<div class="p-4 rounded-2xl bg-sand border border-forest-900/10 text-xs text-forest-900/70 text-center">Belum ada daftar pendonor tercatat. Jadilah pendukung pertama pendidikan dan konservasi di Nabire.</div>`;
+        list.innerHTML = `<div class="p-4 rounded-2xl bg-sand border border-forest-900/10 text-xs text-forest-900/70 text-center">Belum ada daftar pendonor tercatat. Jadilah pendukung pertama pendidikan dan konservasi di Nabire &amp; Papua.</div>`;
         return;
       }
       donorsList.forEach(d => {
@@ -2510,7 +3063,18 @@
     }
 
     function exportAllJSON() {
-      const blob = new Blob([JSON.stringify({ gallery: galleryList, news: newsList, children: childrenList, expenses: expensesList, donors: donorsList, team: teamList, subscribers: subscribersList }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({
+        gallery: galleryList,
+        news: newsList,
+        children: childrenList,
+        expenses: expensesList,
+        donors: donorsList,
+        team: teamList,
+        subscribers: subscribersList,
+        treeImpacts: treeImpactsList,
+        cleanupImpacts: cleanupImpactsList,
+        cityImpacts: cityImpactsList
+      }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'hakuna-matata-project-backup.json';
@@ -2634,7 +3198,7 @@
     let currentLang = 'ID';
     const i18nDict = {
       ID: {
-        nav_home: 'Beranda',
+        nav_home: 'Beranda & Dampak',
         nav_profile: 'Profil & Kisah',
         nav_pillars: '3 Pilar & Kegiatan',
         nav_gallery: 'Galeri Aksi',
@@ -2643,13 +3207,13 @@
         nav_team: 'Pengurus',
         nav_cta: '💬 WhatsApp Kami',
         hero_title: 'Memberdayakan Generasi, Merawat Bumi, Membangun Masa Depan',
-        hero_desc: 'Inisiatif sosial-lingkungan holistik di Nabire, Papua Tengah yang memadukan beasiswa pendidikan, penguatan bahasa Inggris & riset terapan, serta aksi pelestarian lingkungan bersama masyarakat.',
+        hero_desc: 'Inisiatif sosial-lingkungan holistik yang berpusat di Nabire dan menjangkau kota-kota mitra di Papua—memadukan beasiswa pendidikan, penguatan bahasa Inggris & riset terapan, serta aksi pelestarian lingkungan bersama masyarakat.',
         hero_cta_donate: '♥ Sponsori Pendidikan Anak',
         hero_cta_learn: 'Jelajahi 3 Pilar & Kegiatan',
         profile_tag: 'Profil, Visi & Misi',
         profile_title: 'Masa Depan Tanpa Kekhawatiran Melalui Pendidikan & Konservasi',
         p3_tag: 'Pilar 03 • Aksi & Pengabdian',
-        p3_desc: 'Penanaman pohon (target hidup ≥80%), Climate-Smart Agriculture di sekolah-sekolah Nabire, dan pemberdayaan ekonomi pemuda kampung berbasis potensi lokal.',
+        p3_desc: 'Penanaman pohon (target hidup ≥80%), aksi bersih sampah pesisir & sekolah, Climate-Smart Agriculture di sekolah-sekolah Nabire, dan pemberdayaan ekonomi pemuda kampung berbasis potensi lokal.',
         prog_a_desc: 'Beasiswa dan inkubasi kapasitas pemuda melalui pelatihan bahasa Inggris aktif, eko-literasi, dan metodologi riset aksi.',
         prog_b_title: 'Climate-Smart Agriculture di Sekolah',
         prog_b_desc: 'Edukasi pertanian ramah iklim bagi siswa sekolah (SD, SMP, maupun SMA) di Nabire: penanaman pohon pelindung/buah dan budidaya tanaman hortikultura (cabai, tomat, & sawi) bersama DLH & Dinas Pertanian Nabire.',
@@ -2681,10 +3245,10 @@
         fs_m2: 'Relawan YMHP (2019), Sekretaris Paruh Waktu (2022), hingga Sekretaris Penuh Waktu (2026).',
         fs_m3: 'Bimbingan spiritual & menulis bersama Robert Edward Hoskin (BPN Melbourne), serta APCEP milik BPN Australia selama 3 bulan di Perth bersama Welly & Smith Family (BPN Perth).',
         fs_m4: '>1.000 pohon bersama PTS Nabire, Ocean Youth Indonesia, SIYLEP, & misi RDIS Rwanda (Ekonomi Biru).',
-        fs_m5: 'Peluncuran aksi nyata Hakuna Matata Project (HaMtaPro) di Nabire.'
+        fs_m5: 'Peluncuran aksi nyata Hakuna Matata Project (HaMtaPro) di Nabire & kota mitra.'
       },
       EN: {
-        nav_home: 'Home',
+        nav_home: 'Home & Impact',
         nav_profile: 'Profile & Story',
         nav_pillars: '3 Pillars & Activities',
         nav_gallery: 'Action Gallery',
@@ -2693,13 +3257,13 @@
         nav_team: 'Governance',
         nav_cta: '💬 WhatsApp Us',
         hero_title: 'Empowering Generations, Nurturing the Earth, Building the Future',
-        hero_desc: 'A holistic social-environmental initiative in Nabire, Central Papua integrating educational scholarships, English & applied local research training, and sustainable environmental conservation.',
+        hero_desc: 'A holistic social-environmental initiative headquartered in Nabire and reaching partner cities across Papua—integrating educational scholarships, English & applied local research training, and sustainable environmental conservation.',
         hero_cta_donate: '♥ Sponsor a Child / Fellow',
         hero_cta_learn: 'Explore 3 Pillars & Activities',
         profile_tag: 'Profile, Vision & Mission',
         profile_title: 'A Future With No Worries Through Education & Conservation',
         p3_tag: 'Pillar 03 • Action & Service',
-        p3_desc: 'Tree planting drives (≥80% survival target), Climate-Smart Agriculture in Nabire schools, and village youth economic empowerment.',
+        p3_desc: 'Tree planting drives (≥80% survival target), coastal & school waste cleanups, Climate-Smart Agriculture in Nabire schools, and village youth economic empowerment.',
         prog_a_desc: 'Youth scholarships and capacity incubation through active English training, eco-literacy, and applied action research.',
         prog_b_title: 'Climate-Smart Agriculture in Schools',
         prog_b_desc: 'Climate-smart agricultural education for school students (Elementary, Junior High, and Senior High) in Nabire: planting protective/fruit trees and cultivating short-term crops with local Environmental & Agriculture agencies.',
@@ -2731,7 +3295,7 @@
         fs_m2: 'YMHP Volunteer (2019), Part-Time Secretary (2022), to Full-Time Secretary (2026).',
         fs_m3: 'Spiritual & writing mentorship with Robert Edward Hoskin (BPN Melbourne), and 3-month BPN Australia APCEP in Perth with Welly & the Smith Family (BPN Perth).',
         fs_m4: '>1,000 trees planted with PTS Nabire, Ocean Youth Indonesia, SIYLEP, & RDIS Rwanda mission (Blue Economy).',
-        fs_m5: 'Official launch of Hakuna Matata Project (HaMtaPro) community action in Nabire.'
+        fs_m5: 'Official launch of Hakuna Matata Project (HaMtaPro) community action in Nabire & partner cities.'
       }
     };
 
@@ -2756,7 +3320,7 @@
       ];
       let idx = 0;
       document.querySelectorAll(selectors.join(',')).forEach(el => {
-        if (el.closest('header') || el.closest('footer') || el.closest('[id$="Modal"]') || el.closest('#adminEditorBar') || el.closest('#toastBanner')) return;
+        if (el.closest('header') || el.closest('footer') || el.closest('[id$="Modal"]') || el.closest('#adminEditorBar') || el.closest('#toastBanner') || el.closest('#impactCounterSection')) return;
         if (el.querySelector('input, select, textarea, button')) return;
         const key = el.getAttribute('data-i18n') || el.id || `txt-node-${idx++}`;
         el.setAttribute('data-editable-text', key);
@@ -2854,6 +3418,7 @@
     renderNews();
     renderTeam();
     renderSubscribers();
+    renderImpactMetrics();
     switchPage('home');
     pullStateFromCloud();
   </script>
