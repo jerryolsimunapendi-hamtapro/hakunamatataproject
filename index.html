@@ -95,17 +95,14 @@
 </head>
 <body class="antialiased selection:bg-sun-400 selection:text-forest-950">
 
-  <!-- ADMIN FLOATING LIVE TEXT EDITOR BAR -->
+  <!-- ADMIN FLOATING LIVE EDITOR BAR -->
   <div id="adminEditorBar" class="admin-only fixed bottom-5 left-5 z-50 bg-forest-950/95 text-white px-4 py-3 rounded-2xl shadow-2xl border border-sun-400/50 backdrop-blur-md flex flex-wrap items-center gap-2.5 text-xs">
-    <span class="font-extrabold text-sun-400">✏️ Mode Admin</span>
+    <span class="font-extrabold text-sun-400" data-i18n="admin_mode_label">✏️ Mode Admin</span>
     <span id="cloudStatusBadge" class="px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] font-bold text-white">☁️ Cek Cloud...</span>
-    <button type="button" onclick="forceSyncAllToCloud()" class="px-3.5 py-1.5 rounded-full bg-ocean-600 text-white font-extrabold hover:bg-ocean-500 transition">
-      ☁️ Kirim Semua Foto &amp; Data ke Cloud
+    <button type="button" onclick="forceSyncAllToCloud()" class="px-4 py-2 rounded-full bg-sun-500 text-forest-950 font-extrabold hover:bg-sun-400 transition shadow-sm" data-i18n="admin_save_cloud">
+      ☁️ Save di Cloud
     </button>
-    <button type="button" onclick="saveAllEditedTexts()" class="px-3.5 py-1.5 rounded-full bg-sun-500 text-forest-950 font-extrabold hover:bg-sun-400 transition">
-      💾 Simpan Teks
-    </button>
-    <button type="button" onclick="resetEditedTexts()" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold transition" title="Kembalikan tulisan bawaan awal">
+    <button type="button" onclick="resetEditedTexts()" class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold transition" title="Kembalikan tulisan bawaan awal" data-i18n="admin_reset_text">
       ↺ Reset Teks
     </button>
   </div>
@@ -161,7 +158,7 @@
         <button type="button" onclick="switchPage('pillars')" data-page-btn="pillars" class="px-3 py-2 rounded-full hover:bg-forest-100 transition" data-i18n="nav_pillars">3 Pilar &amp; Kegiatan</button>
         <button type="button" onclick="switchPage('donation')" data-page-btn="donation" class="px-3 py-2 rounded-full text-sun-600 hover:bg-sun-100 transition" data-i18n="nav_donate">♥ Sponsor &amp; Donasi</button>
         <button type="button" onclick="switchPage('news')" data-page-btn="news" class="px-3 py-2 rounded-full hover:bg-forest-100 transition" data-i18n="nav_news">Berita &amp; Pengurus</button>
-        <button type="button" onclick="switchPage('all')" data-page-btn="all" class="px-2.5 py-2 rounded-full border border-forest-900/15 text-[11px] hover:bg-sand transition" title="Tampilkan Semua Halaman">Semua</button>
+        <button type="button" onclick="switchPage('all')" data-page-btn="all" class="px-2.5 py-2 rounded-full border border-forest-900/15 text-[11px] hover:bg-sand transition" title="Tampilkan Semua Halaman" data-i18n="nav_all">Semua</button>
       </nav>
 
       <!-- Actions -->
@@ -187,7 +184,7 @@
       <button type="button" onclick="switchPage('pillars'); toggleMobileNav()" class="w-full text-left block py-2 px-3 rounded-xl hover:bg-sand" data-i18n="nav_pillars">3 Pilar &amp; Kegiatan</button>
       <button type="button" onclick="switchPage('donation'); toggleMobileNav()" class="w-full text-left block py-2 px-3 rounded-xl bg-sun-100/70 text-sun-600 font-bold" data-i18n="nav_donate">♥ Sponsor &amp; Donasi</button>
       <button type="button" onclick="switchPage('news'); toggleMobileNav()" class="w-full text-left block py-2 px-3 rounded-xl hover:bg-sand" data-i18n="nav_news">Berita &amp; Pengurus</button>
-      <button type="button" onclick="switchPage('all'); toggleMobileNav()" class="w-full text-left block py-2 px-3 rounded-xl border border-forest-900/15 text-xs font-bold">Tampilkan Semua Bagian</button>
+      <button type="button" onclick="switchPage('all'); toggleMobileNav()" class="w-full text-left block py-2 px-3 rounded-xl border border-forest-900/15 text-xs font-bold" data-i18n="nav_all_mobile">Tampilkan Semua Bagian</button>
     </div>
   </header>
 
@@ -230,7 +227,7 @@
               <span class="block text-[11px] font-extrabold uppercase tracking-widest text-sun-600">Tagline: No Worries</span>
               <span class="block font-extrabold text-sm sm:text-base text-forest-950">Hakuna Matata Project</span>
               <label class="admin-only mt-1.5 cursor-pointer inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-forest-50 hover:bg-forest-100 border border-forest-700/20 text-[10px] font-bold text-forest-900 transition">
-                <span>📷 Pasang File Logo</span>
+                <span data-i18n="btn_upload_logo">📷 Pasang File Logo</span>
                 <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="hidden" />
               </label>
             </div>
@@ -270,7 +267,7 @@
                   🐋 Teluk Cenderawasih • Nabire &amp; Kota Mitra
                 </span>
                 <label class="admin-only cursor-pointer px-3.5 py-1.5 rounded-full bg-forest-950/80 hover:bg-forest-950 text-white text-xs font-bold border border-white/25 transition">
-                  <span>📷 Ganti Foto Sampul</span>
+                  <span data-i18n="btn_change_cover">📷 Ganti Foto Sampul</span>
                   <input type="file" accept="image/*" onchange="handleCoverUpload(event)" class="hidden" />
                 </label>
               </div>
@@ -313,24 +310,24 @@
     <div class="bg-white rounded-3xl p-6 sm:p-9 shadow-sm border border-forest-900/10">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-forest-900/10 pb-5">
         <div>
-          <span class="px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-[11px] font-extrabold uppercase tracking-wider">
+          <span class="px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-[11px] font-extrabold uppercase tracking-wider" data-i18n="imp_tag">
             📊 Transparansi Dampak Lintas Kota
           </span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-2">
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-2" data-i18n="imp_title">
             Penghitung Dampak Nyata Hakuna Matata Project
           </h2>
-          <p class="text-xs sm:text-sm text-forest-900/75 mt-1">
-            Klik pada <strong>setiap kartu angka dampak</strong> di bawah ini untuk melihat rincian lokasi kota, jumlah per titik kegiatan, serta <strong>persentase tingkat tumbuh pohon</strong> dan volume pembersihan sampah.
+          <p class="text-xs sm:text-sm text-forest-900/75 mt-1" data-i18n="imp_desc">
+            Klik pada setiap kartu angka dampak di bawah ini untuk melihat rincian lokasi kota, jumlah per titik kegiatan, serta persentase tingkat tumbuh pohon dan volume pembersihan sampah.
           </p>
         </div>
         <div class="admin-only flex flex-wrap gap-2 shrink-0">
-          <button type="button" onclick="openImpactAdminModal('trees')" class="px-3.5 py-2 rounded-full bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 transition">
+          <button type="button" onclick="openImpactAdminModal('trees')" class="px-3.5 py-2 rounded-full bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 transition" data-i18n="imp_btn_tree">
             + Catat Penanaman Pohon
           </button>
-          <button type="button" onclick="openImpactAdminModal('cleanup')" class="px-3.5 py-2 rounded-full bg-ocean-600 text-white text-xs font-bold hover:bg-ocean-800 transition">
+          <button type="button" onclick="openImpactAdminModal('cleanup')" class="px-3.5 py-2 rounded-full bg-ocean-600 text-white text-xs font-bold hover:bg-ocean-800 transition" data-i18n="imp_btn_clean">
             + Catat Bersih Sampah
           </button>
-          <button type="button" onclick="openImpactAdminModal('cities')" class="px-3.5 py-2 rounded-full bg-sun-500 text-forest-950 text-xs font-bold hover:bg-sun-400 transition">
+          <button type="button" onclick="openImpactAdminModal('cities')" class="px-3.5 py-2 rounded-full bg-sun-500 text-forest-950 text-xs font-bold hover:bg-sun-400 transition" data-i18n="imp_btn_city">
             + Tambah Kota Jangkauan
           </button>
         </div>
@@ -343,12 +340,12 @@
           <div>
             <div class="flex items-center justify-between">
               <span class="text-xl">💸</span>
-              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white text-forest-800">Klik Detail →</span>
+              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white text-forest-800" data-i18n="imp_click_detail">Klik Detail →</span>
             </div>
             <div id="metricFundsTotal" class="font-serif text-xl sm:text-2xl font-bold text-forest-900 mt-3">Rp 100.000</div>
-            <div class="text-xs font-extrabold text-forest-900 mt-1">Dana Tersalurkan</div>
+            <div class="text-xs font-extrabold text-forest-900 mt-1" data-i18n="imp_c1_title">Dana Tersalurkan</div>
           </div>
-          <p class="text-[11px] text-forest-900/70 mt-2">Beasiswa langsung &amp; logistik aksi lapangan</p>
+          <p class="text-[11px] text-forest-900/70 mt-2" data-i18n="imp_c1_sub">Beasiswa langsung &amp; logistik aksi lapangan</p>
         </button>
 
         <!-- Metric 2: Pohon Ditanam & % Tumbuh -->
@@ -359,9 +356,9 @@
               <span id="metricTreeSurvivalBadge" class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-sun-500 text-forest-950">Tumbuh 88%</span>
             </div>
             <div id="metricTreesTotal" class="font-serif text-2xl sm:text-3xl font-bold text-white mt-3">1.000+</div>
-            <div class="text-xs font-extrabold text-sun-400 mt-1">Pohon Ditanam</div>
+            <div class="text-xs font-extrabold text-sun-400 mt-1" data-i18n="imp_c2_title">Pohon Ditanam</div>
           </div>
-          <p class="text-[11px] text-white/80 mt-2">Klik untuk sebaran lokasi &amp; % tumbuh →</p>
+          <p class="text-[11px] text-white/80 mt-2" data-i18n="imp_c2_sub">Klik untuk sebaran lokasi &amp; % tumbuh →</p>
         </button>
 
         <!-- Metric 3: Kota Terdampak -->
@@ -369,12 +366,12 @@
           <div>
             <div class="flex items-center justify-between">
               <span class="text-xl">📍</span>
-              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white text-ocean-800">Klik Peta →</span>
+              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white text-ocean-800" data-i18n="imp_click_map">Klik Peta →</span>
             </div>
             <div id="metricCitiesTotal" class="font-serif text-2xl sm:text-3xl font-bold text-ocean-800 mt-3">1 Kota</div>
-            <div class="text-xs font-extrabold text-ocean-800 mt-1">Kota Terjangkau</div>
+            <div class="text-xs font-extrabold text-ocean-800 mt-1" data-i18n="imp_c3_title">Kota Terjangkau</div>
           </div>
-          <p class="text-[11px] text-forest-900/75 mt-2">Basis Nabire &amp; jaringan kota mitra BPEC</p>
+          <p class="text-[11px] text-forest-900/75 mt-2" data-i18n="imp_c3_sub">Basis Nabire &amp; jaringan kota mitra BPEC</p>
         </button>
 
         <!-- Metric 4: Anak & Pemuda Terjangkau -->
@@ -382,12 +379,12 @@
           <div>
             <div class="flex items-center justify-between">
               <span class="text-xl">🎓</span>
-              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white text-sun-600">Klik Detail →</span>
+              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white text-sun-600" data-i18n="imp_click_detail">Klik Detail →</span>
             </div>
             <div id="metricYouthTotal" class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-3">1 Anak</div>
-            <div class="text-xs font-extrabold text-sun-600 mt-1">Anak &amp; Pemuda Terjangkau</div>
+            <div class="text-xs font-extrabold text-sun-600 mt-1" data-i18n="imp_c4_title">Anak &amp; Pemuda Terjangkau</div>
           </div>
-          <p class="text-[11px] text-forest-900/75 mt-2">Penerima beasiswa, siswa &amp; pemuda kampung</p>
+          <p class="text-[11px] text-forest-900/75 mt-2" data-i18n="imp_c4_sub">Penerima beasiswa, siswa &amp; pemuda kampung</p>
         </button>
 
         <!-- Metric 5: Pembersihan Sampah -->
@@ -395,12 +392,12 @@
           <div>
             <div class="flex items-center justify-between">
               <span class="text-xl">♻️</span>
-              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-forest-100 text-forest-900">Klik Detail →</span>
+              <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-forest-100 text-forest-900" data-i18n="imp_click_detail">Klik Detail →</span>
             </div>
             <div id="metricCleanupTotal" class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-3">250 Kg</div>
-            <div class="text-xs font-extrabold text-forest-800 mt-1">Sampah Terkumpul</div>
+            <div class="text-xs font-extrabold text-forest-800 mt-1" data-i18n="imp_c5_title">Sampah Terkumpul</div>
           </div>
-          <p class="text-[11px] text-forest-900/75 mt-2">Klik untuk titik lokasi &amp; volume aksi →</p>
+          <p class="text-[11px] text-forest-900/75 mt-2" data-i18n="imp_c5_sub">Klik untuk titik lokasi &amp; volume aksi →</p>
         </button>
       </div>
 
@@ -425,24 +422,24 @@
   <section id="homeOverview" data-page-section="home" class="py-8 pb-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <button type="button" onclick="switchPage('profile')" class="text-left p-5 rounded-3xl bg-white border border-forest-900/10 shadow-xs card-lift">
-        <span class="text-xs font-extrabold text-ocean-600 uppercase">Halaman 01</span>
-        <h3 class="font-serif text-lg font-bold text-forest-900 mt-1">Profil &amp; Rekam Jejak</h3>
-        <p class="text-xs text-forest-900/75 mt-1">Visi, misi, dan perjalanan pengabdian 2018–2027 hingga lahirnya HaMtaPro.</p>
+        <span class="text-xs font-extrabold text-ocean-600 uppercase" data-i18n="ov_p1_tag">Halaman 01</span>
+        <h3 class="font-serif text-lg font-bold text-forest-900 mt-1" data-i18n="ov_p1_title">Profil &amp; Rekam Jejak</h3>
+        <p class="text-xs text-forest-900/75 mt-1" data-i18n="ov_p1_desc">Visi, misi, dan perjalanan pengabdian 2018–2027 hingga lahirnya HaMtaPro.</p>
       </button>
       <button type="button" onclick="switchPage('pillars')" class="text-left p-5 rounded-3xl bg-white border border-forest-900/10 shadow-xs card-lift">
-        <span class="text-xs font-extrabold text-forest-700 uppercase">Halaman 02</span>
-        <h3 class="font-serif text-lg font-bold text-forest-900 mt-1">3 Pilar &amp; Kegiatan Nyata</h3>
-        <p class="text-xs text-forest-900/75 mt-1">Klik masing-masing pilar untuk melihat detail program dan kegiatan lapangan.</p>
+        <span class="text-xs font-extrabold text-forest-700 uppercase" data-i18n="ov_p2_tag">Halaman 02</span>
+        <h3 class="font-serif text-lg font-bold text-forest-900 mt-1" data-i18n="ov_p2_title">3 Pilar &amp; Kegiatan Nyata</h3>
+        <p class="text-xs text-forest-900/75 mt-1" data-i18n="ov_p2_desc">Klik masing-masing pilar untuk melihat detail program dan kegiatan lapangan.</p>
       </button>
       <button type="button" onclick="switchPage('donation')" class="text-left p-5 rounded-3xl bg-white border border-forest-900/10 shadow-xs card-lift">
-        <span class="text-xs font-extrabold text-sun-600 uppercase">Halaman 03</span>
-        <h3 class="font-serif text-lg font-bold text-forest-900 mt-1">Sponsor &amp; Transparansi</h3>
-        <p class="text-xs text-forest-900/75 mt-1">Kartu siswa, bukti pembayaran langsung, &amp; tabel pembelanjaan berstruk.</p>
+        <span class="text-xs font-extrabold text-sun-600 uppercase" data-i18n="ov_p3_tag">Halaman 03</span>
+        <h3 class="font-serif text-lg font-bold text-forest-900 mt-1" data-i18n="ov_p3_title">Sponsor &amp; Transparansi</h3>
+        <p class="text-xs text-forest-900/75 mt-1" data-i18n="ov_p3_desc">Kartu siswa, bukti pembayaran langsung, &amp; tabel pembelanjaan berstruk.</p>
       </button>
       <button type="button" onclick="switchPage('news')" class="text-left p-5 rounded-3xl bg-white border border-forest-900/10 shadow-xs card-lift">
-        <span class="text-xs font-extrabold text-ocean-800 uppercase">Halaman 04</span>
-        <h3 class="font-serif text-lg font-bold text-forest-900 mt-1">Berita, Buletin &amp; Pengurus</h3>
-        <p class="text-xs text-forest-900/75 mt-1">Buletin perdana, dokumentasi kegiatan nyata, dan struktur pengurus.</p>
+        <span class="text-xs font-extrabold text-ocean-800 uppercase" data-i18n="ov_p4_tag">Halaman 04</span>
+        <h3 class="font-serif text-lg font-bold text-forest-900 mt-1" data-i18n="ov_p4_title">Berita, Buletin &amp; Pengurus</h3>
+        <p class="text-xs text-forest-900/75 mt-1" data-i18n="ov_p4_desc">Buletin perdana, dokumentasi kegiatan nyata, dan struktur pengurus.</p>
       </button>
     </div>
   </section>
@@ -574,9 +571,9 @@
   <section id="pillars" data-page-section="pillars" class="py-16 sm:py-20 bg-white border-b border-forest-900/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto">
-        <span class="text-xs font-extrabold uppercase tracking-widest text-forest-700">Interactive Core Program Pillars</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-900 mt-2">3 Pilar Utama &amp; Kegiatan Lapangan</h2>
-        <p class="text-sm text-forest-900/75 mt-2">Klik salah satu kartu pilar di bawah ini untuk masuk melihat rincian program serta dokumentasi kegiatan nyata di setiap pilar.</p>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-forest-700" data-i18n="pil_tag">Interactive Core Program Pillars</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-900 mt-2" data-i18n="pil_title">3 Pilar Utama &amp; Kegiatan Lapangan</h2>
+        <p class="text-sm text-forest-900/75 mt-2" data-i18n="pil_sub">Klik salah satu kartu pilar di bawah ini untuk masuk melihat rincian program serta dokumentasi kegiatan nyata di setiap pilar.</p>
       </div>
 
       <!-- 3 Clickable Pillar Cards -->
@@ -717,11 +714,11 @@
   <section id="gallery" data-page-section="news" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
       <div>
-        <span class="text-xs font-extrabold uppercase tracking-widest text-ocean-600">Field Documentation</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-900 mt-1">Galeri Foto Kegiatan Lapangan</h2>
-        <p class="text-sm text-forest-900/75 mt-2">Dokumentasi visual penanaman pohon, pendampingan belajar, dan aksi bersih lingkungan di Nabire &amp; kota mitra.</p>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-ocean-600" data-i18n="gal_tag">Field Documentation</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-900 mt-1" data-i18n="gal_title">Galeri Foto Kegiatan Lapangan</h2>
+        <p class="text-sm text-forest-900/75 mt-2" data-i18n="gal_desc">Dokumentasi visual penanaman pohon, pendampingan belajar, dan aksi bersih lingkungan di Nabire &amp; kota mitra.</p>
       </div>
-      <button type="button" onclick="openModal('galleryModal')" class="admin-only self-start sm:self-auto px-4 py-2.5 rounded-full bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 transition shadow-xs">
+      <button type="button" onclick="openModal('galleryModal')" class="admin-only self-start sm:self-auto px-4 py-2.5 rounded-full bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 transition shadow-xs" data-i18n="gal_btn_upload">
         + Upload Foto Kegiatan
       </button>
     </div>
@@ -734,15 +731,15 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div class="max-w-2xl">
-          <span class="text-xs font-extrabold uppercase tracking-widest text-sun-600">♥ Hakuna Matata Scholarship &amp; Transparency</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-900 mt-2">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-sun-600" data-i18n="don_tag">♥ Hakuna Matata Scholarship &amp; Transparency</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-900 mt-2" data-i18n="don_title">
             Sponsori Pendidikan Anak &amp; Laporan Pembelanjaan Transparan
           </h2>
-          <p class="text-sm text-forest-900/80 mt-2 leading-relaxed">
-            Kenali profil penerima beasiswa lengkap dengan <strong>bukti transfer/pembayaran langsung ke sekolah atau lembaga kursus</strong> di setiap kartu siswa, serta tabel rincian pembelanjaan kegiatan yang dapat diaudit bersama.
+          <p class="text-sm text-forest-900/80 mt-2 leading-relaxed" data-i18n="don_desc">
+            Kenali profil penerima beasiswa lengkap dengan bukti transfer/pembayaran langsung ke sekolah atau lembaga kursus di setiap kartu siswa, serta tabel rincian pembelanjaan kegiatan yang dapat diaudit bersama.
           </p>
         </div>
-        <button type="button" onclick="openAddNewChildModal()" class="admin-only self-start lg:self-auto px-4 py-2.5 rounded-full bg-white border border-forest-900/20 text-xs font-bold text-forest-900 hover:bg-forest-50 transition">
+        <button type="button" onclick="openAddNewChildModal()" class="admin-only self-start lg:self-auto px-4 py-2.5 rounded-full bg-white border border-forest-900/20 text-xs font-bold text-forest-900 hover:bg-forest-50 transition" data-i18n="don_btn_add_child">
           + Tambah Profil Anak Asuh
         </button>
       </div>
@@ -751,10 +748,10 @@
       <div class="mt-10">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-forest-900">1. Penerima &amp; Calon Fellow Hakuna Matata Scholarship</h3>
-            <p class="text-xs text-forest-900/75 mt-1">Klik <strong>"Cerita &amp; Bukti Bayar"</strong> pada kartu siswa untuk melihat riwayat pembayaran ke sekolah/kursus serta foto bukti transfer.</p>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-forest-900" data-i18n="don_sec1_title">1. Penerima &amp; Calon Fellow Hakuna Matata Scholarship</h3>
+            <p class="text-xs text-forest-900/75 mt-1" data-i18n="don_sec1_sub">Klik "Cerita &amp; Bukti Bayar" pada kartu siswa untuk melihat riwayat pembayaran ke sekolah/kursus serta foto bukti transfer.</p>
           </div>
-          <a href="https://forms.gle/1diKJFdjxd6AtXVv5" target="_blank" rel="noopener" class="self-start sm:self-auto px-4 py-2 rounded-full bg-ocean-600 text-white text-xs font-bold hover:bg-ocean-800 transition shadow-xs">
+          <a href="https://forms.gle/1diKJFdjxd6AtXVv5" target="_blank" rel="noopener" class="self-start sm:self-auto px-4 py-2 rounded-full bg-ocean-600 text-white text-xs font-bold hover:bg-ocean-800 transition shadow-xs" data-i18n="don_btn_nominate">
             📝 Usulkan Murid (Google Form Guru/Tim)
           </a>
         </div>
@@ -765,22 +762,22 @@
       <div class="mt-12 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-forest-900/10">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-forest-900/10 pb-5">
           <div>
-            <span class="px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-[11px] font-extrabold uppercase tracking-wider">
+            <span class="px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-[11px] font-extrabold uppercase tracking-wider" data-i18n="exp_tag">
               🧾 Akuntabilitas &amp; Audit Publik
             </span>
-            <h3 class="font-serif text-2xl font-bold text-forest-900 mt-2">
+            <h3 class="font-serif text-2xl font-bold text-forest-900 mt-2" data-i18n="exp_title">
               2. Tabel Pembelanjaan &amp; Bukti Struk / Transfer Dana
             </h3>
-            <p class="text-xs text-forest-900/75 mt-1">
+            <p class="text-xs text-forest-900/75 mt-1" data-i18n="exp_desc">
               Setiap dana yang digunakan untuk pembayaran beasiswa, bibit pohon, perlengkapan kebun sekolah, maupun kegiatan lapangan dicatat terbuka beserta bukti struk pembelian atau bukti transfer bank.
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-3 shrink-0">
             <div class="px-4 py-2.5 rounded-2xl bg-forest-50 border border-forest-700/20 text-right">
-              <span class="block text-[10px] font-bold uppercase text-forest-700">Total Pembelanjaan Tercatat</span>
+              <span class="block text-[10px] font-bold uppercase text-forest-700" data-i18n="exp_total_label">Total Pembelanjaan Tercatat</span>
               <strong id="totalExpensesBadge" class="font-serif text-lg font-bold text-forest-900">Rp 0</strong>
             </div>
-            <button type="button" onclick="openExpenseModal()" class="admin-only px-4 py-3 rounded-full bg-forest-900 text-white text-xs font-extrabold hover:bg-forest-800 transition shadow-xs">
+            <button type="button" onclick="openExpenseModal()" class="admin-only px-4 py-3 rounded-full bg-forest-900 text-white text-xs font-extrabold hover:bg-forest-800 transition shadow-xs" data-i18n="exp_btn_add">
               + Catat Pembelanjaan &amp; Bukti
             </button>
           </div>
@@ -790,11 +787,11 @@
           <table class="w-full text-left border-collapse text-xs">
             <thead>
               <tr class="bg-sand text-forest-900 border-b border-forest-900/15">
-                <th class="py-3 px-4 font-extrabold rounded-tl-xl">Tanggal</th>
-                <th class="py-3 px-4 font-extrabold">Program / Penerima</th>
-                <th class="py-3 px-4 font-extrabold">Item yang Dibeli / Dibayarkan</th>
-                <th class="py-3 px-4 font-extrabold text-right">Nominal</th>
-                <th class="py-3 px-4 font-extrabold text-center rounded-tr-xl">Bukti Struk / Transfer</th>
+                <th class="py-3 px-4 font-extrabold rounded-tl-xl" data-i18n="exp_col_date">Tanggal</th>
+                <th class="py-3 px-4 font-extrabold" data-i18n="exp_col_prog">Program / Penerima</th>
+                <th class="py-3 px-4 font-extrabold" data-i18n="exp_col_item">Item yang Dibeli / Dibayarkan</th>
+                <th class="py-3 px-4 font-extrabold text-right" data-i18n="exp_col_amt">Nominal</th>
+                <th class="py-3 px-4 font-extrabold text-center rounded-tr-xl" data-i18n="exp_col_proof">Bukti Struk / Transfer</th>
               </tr>
             </thead>
             <tbody id="expensesTableBody" class="divide-y divide-forest-900/10"></tbody>
@@ -805,47 +802,47 @@
       <!-- 3. Formulir Komitmen Donasi & Status Rekening -->
       <div class="mt-12 grid lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-forest-900/10">
-          <h3 class="font-serif text-2xl font-bold text-forest-900">3. Formulir Komitmen Dukungan &amp; Sponsorship</h3>
-          <p class="text-xs text-forest-900/70 mt-1">Catatan: Nomor rekening resmi organisasi sedang dalam proses penerbitan perbankan setelah proses legalitas selesai.</p>
+          <h3 class="font-serif text-2xl font-bold text-forest-900" data-i18n="don_form_title">3. Formulir Komitmen Dukungan &amp; Sponsorship</h3>
+          <p class="text-xs text-forest-900/70 mt-1" data-i18n="don_form_note">Catatan: Nomor rekening resmi organisasi sedang dalam proses penerbitan perbankan setelah proses legalitas selesai.</p>
 
           <form id="donationForm" onsubmit="submitDonation(event)" class="mt-5 space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-forest-900 mb-1.5">Pilih Target Dukungan *</label>
+                <label class="block text-xs font-bold text-forest-900 mb-1.5" data-i18n="don_lbl_target">Pilih Target Dukungan *</label>
                 <select id="donationTarget" class="w-full px-3.5 py-2.5 rounded-xl border border-forest-900/20 text-sm bg-sand font-medium"></select>
               </div>
               <div>
-                <label class="block text-xs font-bold text-forest-900 mb-1.5">Rencana Nominal Dukungan (Rp) *</label>
+                <label class="block text-xs font-bold text-forest-900 mb-1.5" data-i18n="don_lbl_amt">Rencana Nominal Dukungan (Rp) *</label>
                 <input type="number" id="donationAmount" min="10000" required placeholder="Contoh: 250000" class="w-full px-3.5 py-2.5 rounded-xl border border-forest-900/20 text-sm bg-sand" />
               </div>
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-forest-900 mb-1.5">Nama Lengkap Pendonor *</label>
+                <label class="block text-xs font-bold text-forest-900 mb-1.5" data-i18n="don_lbl_name">Nama Lengkap Pendonor *</label>
                 <input type="text" id="donorName" required placeholder="Nama Anda / Instansi" class="w-full px-3.5 py-2.5 rounded-xl border border-forest-900/20 text-sm bg-sand" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-forest-900 mb-1.5">Kontak WhatsApp / Email *</label>
+                <label class="block text-xs font-bold text-forest-900 mb-1.5" data-i18n="don_lbl_contact">Kontak WhatsApp / Email *</label>
                 <input type="text" id="donorContact" required placeholder="08xx-xxxx-xxxx" class="w-full px-3.5 py-2.5 rounded-xl border border-forest-900/20 text-sm bg-sand" />
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-forest-900 mb-1.5">Pesan Semangat untuk Anak-Anak di Nabire &amp; Papua</label>
+              <label class="block text-xs font-bold text-forest-900 mb-1.5" data-i18n="don_lbl_msg">Pesan Semangat untuk Anak-Anak di Nabire &amp; Papua</label>
               <textarea id="donorMessage" rows="2" placeholder="Tuliskan doa atau pesan dukungan Anda..." class="w-full px-3.5 py-2.5 rounded-xl border border-forest-900/20 text-sm bg-sand"></textarea>
             </div>
 
             <label class="flex items-center gap-2 text-xs text-forest-900/80 cursor-pointer">
               <input type="checkbox" id="showDonorPublic" checked class="rounded text-forest-800" />
-              <span>Tampilkan nama saya pada dinding apresiasi pendonor di bawah.</span>
+              <span data-i18n="don_lbl_pub">Tampilkan nama saya pada dinding apresiasi pendonor di bawah.</span>
             </label>
 
             <div class="flex flex-wrap gap-3 pt-2">
-              <button type="submit" class="px-6 py-3 rounded-full bg-forest-900 text-white font-bold text-xs sm:text-sm hover:bg-forest-800 transition shadow-xs">
+              <button type="submit" class="px-6 py-3 rounded-full bg-forest-900 text-white font-bold text-xs sm:text-sm hover:bg-forest-800 transition shadow-xs" data-i18n="don_btn_submit">
                 ✓ Catat Komitmen Dukungan
               </button>
-              <button type="button" onclick="sendCommitmentViaWA()" class="px-5 py-3 rounded-full bg-sun-500 text-forest-950 font-bold text-xs sm:text-sm hover:bg-sun-400 transition">
+              <button type="button" onclick="sendCommitmentViaWA()" class="px-5 py-3 rounded-full bg-sun-500 text-forest-950 font-bold text-xs sm:text-sm hover:bg-sun-400 transition" data-i18n="don_btn_wa">
                 💬 Koordinasi via WhatsApp
               </button>
             </div>
@@ -855,12 +852,12 @@
         <!-- Status Rekening & Dinding Pendonor -->
         <div class="lg:col-span-5 space-y-6">
           <div class="bg-forest-900 noken-weave-bg text-white rounded-3xl p-6 sm:p-7 shadow-sm">
-            <span class="px-3 py-1 rounded-full bg-sun-500/20 text-sun-400 text-[11px] font-extrabold uppercase tracking-wider">
+            <span class="px-3 py-1 rounded-full bg-sun-500/20 text-sun-400 text-[11px] font-extrabold uppercase tracking-wider" data-i18n="bank_tag">
               Status Perbankan Organisasi
             </span>
-            <h3 class="font-serif text-xl font-bold mt-3">Rekening Resmi dalam Proses Penerbitan</h3>
-            <p class="text-xs text-white/85 mt-2.5 leading-relaxed">
-              Demi menjamin akuntabilitas penuh dan tata kelola keuangan yang transparan, rekening resmi atas nama <strong>Hakuna Matata Project</strong> akan dibuka segera setelah pengesahan dokumen administrasi organisasi selesai.
+            <h3 class="font-serif text-xl font-bold mt-3" data-i18n="bank_title">Rekening Resmi dalam Proses Penerbitan</h3>
+            <p class="text-xs text-white/85 mt-2.5 leading-relaxed" data-i18n="bank_desc">
+              Demi menjamin akuntabilitas penuh dan tata kelola keuangan yang transparan, rekening resmi atas nama Hakuna Matata Project akan dibuka segera setelah pengesahan dokumen administrasi organisasi selesai.
             </p>
             <div class="mt-4 pt-4 border-t border-white/15 text-xs text-white/80 space-y-1">
               <div>📍 Sekretariat: KPR Nabarua, Blok D No. 9, Nabire</div>
@@ -870,7 +867,7 @@
 
           <div class="bg-white rounded-3xl p-6 shadow-sm border border-forest-900/10">
             <div class="flex items-center justify-between mb-3">
-              <h4 class="font-serif text-lg font-bold text-forest-900">Dinding Apresiasi Pendonor</h4>
+              <h4 class="font-serif text-lg font-bold text-forest-900" data-i18n="wall_title">Dinding Apresiasi Pendonor</h4>
               <span id="donorCountBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-forest-100 text-forest-900">0 Pendonor</span>
             </div>
             <div id="donorWallList" class="space-y-2.5 max-h-60 overflow-y-auto pr-1"></div>
@@ -1073,8 +1070,8 @@
   <section id="team" data-page-section="news" class="py-16 sm:py-20 bg-forest-900 noken-weave-bg text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-2xl">
-        <span class="text-xs font-extrabold uppercase tracking-widest text-sun-400">Governance &amp; Structure</span>
-        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Struktur Pengurus &amp; Sekretariat</h2>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-sun-400" data-i18n="team_tag">Governance &amp; Structure</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2" data-i18n="team_title">Struktur Pengurus &amp; Sekretariat</h2>
         <p class="text-sm text-white/80 mt-2">KPR Nabarua, Blok D No. 9, Nabire, Central Papua • Email: jerryoliversimunapendi1@gmail.com</p>
       </div>
 
@@ -1749,6 +1746,32 @@
         localStorage.setItem('hm_impact_cleanup', JSON.stringify(cleanupImpactsList));
       }
       if (Array.isArray(payload.cityImpacts)) {
+        cityImpactsList = payload.cityImpacts;
+        localStorage.setItem('hm_impact_cities', JSON.stringify(cityImpactsList));
+      }
+      if (typeof payload.canvaUrl === 'string' && payload.canvaUrl) {
+        localStorage.setItem('hm_canva_bulletin_url', payload.canvaUrl);
+        applyCanvaLink();
+      }
+      if (typeof payload.customLogo === 'string' && payload.customLogo) {
+        localStorage.setItem('hm_custom_logo', payload.customLogo);
+        applyCustomLogo(payload.customLogo);
+      }
+      if (typeof payload.dashboardCover === 'string' && payload.dashboardCover) {
+        localStorage.setItem('hm_dashboard_cover', payload.dashboardCover);
+        const coverEl = document.getElementById('dashboardCoverImg');
+        if (coverEl) coverEl.src = payload.dashboardCover;
+      }
+      renderGallery();
+      renderChildren();
+      renderExpenses();
+      renderDonors();
+      renderNews();
+      renderTeam();
+      renderSubscribers();
+      renderImpactMetrics();
+    }
+
     async function pushStateToCloud(manualTrigger = false) {
       const statusBadge = document.getElementById('cloudStatusBadge');
       try {
@@ -1768,25 +1791,32 @@
         });
         if (res.ok) {
           if (statusBadge) {
-            statusBadge.textContent = '☁️ Cloud Aktif ✓';
+            statusBadge.textContent = currentLang === 'EN' ? '☁️ Cloud Active ✓' : '☁️ Cloud Aktif ✓';
             statusBadge.className = 'px-2.5 py-0.5 rounded-full bg-forest-700 text-[11px] font-bold text-white';
           }
-          if (manualTrigger) showToast('Berhasil! Semua foto & data kini tersimpan di Cloud dan terlihat di semua perangkat.');
+          if (manualTrigger) showToast(currentLang === 'EN' ? 'Saved! All photos & changes are now stored in Cloud.' : 'Tersimpan! Semua foto & perubahan kini tersimpan di Cloud.');
         } else {
           if (statusBadge) {
-            statusBadge.textContent = '⚠️ Tabel Cloud Belum Siap (' + res.status + ')';
+            statusBadge.textContent = currentLang === 'EN' ? '⚠️ Cloud Table Missing (' + res.status + ')' : '⚠️ Tabel Cloud Belum Siap (' + res.status + ')';
             statusBadge.className = 'px-2.5 py-0.5 rounded-full bg-red-600 text-[11px] font-bold text-white';
           }
           if (manualTrigger) showToast('Gagal kirim ke Cloud (Error ' + res.status + '). Pastikan SQL tabel site_state sudah dijalankan di Supabase!');
         }
       } catch (err) {
         console.warn('Cloud sync offline fallback:', err);
-        if (manualTrigger) showToast('Koneksi jaringan terganggu saat mengirim ke Cloud.');
+        if (manualTrigger) showToast(currentLang === 'EN' ? 'Network issue while saving to Cloud.' : 'Koneksi jaringan terganggu saat mengirim ke Cloud.');
       }
     }
 
     function forceSyncAllToCloud() {
-      saveAllEditedTexts();
+      const savedTexts = JSON.parse(localStorage.getItem('hm_custom_texts') || '{}');
+      document.querySelectorAll('[data-editable-text]').forEach(el => {
+        const key = el.getAttribute('data-editable-text');
+        if (key) {
+          savedTexts[key] = el.innerHTML.trim();
+        }
+      });
+      localStorage.setItem('hm_custom_texts', JSON.stringify(savedTexts));
       pushStateToCloud(true);
     }
 
@@ -3201,20 +3231,60 @@
     let currentLang = 'ID';
     const i18nDict = {
       ID: {
+        admin_mode_label: '✏️ Mode Admin',
+        admin_save_cloud: '☁️ Save di Cloud',
+        admin_reset_text: '↺ Reset Teks',
         nav_home: 'Beranda & Dampak',
         nav_profile: 'Profil & Kisah',
         nav_pillars: '3 Pilar & Kegiatan',
         nav_gallery: 'Galeri Aksi',
         nav_donate: '♥ Sponsor & Donasi',
         nav_news: 'Berita & Pengurus',
+        nav_all: 'Semua',
+        nav_all_mobile: 'Tampilkan Semua Bagian',
         nav_team: 'Pengurus',
         nav_cta: '💬 WhatsApp Kami',
+        btn_upload_logo: '📷 Pasang File Logo',
+        btn_change_cover: '📷 Ganti Foto Sampul',
         hero_title: 'Memberdayakan Generasi, Merawat Bumi, Membangun Masa Depan',
         hero_desc: 'Inisiatif sosial-lingkungan holistik yang berpusat di Nabire dan menjangkau kota-kota mitra di Papua—memadukan beasiswa pendidikan, penguatan bahasa Inggris & riset terapan, serta aksi pelestarian lingkungan bersama masyarakat.',
         hero_cta_donate: '♥ Sponsori Pendidikan Anak',
         hero_cta_learn: 'Jelajahi 3 Pilar & Kegiatan',
+        imp_tag: '📊 Transparansi Dampak Lintas Kota',
+        imp_title: 'Penghitung Dampak Nyata Hakuna Matata Project',
+        imp_desc: 'Klik pada setiap kartu angka dampak di bawah ini untuk melihat rincian lokasi kota, jumlah per titik kegiatan, serta persentase tingkat tumbuh pohon dan volume pembersihan sampah.',
+        imp_btn_tree: '+ Catat Penanaman Pohon',
+        imp_btn_clean: '+ Catat Bersih Sampah',
+        imp_btn_city: '+ Tambah Kota Jangkauan',
+        imp_click_detail: 'Klik Detail →',
+        imp_click_map: 'Klik Peta →',
+        imp_c1_title: 'Dana Tersalurkan',
+        imp_c1_sub: 'Beasiswa langsung & logistik aksi lapangan',
+        imp_c2_title: 'Pohon Ditanam',
+        imp_c2_sub: 'Klik untuk sebaran lokasi & % tumbuh →',
+        imp_c3_title: 'Kota Terjangkau',
+        imp_c3_sub: 'Basis Nabire & jaringan kota mitra BPEC',
+        imp_c4_title: 'Anak & Pemuda Terjangkau',
+        imp_c4_sub: 'Penerima beasiswa, siswa & pemuda kampung',
+        imp_c5_title: 'Sampah Terkumpul',
+        imp_c5_sub: 'Klik untuk titik lokasi & volume aksi →',
+        ov_p1_tag: 'Halaman 01',
+        ov_p1_title: 'Profil & Rekam Jejak',
+        ov_p1_desc: 'Visi, misi, dan perjalanan pengabdian 2018–2027 hingga lahirnya HaMtaPro.',
+        ov_p2_tag: 'Halaman 02',
+        ov_p2_title: '3 Pilar & Kegiatan Nyata',
+        ov_p2_desc: 'Klik masing-masing pilar untuk melihat detail program dan kegiatan lapangan.',
+        ov_p3_tag: 'Halaman 03',
+        ov_p3_title: 'Sponsor & Transparansi',
+        ov_p3_desc: 'Kartu siswa, bukti pembayaran langsung, & tabel pembelanjaan berstruk.',
+        ov_p4_tag: 'Halaman 04',
+        ov_p4_title: 'Berita, Buletin & Pengurus',
+        ov_p4_desc: 'Buletin perdana, dokumentasi kegiatan nyata, dan struktur pengurus.',
         profile_tag: 'Profil, Visi & Misi',
         profile_title: 'Masa Depan Tanpa Kekhawatiran Melalui Pendidikan & Konservasi',
+        pil_tag: 'Pilar Program Utama',
+        pil_title: '3 Pilar Utama & Kegiatan Lapangan',
+        pil_sub: 'Klik salah satu kartu pilar di bawah ini untuk masuk melihat rincian program serta dokumentasi kegiatan nyata di setiap pilar.',
         p3_tag: 'Pilar 03 • Aksi & Pengabdian',
         p3_desc: 'Penanaman pohon (target hidup ≥80%), aksi bersih sampah pesisir & sekolah, Climate-Smart Agriculture di sekolah-sekolah Nabire, dan pemberdayaan ekonomi pemuda kampung berbasis potensi lokal.',
         prog_a_desc: 'Beasiswa dan inkubasi kapasitas pemuda melalui pelatihan bahasa Inggris aktif, eko-literasi, dan metodologi riset aksi.',
@@ -3222,6 +3292,43 @@
         prog_b_desc: 'Edukasi pertanian ramah iklim bagi siswa sekolah (SD, SMP, maupun SMA) di Nabire: penanaman pohon pelindung/buah dan budidaya tanaman hortikultura (cabai, tomat, & sawi) bersama DLH & Dinas Pertanian Nabire.',
         prog_c_title: 'Pemberdayaan Ekonomi Pemuda Kampung',
         prog_c_desc: 'Penguatan kemandirian wirausaha sosial pemuda kampung berbasis potensi lokal—diawali melalui proyek percontohan peternakan ayam petelur komunal bersama Dinas Peternakan Kab. Nabire.',
+        gal_tag: 'Dokumentasi Lapangan',
+        gal_title: 'Galeri Foto Kegiatan Lapangan',
+        gal_desc: 'Dokumentasi visual penanaman pohon, pendampingan belajar, dan aksi bersih lingkungan di Nabire & kota mitra.',
+        gal_btn_upload: '+ Upload Foto Kegiatan',
+        don_tag: '♥ Hakuna Matata Scholarship & Transparansi',
+        don_title: 'Sponsori Pendidikan Anak & Laporan Pembelanjaan Transparan',
+        don_desc: 'Kenali profil penerima beasiswa lengkap dengan bukti transfer/pembayaran langsung ke sekolah atau lembaga kursus di setiap kartu siswa, serta tabel rincian pembelanjaan kegiatan yang dapat diaudit bersama.',
+        don_btn_add_child: '+ Tambah Profil Anak Asuh',
+        don_sec1_title: '1. Penerima & Calon Fellow Hakuna Matata Scholarship',
+        don_sec1_sub: 'Klik "Cerita & Bukti Bayar" pada kartu siswa untuk melihat riwayat pembayaran ke sekolah/kursus serta foto bukti transfer.',
+        don_btn_nominate: '📝 Usulkan Murid (Google Form Guru/Tim)',
+        exp_tag: '🧾 Akuntabilitas & Audit Publik',
+        exp_title: '2. Tabel Pembelanjaan & Bukti Struk / Transfer Dana',
+        exp_desc: 'Setiap dana yang digunakan untuk pembayaran beasiswa, bibit pohon, perlengkapan kebun sekolah, maupun kegiatan lapangan dicatat terbuka beserta bukti struk pembelian atau bukti transfer bank.',
+        exp_total_label: 'Total Pembelanjaan Tercatat',
+        exp_btn_add: '+ Catat Pembelanjaan & Bukti',
+        exp_col_date: 'Tanggal',
+        exp_col_prog: 'Program / Penerima',
+        exp_col_item: 'Item yang Dibeli / Dibayarkan',
+        exp_col_amt: 'Nominal',
+        exp_col_proof: 'Bukti Struk / Transfer',
+        don_form_title: '3. Formulir Komitmen Dukungan & Sponsorship',
+        don_form_note: 'Catatan: Nomor rekening resmi organisasi sedang dalam proses penerbitan perbankan setelah proses legalitas selesai.',
+        don_lbl_target: 'Pilih Target Dukungan *',
+        don_lbl_amt: 'Rencana Nominal Dukungan (Rp) *',
+        don_lbl_name: 'Nama Lengkap Pendonor *',
+        don_lbl_contact: 'Kontak WhatsApp / Email *',
+        don_lbl_msg: 'Pesan Semangat untuk Anak-Anak di Nabire & Papua',
+        don_lbl_pub: 'Tampilkan nama saya pada dinding apresiasi pendonor di bawah.',
+        don_btn_submit: '✓ Catat Komitmen Dukungan',
+        don_btn_wa: '💬 Koordinasi via WhatsApp',
+        bank_tag: 'Status Perbankan Organisasi',
+        bank_title: 'Rekening Resmi dalam Proses Penerbitan',
+        bank_desc: 'Demi menjamin akuntabilitas penuh dan tata kelola keuangan yang transparan, rekening resmi atas nama Hakuna Matata Project akan dibuka segera setelah pengesahan dokumen administrasi organisasi selesai.',
+        wall_title: 'Dinding Apresiasi Pendonor',
+        team_tag: 'Tata Kelola & Struktur',
+        team_title: 'Struktur Pengurus & Sekretariat',
         nl_tag: '✉️ Buletin Dampak Bulanan',
         nl_title: 'Ikuti Kabar Nyata dari Nabire Setiap Bulan',
         nl_desc: 'Dapatkan rangkuman perkembangan beasiswa Fellows, aksi penanaman pohon, kebun sekolah Climate-Smart Agriculture, serta kisah pemberdayaan pemuda kampung langsung di email atau WhatsApp Anda.',
@@ -3251,20 +3358,60 @@
         fs_m5: 'Peluncuran aksi nyata Hakuna Matata Project (HaMtaPro) di Nabire & kota mitra.'
       },
       EN: {
+        admin_mode_label: '✏️ Admin Mode',
+        admin_save_cloud: '☁️ Save to Cloud',
+        admin_reset_text: '↺ Reset Text',
         nav_home: 'Home & Impact',
         nav_profile: 'Profile & Story',
         nav_pillars: '3 Pillars & Activities',
         nav_gallery: 'Action Gallery',
         nav_donate: '♥ Sponsor & Donate',
         nav_news: 'News & Team',
+        nav_all: 'All',
+        nav_all_mobile: 'Show All Sections',
         nav_team: 'Governance',
         nav_cta: '💬 WhatsApp Us',
+        btn_upload_logo: '📷 Upload Logo File',
+        btn_change_cover: '📷 Change Cover Photo',
         hero_title: 'Empowering Generations, Nurturing the Earth, Building the Future',
         hero_desc: 'A holistic social-environmental initiative headquartered in Nabire and reaching partner cities across Papua—integrating educational scholarships, English & applied local research training, and sustainable environmental conservation.',
         hero_cta_donate: '♥ Sponsor a Child / Fellow',
         hero_cta_learn: 'Explore 3 Pillars & Activities',
+        imp_tag: '📊 Multi-City Impact Transparency',
+        imp_title: 'Hakuna Matata Project Live Impact Counter',
+        imp_desc: 'Click any impact card below to inspect city-by-city locations, activity counts, tree survival rates (%), and waste cleanup volumes.',
+        imp_btn_tree: '+ Log Tree Planting',
+        imp_btn_clean: '+ Log Waste Cleanup',
+        imp_btn_city: '+ Add Reached City',
+        imp_click_detail: 'Click Details →',
+        imp_click_map: 'Click Map →',
+        imp_c1_title: 'Funds Disbursed',
+        imp_c1_sub: 'Direct tuition payments & field action logistics',
+        imp_c2_title: 'Trees Planted',
+        imp_c2_sub: 'Click for planting sites & survival % →',
+        imp_c3_title: 'Cities Reached',
+        imp_c3_sub: 'Nabire HQ & BPEC partner city network',
+        imp_c4_title: 'Children & Youth Reached',
+        imp_c4_sub: 'Scholarship fellows, students & village youth',
+        imp_c5_title: 'Waste Collected',
+        imp_c5_sub: 'Click for cleanup sites & volumes →',
+        ov_p1_tag: 'Page 01',
+        ov_p1_title: 'Profile & Track Record',
+        ov_p1_desc: 'Vision, mission, and service journey (2018–2027) leading to HaMtaPro.',
+        ov_p2_tag: 'Page 02',
+        ov_p2_title: '3 Pillars & Field Activities',
+        ov_p2_desc: 'Click each pillar card to explore program scopes and field documentation.',
+        ov_p3_tag: 'Page 03',
+        ov_p3_title: 'Sponsorship & Transparency',
+        ov_p3_desc: 'Student cards, direct payment proofs, & receipt-backed expense ledger.',
+        ov_p4_tag: 'Page 04',
+        ov_p4_title: 'News, Bulletin & Governance',
+        ov_p4_desc: 'Inaugural bulletin, field photo gallery, and leadership structure.',
         profile_tag: 'Profile, Vision & Mission',
         profile_title: 'A Future With No Worries Through Education & Conservation',
+        pil_tag: 'Interactive Core Program Pillars',
+        pil_title: '3 Core Pillars & Field Activities',
+        pil_sub: 'Click any pillar card below to open program details and field documentation for that pillar.',
         p3_tag: 'Pillar 03 • Action & Service',
         p3_desc: 'Tree planting drives (≥80% survival target), coastal & school waste cleanups, Climate-Smart Agriculture in Nabire schools, and village youth economic empowerment.',
         prog_a_desc: 'Youth scholarships and capacity incubation through active English training, eco-literacy, and applied action research.',
@@ -3272,6 +3419,43 @@
         prog_b_desc: 'Climate-smart agricultural education for school students (Elementary, Junior High, and Senior High) in Nabire: planting protective/fruit trees and cultivating short-term crops with local Environmental & Agriculture agencies.',
         prog_c_title: 'Village Youth Economic Empowerment',
         prog_c_desc: 'Building social entrepreneurship and self-reliance for village youth based on local potential—starting with a communal layer-hen poultry pilot project in partnership with the Nabire Livestock Agency.',
+        gal_tag: 'Field Documentation',
+        gal_title: 'Field Activity Photo Gallery',
+        gal_desc: 'Visual documentation of tree planting, mentoring sessions, and cleanups in Nabire & partner cities.',
+        gal_btn_upload: '+ Upload Activity Photo',
+        don_tag: '♥ Hakuna Matata Scholarship & Transparency',
+        don_title: 'Sponsor a Child & Transparent Expense Ledger',
+        don_desc: 'Explore student profiles complete with direct payment proofs to schools/courses on every student card, alongside a receipt-backed public expense ledger.',
+        don_btn_add_child: '+ Add Student Profile',
+        don_sec1_title: '1. Hakuna Matata Scholarship Fellows & Candidates',
+        don_sec1_sub: 'Click "Story & Payment Proof" on any student card to view school/course payment history and transfer receipts.',
+        don_btn_nominate: '📝 Nominate a Student (Teacher/Team Form)',
+        exp_tag: '🧾 Public Accountability & Audit',
+        exp_title: '2. Expense Ledger & Receipt / Transfer Proofs',
+        exp_desc: 'Every expenditure for scholarships, tree seedlings, school gardens, and field activities is openly logged with verifiable receipts or bank transfer proofs.',
+        exp_total_label: 'Total Logged Expenses',
+        exp_btn_add: '+ Log Expense & Receipt',
+        exp_col_date: 'Date',
+        exp_col_prog: 'Program / Beneficiary',
+        exp_col_item: 'Purchased / Paid Item',
+        exp_col_amt: 'Amount',
+        exp_col_proof: 'Receipt / Transfer Proof',
+        don_form_title: '3. Sponsorship & Support Pledge Form',
+        don_form_note: 'Note: The official organization bank account is currently being issued following completion of legal registration.',
+        don_lbl_target: 'Select Support Target *',
+        don_lbl_amt: 'Planned Pledge Amount (IDR) *',
+        don_lbl_name: 'Donor Full Name / Organization *',
+        don_lbl_contact: 'WhatsApp / Email Contact *',
+        don_lbl_msg: 'Encouraging Message for Children in Nabire & Papua',
+        don_lbl_pub: 'Display my name on the Donor Appreciation Wall below.',
+        don_btn_submit: '✓ Submit Support Pledge',
+        don_btn_wa: '💬 Coordinate via WhatsApp',
+        bank_tag: 'Organization Banking Status',
+        bank_title: 'Official Bank Account in Issuance Process',
+        bank_desc: 'To ensure full accountability and transparent financial governance, an official bank account under Hakuna Matata Project will open immediately once administrative legalization is finalized.',
+        wall_title: 'Donor Appreciation Wall',
+        team_tag: 'Governance & Structure',
+        team_title: 'Leadership & Secretariat Structure',
         nl_tag: '✉️ Monthly Impact Digest',
         nl_title: 'Follow Real Updates from Nabire Every Month',
         nl_desc: 'Receive monthly highlights on Fellow scholarships, tree planting drives, Climate-Smart Agriculture school gardens, and village youth empowerment directly in your inbox or WhatsApp.',
