@@ -296,8 +296,8 @@
       </button>
       <button type="button" onclick="switchPage('donation')" class="text-left p-5 rounded-3xl bg-white border border-forest-900/10 shadow-xs card-lift">
         <span class="text-xs font-extrabold text-sun-600 uppercase">Halaman 03</span>
-        <h3 class="font-serif text-lg font-bold text-forest-900 mt-1">Sponsor &amp; Donasi</h3>
-        <p class="text-xs text-forest-900/75 mt-1">Pendaftaran komitmen sponsor pendidikan anak dan status rekening resmi.</p>
+        <h3 class="font-serif text-lg font-bold text-forest-900 mt-1">Sponsor &amp; Transparansi</h3>
+        <p class="text-xs text-forest-900/75 mt-1">Kartu siswa, bukti pembayaran langsung, &amp; tabel pembelanjaan berstruk.</p>
       </button>
       <button type="button" onclick="switchPage('news')" class="text-left p-5 rounded-3xl bg-white border border-forest-900/10 shadow-xs card-lift">
         <span class="text-xs font-extrabold text-ocean-800 uppercase">Halaman 04</span>
@@ -589,17 +589,17 @@
     <div id="galleryGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
   </section>
 
-  <!-- SPONSOR-A-FELLOW & DONATION SECTION -->
+  <!-- SPONSOR-A-FELLOW, EXPENSE LEDGER & DONATION SECTION -->
   <section id="donation" data-page-section="donation" class="py-16 sm:py-20 bg-sun-100/60 border-y border-sun-500/25">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div class="max-w-2xl">
-          <span class="text-xs font-extrabold uppercase tracking-widest text-sun-600">♥ Hakuna Matata Scholarship</span>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-sun-600">♥ Hakuna Matata Scholarship &amp; Transparency</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-900 mt-2">
-            Sponsori Pendidikan Anak &amp; Dukung Aksi Konservasi
+            Sponsori Pendidikan Anak &amp; Laporan Pembelanjaan Transparan
           </h2>
           <p class="text-sm text-forest-900/80 mt-2 leading-relaxed">
-            Kenali profil dan cita-cita penerima maupun calon penerima beasiswa di Nabire. Penyaluran beasiswa dilakukan melalui <strong>pembayaran langsung ke pihak sekolah atau lembaga kursus</strong> (bukan uang tunai/uang saku) agar 100% tepat sasaran bagi keberlanjutan belajar mereka.
+            Kenali profil penerima beasiswa lengkap dengan <strong>bukti transfer/pembayaran langsung ke sekolah atau lembaga kursus</strong> di setiap kartu siswa, serta tabel rincian pembelanjaan kegiatan yang dapat diaudit bersama.
           </p>
         </div>
         <button type="button" onclick="openAddNewChildModal()" class="admin-only self-start lg:self-auto px-4 py-2.5 rounded-full bg-white border border-forest-900/20 text-xs font-bold text-forest-900 hover:bg-forest-50 transition">
@@ -612,7 +612,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div>
             <h3 class="font-serif text-xl sm:text-2xl font-bold text-forest-900">1. Penerima &amp; Calon Fellow Hakuna Matata Scholarship</h3>
-            <p class="text-xs text-forest-900/75 mt-1">Penerima beasiswa dipilih berdasarkan rekomendasi langsung tim &amp; guru sekolah di wilayah sasaran (telah dilengkapi persetujuan penggunaan foto).</p>
+            <p class="text-xs text-forest-900/75 mt-1">Klik <strong>"Cerita &amp; Bukti Bayar"</strong> pada kartu siswa untuk melihat riwayat pembayaran ke sekolah/kursus serta foto bukti transfer.</p>
           </div>
           <a href="https://forms.gle/1diKJFdjxd6AtXVv5" target="_blank" rel="noopener" class="self-start sm:self-auto px-4 py-2 rounded-full bg-ocean-600 text-white text-xs font-bold hover:bg-ocean-800 transition shadow-xs">
             📝 Usulkan Murid (Google Form Guru/Tim)
@@ -621,10 +621,51 @@
         <div id="childrenGrid" class="grid md:grid-cols-3 gap-6"></div>
       </div>
 
-      <!-- 2. Formulir Komitmen Donasi & Status Rekening -->
+      <!-- 2. TABEL TRANSPARANSI PEMBELANJAAN & BUKTI STRUK / TRANSFER -->
+      <div class="mt-12 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-forest-900/10">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-forest-900/10 pb-5">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-[11px] font-extrabold uppercase tracking-wider">
+              🧾 Akuntabilitas &amp; Audit Publik
+            </span>
+            <h3 class="font-serif text-2xl font-bold text-forest-900 mt-2">
+              2. Tabel Pembelanjaan &amp; Bukti Struk / Transfer Dana
+            </h3>
+            <p class="text-xs text-forest-900/75 mt-1">
+              Setiap dana yang digunakan untuk pembayaran beasiswa, bibit pohon, perlengkapan kebun sekolah, maupun kegiatan lapangan dicatat terbuka beserta bukti struk pembelian atau bukti transfer bank.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <div class="px-4 py-2.5 rounded-2xl bg-forest-50 border border-forest-700/20 text-right">
+              <span class="block text-[10px] font-bold uppercase text-forest-700">Total Pembelanjaan Tercatat</span>
+              <strong id="totalExpensesBadge" class="font-serif text-lg font-bold text-forest-900">Rp 0</strong>
+            </div>
+            <button type="button" onclick="openExpenseModal()" class="admin-only px-4 py-3 rounded-full bg-forest-900 text-white text-xs font-extrabold hover:bg-forest-800 transition shadow-xs">
+              + Catat Pembelanjaan &amp; Bukti
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-sand text-forest-900 border-b border-forest-900/15">
+                <th class="py-3 px-4 font-extrabold rounded-tl-xl">Tanggal</th>
+                <th class="py-3 px-4 font-extrabold">Program / Penerima</th>
+                <th class="py-3 px-4 font-extrabold">Item yang Dibeli / Dibayarkan</th>
+                <th class="py-3 px-4 font-extrabold text-right">Nominal</th>
+                <th class="py-3 px-4 font-extrabold text-center rounded-tr-xl">Bukti Struk / Transfer</th>
+              </tr>
+            </thead>
+            <tbody id="expensesTableBody" class="divide-y divide-forest-900/10"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Formulir Komitmen Donasi & Status Rekening -->
       <div class="mt-12 grid lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-forest-900/10">
-          <h3 class="font-serif text-2xl font-bold text-forest-900">2. Formulir Komitmen Dukungan &amp; Sponsorship</h3>
+          <h3 class="font-serif text-2xl font-bold text-forest-900">3. Formulir Komitmen Dukungan &amp; Sponsorship</h3>
           <p class="text-xs text-forest-900/70 mt-1">Catatan: Nomor rekening resmi organisasi sedang dalam proses penerbitan perbankan setelah proses legalitas selesai.</p>
 
           <form id="donationForm" onsubmit="submitDonation(event)" class="mt-5 space-y-4">
@@ -925,7 +966,7 @@
         <h3 class="font-serif text-lg font-bold text-forest-900">Akses Admin Pengurus</h3>
         <button type="button" onclick="closeModal('adminLoginModal')" class="text-forest-900 font-bold">✕</button>
       </div>
-      <p class="text-xs text-forest-900/75 mb-4">Masukkan kode sandi pengurus untuk memunculkan tombol unggah foto, profil pengurus, dan berita.</p>
+      <p class="text-xs text-forest-900/75 mb-4">Masukkan kode sandi pengurus untuk memunculkan tombol unggah foto, bukti transfer/struk, profil pengurus, dan berita.</p>
       <form onsubmit="verifyAdminPasscode(event)" class="space-y-3">
         <input type="password" id="adminPasscodeInput" required placeholder="Kode sandi admin..." class="w-full px-3.5 py-2.5 rounded-xl border border-forest-900/20 bg-sand text-sm" />
         <div class="flex justify-end gap-2">
@@ -933,6 +974,61 @@
           <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white text-xs font-bold">Masuk Mode Admin</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- MODAL: CATAT PEMBELANJAAN & BUKTI STRUK / TRANSFER -->
+  <div id="expenseModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-xl font-bold text-forest-900">Catat Pembelanjaan &amp; Bukti Struk</h3>
+        <button type="button" onclick="closeModal('expenseModal')" class="text-forest-900 font-bold">✕</button>
+      </div>
+      <form onsubmit="saveExpenseRecord(event)" class="space-y-3.5 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Tanggal Transaksi *</label>
+            <input type="text" id="expDate" required placeholder="Mis. 10 Des 2026" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Nominal (Rp) *</label>
+            <input type="number" id="expAmount" min="1000" required placeholder="Mis. 100000" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Program / Penerima Manfaat *</label>
+          <input type="text" id="expProgram" required placeholder="Mis. Beasiswa Farissa (BPEC) / Kebun Sekolah YPK" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Rincian Item yang Dibeli / Dibayarkan *</label>
+          <textarea id="expItem" rows="2" required placeholder="Mis. Pembayaran SPP Kursus Bahasa Inggris Bulan Desember 2026 ke BPEC Nabire" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Unggah Foto Struk / Kuitansi / Bukti Transfer *</label>
+          <input type="file" id="expReceiptFile" accept="image/*" required class="w-full text-xs" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('expenseModal')" class="px-4 py-2 rounded-full border text-xs font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white text-xs font-bold">Simpan ke Tabel Transparansi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: LIGHTBOX PREVIEW BUKTI STRUK / TRANSFER -->
+  <div id="receiptPreviewModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 bg-forest-900 text-white flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider text-sun-400">Bukti Transaksi Sah</span>
+          <h4 id="receiptPreviewTitle" class="font-serif text-base font-bold">Bukti Pembayaran</h4>
+        </div>
+        <button type="button" onclick="closeModal('receiptPreviewModal')" class="w-8 h-8 rounded-full bg-white/15 text-white font-bold hover:bg-white/25">✕</button>
+      </div>
+      <div class="p-5 overflow-y-auto bg-sand flex flex-col items-center">
+        <img id="receiptPreviewImg" src="" alt="Bukti Struk / Transfer" class="max-h-[65vh] w-auto rounded-2xl border border-forest-900/15 shadow-sm object-contain bg-white" />
+        <p id="receiptPreviewCaption" class="text-xs text-forest-900/80 mt-3 text-center font-medium"></p>
+      </div>
     </div>
   </div>
 
@@ -964,7 +1060,7 @@
     </div>
   </div>
 
-  <!-- MODAL: DETAIL CERITA & RIWAYAT PENYALURAN BEASISWA -->
+  <!-- MODAL: DETAIL CERITA & RIWAYAT PENYALURAN BEASISWA + BUKTI TRANSFER -->
   <div id="childDetailModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
       <div class="h-52 bg-forest-900 relative shrink-0">
@@ -977,24 +1073,28 @@
         <p id="childModalMeta" class="text-xs font-semibold text-ocean-600 mt-1"></p>
         <p id="childModalStory" class="text-sm text-forest-900/85 mt-4 leading-relaxed"></p>
 
-        <!-- Scholarship Disbursement & Progress Timeline -->
+        <!-- Scholarship Disbursement & Proof Timeline -->
         <div class="mt-6 pt-5 border-t border-forest-900/10">
           <div class="flex items-center justify-between gap-2 mb-3">
-            <h4 class="font-serif text-base font-bold text-forest-900">📅 Riwayat Penyaluran &amp; Perkembangan Belajar</h4>
+            <h4 class="font-serif text-base font-bold text-forest-900">📅 Riwayat Penyaluran, Bukti Bayar &amp; Perkembangan</h4>
             <span id="childModalStartBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-forest-50 text-forest-700 border border-forest-700/20"></span>
           </div>
-          <div id="childModalTimeline" class="space-y-2.5"></div>
+          <div id="childModalTimeline" class="space-y-3"></div>
 
-          <!-- Admin-Only Form to Append New Monthly Disbursement/Progress Update -->
+          <!-- Admin-Only Form to Append New Monthly Disbursement/Proof Update -->
           <form id="addChildUpdateForm" onsubmit="saveChildProgressUpdate(event)" class="admin-only mt-4 p-4 rounded-2xl bg-sand border border-forest-900/15 space-y-2.5">
-            <div class="text-xs font-extrabold text-forest-900">+ Tambah Catatan Penyaluran / Perkembangan Baru</div>
+            <div class="text-xs font-extrabold text-forest-900">+ Tambah Catatan Penyaluran &amp; Bukti Bayar Baru</div>
             <div class="grid sm:grid-cols-2 gap-2.5">
               <input type="text" id="updateDateInput" required placeholder="Bulan &amp; Tahun (mis. Januari 2027)" class="px-3 py-2 rounded-xl border border-forest-900/20 bg-white text-xs" />
               <input type="text" id="updateAmountInput" required placeholder="Keterangan Dana (mis. Rp 100.000 ke BPEC)" class="px-3 py-2 rounded-xl border border-forest-900/20 bg-white text-xs" />
             </div>
             <input type="text" id="updateNoteInput" required placeholder="Catatan perkembangan belajar / nilai / kehadiran..." class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-white text-xs" />
+            <div>
+              <label class="block text-[11px] font-bold text-forest-900 mb-1">Unggah Bukti Transfer / Kuitansi Pembayaran (Opsional)</label>
+              <input type="file" id="updateReceiptInput" accept="image/*" class="w-full text-xs" />
+            </div>
             <div class="flex justify-end">
-              <button type="submit" class="px-4 py-1.5 rounded-full bg-forest-900 text-white text-xs font-bold hover:bg-forest-800">Simpan Update Riwayat</button>
+              <button type="submit" class="px-4 py-1.5 rounded-full bg-forest-900 text-white text-xs font-bold hover:bg-forest-800">Simpan Update &amp; Bukti</button>
             </div>
           </form>
         </div>
@@ -1213,12 +1313,23 @@
           {
             date: 'Desember 2026',
             amount: 'Rp 100.000 (Pembayaran Langsung ke BPEC Nabire)',
-            note: 'Penyaluran perdana biaya kursus Kelas Beginner A. Farissa meraih nilai 90 pada ujian akhir semester (salah 2 dari 25 soal).'
+            note: 'Penyaluran perdana biaya kursus Kelas Beginner A. Farissa meraih nilai 90 pada ujian akhir semester (salah 2 dari 25 soal).',
+            receiptImg: ''
           }
         ]
       }
     ];
     const defaultDonors = [];
+    const defaultExpenses = [
+      {
+        id: 'exp-1',
+        date: 'Desember 2026',
+        program: 'Hakuna Matata Scholarship — Farissa F. P. Kayoi',
+        item: 'Pembayaran Biaya Kursus Bahasa Inggris Kelas Beginner A (BPEC Nabire)',
+        amount: 100000,
+        receiptImg: ''
+      }
+    ];
     const defaultNews = [];
 
     const defaultTeam = [
@@ -1287,6 +1398,7 @@
     let galleryList = JSON.parse(localStorage.getItem('hm_gallery')) || defaultGallery;
     let childrenList = JSON.parse(localStorage.getItem('hm_children')) || defaultChildren;
     let donorsList = JSON.parse(localStorage.getItem('hm_donors')) || defaultDonors;
+    let expensesList = JSON.parse(localStorage.getItem('hm_expenses')) || defaultExpenses;
     let newsList = JSON.parse(localStorage.getItem('hm_news')) || defaultNews;
     let teamList = JSON.parse(localStorage.getItem('hm_team')) || defaultTeam;
     let subscribersList = JSON.parse(localStorage.getItem('hm_subscribers')) || defaultSubscribers;
@@ -1300,6 +1412,7 @@
         gallery: galleryList,
         children: childrenList,
         donors: donorsList,
+        expenses: expensesList,
         news: newsList,
         team: teamList,
         subscribers: subscribersList,
@@ -1322,6 +1435,10 @@
       if (Array.isArray(payload.donors)) {
         donorsList = payload.donors;
         localStorage.setItem('hm_donors', JSON.stringify(donorsList));
+      }
+      if (Array.isArray(payload.expenses)) {
+        expensesList = payload.expenses;
+        localStorage.setItem('hm_expenses', JSON.stringify(expensesList));
       }
       if (Array.isArray(payload.news)) {
         newsList = payload.news;
@@ -1351,6 +1468,7 @@
       applyCanvaLink();
       renderGallery();
       renderChildren();
+      renderExpenses();
       renderDonors();
       renderNews();
       renderTeam();
@@ -1402,12 +1520,110 @@
         if (Array.isArray(rows) && rows.length > 0 && rows[0].data) {
           applyStatePayload(rows[0].data);
         } else {
-          // Initialize cloud row with current default data
           await pushStateToCloud();
         }
       } catch (err) {
         console.warn('Initial cloud load fallback to localStorage:', err);
       }
+    }
+
+    // --- RECEIPT / PROOF LIGHTBOX ---
+    function openReceiptPreview(imgSrc, title, caption) {
+      if (!imgSrc) return;
+      document.getElementById('receiptPreviewImg').src = imgSrc;
+      document.getElementById('receiptPreviewTitle').textContent = title || 'Bukti Pembayaran / Struk';
+      document.getElementById('receiptPreviewCaption').textContent = caption || '';
+      openModal('receiptPreviewModal');
+    }
+
+    // --- EXPENSES LEDGER (TABEL PEMBELANJAAN & BUKTI STRUK) ---
+    function renderExpenses() {
+      const tbody = document.getElementById('expensesTableBody');
+      const totalBadge = document.getElementById('totalExpensesBadge');
+      if (!tbody || !totalBadge) return;
+
+      const total = expensesList.reduce((acc, item) => acc + Number(item.amount || 0), 0);
+      totalBadge.textContent = formatRupiah(total);
+
+      tbody.innerHTML = '';
+      if (expensesList.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-6 px-4 text-center text-forest-900/65 italic">
+              Belum ada catatan pembelanjaan yang ditambahkan.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      expensesList.forEach(exp => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-sand/60 transition';
+        const proofCellHtml = exp.receiptImg
+          ? `<button type="button" onclick="openReceiptPreview('${exp.receiptImg}', '${exp.program.replace(/'/g, "\\'")}', '${exp.date} — ${exp.item.replace(/'/g, "\\'")} (${formatRupiah(exp.amount)})')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-ocean-100 text-ocean-800 hover:bg-ocean-600 hover:text-white font-extrabold text-[11px] transition">
+               🧾 Lihat Bukti
+             </button>`
+          : `<span class="inline-flex items-center px-2.5 py-1 rounded-full bg-forest-50 text-forest-700 border border-forest-700/20 text-[10px] font-bold">✓ Terverifikasi Internal</span>`;
+
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 font-bold text-forest-900 whitespace-nowrap">${exp.date}</td>
+          <td class="py-3.5 px-4 font-semibold text-ocean-800">${exp.program}</td>
+          <td class="py-3.5 px-4 text-forest-900/85">${exp.item}</td>
+          <td class="py-3.5 px-4 font-extrabold text-forest-900 text-right whitespace-nowrap">${formatRupiah(exp.amount)}</td>
+          <td class="py-3.5 px-4 text-center whitespace-nowrap">
+            <div class="inline-flex items-center gap-1.5">
+              ${proofCellHtml}
+              <button type="button" onclick="deleteExpense('${exp.id}')" class="admin-only px-2 py-1 rounded-lg bg-red-100 text-red-700 hover:bg-red-200 text-[10px] font-bold" title="Hapus Baris">🗑️</button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openExpenseModal() {
+      document.getElementById('expDate').value = '';
+      document.getElementById('expAmount').value = '';
+      document.getElementById('expProgram').value = '';
+      document.getElementById('expItem').value = '';
+      document.getElementById('expReceiptFile').value = '';
+      openModal('expenseModal');
+    }
+
+    function saveExpenseRecord(e) {
+      e.preventDefault();
+      const date = document.getElementById('expDate').value.trim();
+      const amount = Number(document.getElementById('expAmount').value);
+      const program = document.getElementById('expProgram').value.trim();
+      const item = document.getElementById('expItem').value.trim();
+      const fileInput = document.getElementById('expReceiptFile');
+
+      if (fileInput.files && fileInput.files[0]) {
+        compressImageFile(fileInput.files[0], 900, (dataUrl) => {
+          expensesList.unshift({
+            id: 'exp-' + Date.now(),
+            date,
+            program,
+            item,
+            amount,
+            receiptImg: dataUrl
+          });
+          localStorage.setItem('hm_expenses', JSON.stringify(expensesList));
+          renderExpenses();
+          scheduleCloudSave();
+          closeModal('expenseModal');
+          showToast('Catatan pembelanjaan & bukti struk tersimpan ke Cloud!');
+        });
+      }
+    }
+
+    function deleteExpense(id) {
+      expensesList = expensesList.filter(x => x.id !== id);
+      localStorage.setItem('hm_expenses', JSON.stringify(expensesList));
+      renderExpenses();
+      scheduleCloudSave();
+      showToast('Baris catatan pembelanjaan dihapus.');
     }
 
     // --- INTERACTIVE 3 PILLARS DATA & CONTROLLER ---
@@ -1559,7 +1775,7 @@
     }
 
     function copyInauguralBulletin() {
-      const text = `🌿 *BULETIN EDISI PERDANA — HAKUNA MATATA PROJECT (HaMtaPro)*\n📍 Nabire, Papua Tengah | Edisi: Desember 2026 (Menuju Aksi 2027)\n_Empowering Generations, Nurturing the Earth, Building the Future_\n\nSalam Hangat dari Nabire,\nMenutup tahun 2026 dan menyongsong langkah perdana Hakuna Matata Project (HaMtaPro) di tahun 2027, kami tengah memetakan rekomendasi calon penerima *Hakuna Matata Scholarship* bersama para guru sekolah serta menyiapkan 3 fokus aksi utama:\n1. Scholarship & Academy (Beasiswa, mentorship, klub bahasa Inggris aktif & eko-literasi)\n2. Climate-Smart Agriculture di Sekolah (Penanaman pohon & hortikultura bersama DLH & Dinas Pertanian Nabire)\n3. Kemandirian Ekonomi Pemuda Kampung (Percontohan ayam petelur komunal bersama Dinas Peternakan Nabire)\n\n📝 Form Rekomendasi Guru: https://forms.gle/1diKJFdjxd6AtXVv5\n🌐 Website Resmi: https://jerryolsimunapendi-hamtapro.github.io/hakunamatataproject/\n📞 Sekretariat WA: +62 852-5500-0731`;
+      const text = `🌿 *BULETIN EDISI PERDANA — HAKUNA MATATA PROJECT (HaMtaPro)*\n📍 Nabire, Papua Tengah | Edisi: Desember 2026 (Menuju Aksi 2027)\n_Empowering Generations, Nurturing the Earth, Building the Future_\n\nSalam Hangat dari Nabire,\nMenutup tahun 2026 dan menyongsong langkah perdana Hakuna Matata Project (HaMtaPro) di tahun 2027, kami tengah memetakan rekomendasi calon penerima *Hakuna Matata Scholarship* bersama para guru sekolah serta menyiapkan 3 fokus aksi utama:\n1. Scholarship & Academy (Beasiswa, mentorship, klub bahasa Inggris aktif & eko-literasi)\n2. Climate-Smart Agriculture di Sekolah (Penanaman pohon & hortikultura bersama DLH & Dinas Pertanian Nabire)\n3. Kemandirian Ekonomi Pemuda Kampung (Percontohan ayam petelur komunal bersama Dinas Peternakan Nabire)\n\n📝 Form Rekomendasi Guru: https://forms.gle/1diKJFdjxd6AtXVv5\n🌐 Website Resmi: https://hakunamatataproject.org\n📞 Sekretariat WA: +62 852-5500-0731`;
       navigator.clipboard.writeText(text).then(() => {
         showToast('Naskah Buletin Edisi Perdana berhasil disalin!');
       });
@@ -1814,6 +2030,7 @@
         const isFunded = child.status === 'funded';
         const updates = child.updates || [];
         const latestUpdateDate = updates.length > 0 ? updates[0].date : (child.startDate || '');
+        const proofCount = updates.filter(u => u.receiptImg).length;
 
         if (!isFunded) {
           select.innerHTML += `<option value="Sponsor Pendidikan: ${child.name}">Sponsor Pendidikan: ${child.name} (${child.origin})</option>`;
@@ -1839,7 +2056,8 @@
               ${child.startDate ? `
                 <div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-[10px] font-bold">
                   <span class="px-2.5 py-0.5 rounded-full bg-forest-50 text-forest-900 border border-forest-700/20">📅 Sejak ${child.startDate}</span>
-                  ${latestUpdateDate ? `<span class="px-2.5 py-0.5 rounded-full bg-ocean-100/70 text-ocean-800">Aktif • Update: ${latestUpdateDate}</span>` : ''}
+                  ${latestUpdateDate ? `<span class="px-2.5 py-0.5 rounded-full bg-ocean-100/70 text-ocean-800">Update: ${latestUpdateDate}</span>` : ''}
+                  ${proofCount > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-sun-100 text-sun-600">🧾 ${proofCount} Bukti Bayar</span>` : ''}
                 </div>
               ` : ''}
 
@@ -1853,7 +2071,7 @@
           <div class="px-6 pb-6 space-y-2">
             <div class="flex items-center gap-2">
               <button type="button" onclick="openChildDetail('${child.id}')" class="flex-1 py-2.5 rounded-full border border-forest-900/20 text-xs font-bold text-forest-900 hover:bg-sand transition">
-                Cerita &amp; Riwayat (${updates.length})
+                Cerita &amp; Bukti Bayar (${updates.length})
               </button>
               ${isFunded
                 ? `<button type="button" onclick="selectChildForDonation('Program Umum (Beasiswa & Konservasi)')" class="flex-1 py-2.5 rounded-full bg-forest-100 text-forest-900 text-xs font-bold hover:bg-forest-200 transition">Dukung Program</button>`
@@ -1924,12 +2142,20 @@
       }
 
       timelineEl.innerHTML = updates.map((u, index) => `
-        <div class="p-3 rounded-2xl bg-forest-50 border border-forest-700/20 text-xs">
-          <div class="flex items-center justify-between gap-2">
+        <div class="p-3.5 rounded-2xl bg-forest-50 border border-forest-700/20 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="font-extrabold text-forest-900">📅 ${u.date} ${index === 0 ? '<span class="ml-1 px-2 py-0.5 rounded-full bg-forest-700 text-white text-[10px]">Terbaru</span>' : ''}</span>
             <span class="font-bold text-ocean-600">${u.amount}</span>
           </div>
-          <p class="text-forest-900/80 mt-1 leading-relaxed">${u.note}</p>
+          <p class="text-forest-900/80 mt-1.5 leading-relaxed">${u.note}</p>
+          ${u.receiptImg ? `
+            <div class="mt-2.5 pt-2 border-t border-forest-700/15 flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-forest-800">🧾 Bukti Transfer / Kuitansi Terlampir</span>
+              <button type="button" onclick="openReceiptPreview('${u.receiptImg}', 'Bukti Pembayaran — ${child.name.replace(/'/g, "\\'")}', '${u.date} • ${u.amount.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-full bg-ocean-600 text-white text-[11px] font-extrabold hover:bg-ocean-800 transition">
+                Lihat Bukti Transfer →
+              </button>
+            </div>
+          ` : ''}
         </div>
       `).join('');
     }
@@ -1957,25 +2183,34 @@
       const date = document.getElementById('updateDateInput').value.trim();
       const amount = document.getElementById('updateAmountInput').value.trim();
       const note = document.getElementById('updateNoteInput').value.trim();
+      const receiptInput = document.getElementById('updateReceiptInput');
 
-      childrenList = childrenList.map(c => {
-        if (c.id === activeChildId) {
-          const existing = c.updates || [];
-          return {
-            ...c,
-            startDate: c.startDate || date,
-            updates: [{ date, amount, note }, ...existing]
-          };
-        }
-        return c;
-      });
-      localStorage.setItem('hm_children', JSON.stringify(childrenList));
-      renderChildren();
-      const updatedChild = childrenList.find(c => c.id === activeChildId);
-      if (updatedChild) renderChildTimeline(updatedChild);
-      scheduleCloudSave();
-      e.target.reset();
-      showToast('Catatan penyaluran & perkembangan tersimpan ke Cloud!');
+      const commitUpdate = (receiptImg) => {
+        childrenList = childrenList.map(c => {
+          if (c.id === activeChildId) {
+            const existing = c.updates || [];
+            return {
+              ...c,
+              startDate: c.startDate || date,
+              updates: [{ date, amount, note, receiptImg: receiptImg || '' }, ...existing]
+            };
+          }
+          return c;
+        });
+        localStorage.setItem('hm_children', JSON.stringify(childrenList));
+        renderChildren();
+        const updatedChild = childrenList.find(c => c.id === activeChildId);
+        if (updatedChild) renderChildTimeline(updatedChild);
+        scheduleCloudSave();
+        e.target.reset();
+        showToast('Catatan penyaluran & bukti bayar tersimpan ke Cloud!');
+      };
+
+      if (receiptInput && receiptInput.files && receiptInput.files[0]) {
+        compressImageFile(receiptInput.files[0], 900, commitUpdate);
+      } else {
+        commitUpdate('');
+      }
     }
 
     function selectChildForDonation(childName) {
@@ -2011,7 +2246,7 @@
           showToast('Profil & foto penerima beasiswa tersimpan ke Cloud!');
         } else {
           const initialUpdates = (status === 'funded' && startDate)
-            ? [{ date: startDate, amount: `${formatRupiah(target)} (Pembayaran Langsung ke Sekolah/Kursus)`, note: 'Mulai menerima dukungan aktif Hakuna Matata Scholarship.' }]
+            ? [{ date: startDate, amount: `${formatRupiah(target)} (Pembayaran Langsung ke Sekolah/Kursus)`, note: 'Mulai menerima dukungan aktif Hakuna Matata Scholarship.', receiptImg: '' }]
             : [];
           childrenList.push({
             id: 'child-' + Date.now(),
@@ -2245,7 +2480,7 @@
     }
 
     function exportAllJSON() {
-      const blob = new Blob([JSON.stringify({ gallery: galleryList, news: newsList, children: childrenList, donors: donorsList, team: teamList, subscribers: subscribersList }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ gallery: galleryList, news: newsList, children: childrenList, expenses: expensesList, donors: donorsList, team: teamList, subscribers: subscribersList }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'hakuna-matata-project-backup.json';
@@ -2353,7 +2588,7 @@
         });
       }
 
-      digest += `♥ *Dukung Pendidikan Anak & Aksi Konservasi:*\nKunjungi website resmi kami di https://jerryolsimunapendi-hamtapro.github.io/hakunamatataproject/ atau hubungi Sekretariat (WA: +62 852-5500-0731).\n\nSalam hangat tanpa kekhawatiran,\n*Tim Hakuna Matata Project*`;
+      digest += `♥ *Dukung Pendidikan Anak & Aksi Konservasi:*\nKunjungi website resmi kami di https://hakunamatataproject.org atau hubungi Sekretariat (WA: +62 852-5500-0731).\n\nSalam hangat tanpa kekhawatiran,\n*Tim Hakuna Matata Project*`;
       document.getElementById('digestOutput').value = digest;
     }
 
@@ -2531,6 +2766,7 @@
     applyCanvaLink();
     renderGallery();
     renderChildren();
+    renderExpenses();
     renderDonors();
     renderNews();
     renderTeam();
