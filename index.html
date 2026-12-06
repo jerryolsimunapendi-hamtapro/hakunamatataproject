@@ -95,13 +95,7 @@
       <!-- Brand Identity & Logo -->
       <a href="#top" onclick="switchPage('home')" class="flex items-center gap-3 min-w-0">
         <div id="navLogoContainer" class="w-12 h-12 rounded-xl bg-white border border-forest-900/15 flex items-center justify-center overflow-hidden shadow-xs p-1 shrink-0">
-          <img
-            src="logo-hakuna-matata.jpeg"
-            alt="Logo Hakuna Matata Project"
-            class="w-full h-full object-contain"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-          />
-          <svg viewBox="0 0 260 200" class="hidden w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emblem Hakuna Matata Project">
+          <svg viewBox="0 0 260 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emblem Hakuna Matata Project">
             <defs>
               <linearGradient id="navEmblemGrad" x1="25" y1="165" x2="235" y2="25" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#0D3B26"/>
@@ -142,7 +136,7 @@
         <button type="button" id="langBtn" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-full text-xs font-extrabold border border-forest-900/20 bg-sand hover:bg-forest-100 text-forest-900 transition">
           ID / EN
         </button>
-        <a href="https://wa.me/6285255000731?text=Halo%20Hakuna%20Matata%20Project%20Nabire,%20saya%20ingin%20berdiskusi%20mengenai%20program%20dan%20kolaborasi." target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-sun-500 text-forest-950 hover:bg-sun-400 transition shadow-xs" data-i18n="nav_cta">
+        <a id="headerWaLink" href="https://wa.me/6285255000731?text=Halo%20Hakuna%20Matata%20Project%20Nabire,%20saya%20ingin%20berdiskusi%20mengenai%20program%20dan%20kolaborasi." target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold bg-sun-500 text-forest-950 hover:bg-sun-400 transition shadow-xs" data-i18n="nav_cta">
           💬 WhatsApp Kami
         </a>
         <button type="button" onclick="toggleMobileNav()" aria-label="Menu Navigasi" class="lg:hidden p-2 rounded-xl border border-forest-900/15 text-forest-900 hover:bg-sand">
@@ -173,13 +167,7 @@
         <div class="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
           <div class="inline-flex items-center gap-4 bg-white/95 text-forest-950 px-5 py-3.5 rounded-2xl shadow-lg border border-white/40 mb-6">
             <div id="heroLogoContainer" class="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center shrink-0">
-              <img
-                src="logo-hakuna-matata.jpeg"
-                alt="Logo Resmi Hakuna Matata Project"
-                class="w-full h-full object-contain"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
-              />
-              <svg viewBox="0 0 260 200" class="hidden w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg viewBox="0 0 260 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   <linearGradient id="heroEmblemGrad" x1="25" y1="165" x2="235" y2="25" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#0D3B26"/>
@@ -282,7 +270,7 @@
   <div class="papua-batik-strip" aria-hidden="true"></div>
 
   <!-- QUICK PAGE OVERVIEW CARDS ON HOME PAGE -->
-  <section id="homeOverview" data-page-section="home" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+  <section id="homeOverview" data-page-section="home" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <button type="button" onclick="switchPage('profile')" class="text-left p-5 rounded-3xl bg-white border border-forest-900/10 shadow-xs card-lift">
         <span class="text-xs font-extrabold text-ocean-600 uppercase">Halaman 01</span>
@@ -304,6 +292,24 @@
         <h3 class="font-serif text-lg font-bold text-forest-900 mt-1">Berita, Buletin &amp; Pengurus</h3>
         <p class="text-xs text-forest-900/75 mt-1">Buletin perdana, dokumentasi kegiatan nyata, dan struktur pengurus.</p>
       </button>
+    </div>
+
+    <!-- MITRA & KOLABORASI SECTION -->
+    <div id="partnersSection" class="bg-white rounded-3xl p-7 sm:p-10 shadow-xs border border-forest-900/10">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-forest-900/10 pb-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-ocean-600" data-i18n="partners_tag">Jejaring &amp; Kemitraan</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1" data-i18n="partners_title">Mitra &amp; Kolaborasi</h2>
+          <p class="text-xs sm:text-sm text-forest-900/75 mt-1.5 max-w-2xl" data-i18n="partners_desc">
+            Klik pada logo atau kartu mitra untuk mengunjungi laman resmi lembaga dan komunitas kolaborator kami.
+          </p>
+        </div>
+        <button type="button" onclick="openAddPartnerModal()" class="admin-only self-start sm:self-auto px-4 py-2.5 rounded-full bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 transition shadow-xs">
+          + Tambah Mitra &amp; Logo
+        </button>
+      </div>
+
+      <div id="partnersGrid" class="mt-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></div>
     </div>
   </section>
 
@@ -625,7 +631,7 @@
       <div class="mt-12 grid lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-forest-900/10">
           <h3 class="font-serif text-2xl font-bold text-forest-900">2. Formulir Komitmen Dukungan &amp; Sponsorship</h3>
-          <p class="text-xs text-forest-900/70 mt-1">Catatan: Nomor rekening resmi organisasi sedang dalam proses penerbitan perbankan setelah proses legalitas selesai.</p>
+          <p class="text-xs text-forest-900/70 mt-1">Catatan: Nomor rekening resmi organisasi dapat dikelola langsung oleh pengurus pada panel informasi di samping.</p>
 
           <form id="donationForm" onsubmit="submitDonation(event)" class="mt-5 space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
@@ -673,17 +679,22 @@
 
         <!-- Status Rekening & Dinding Pendonor -->
         <div class="lg:col-span-5 space-y-6">
-          <div class="bg-forest-900 noken-weave-bg text-white rounded-3xl p-6 sm:p-7 shadow-sm">
-            <span class="px-3 py-1 rounded-full bg-sun-500/20 text-sun-400 text-[11px] font-extrabold uppercase tracking-wider">
-              Status Perbankan Organisasi
-            </span>
-            <h3 class="font-serif text-xl font-bold mt-3">Rekening Resmi dalam Proses Penerbitan</h3>
-            <p class="text-xs text-white/85 mt-2.5 leading-relaxed">
-              Demi menjamin akuntabilitas penuh dan tata kelola keuangan yang transparan, rekening resmi atas nama <strong>Hakuna Matata Project</strong> akan dibuka segera setelah pengesahan dokumen administrasi organisasi selesai.
-            </p>
-            <div class="mt-4 pt-4 border-t border-white/15 text-xs text-white/80 space-y-1">
-              <div>📍 Sekretariat: KPR Nabarua, Blok D No. 9, Nabire</div>
-              <div>📞 Kontak Resmi: +62 852-5500-0731</div>
+          <div id="bankContactCard" class="bg-forest-900 noken-weave-bg text-white rounded-3xl p-6 sm:p-7 shadow-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span id="bankStatusBadge" class="px-3 py-1 rounded-full bg-sun-500/20 text-sun-400 text-[11px] font-extrabold uppercase tracking-wider">
+                Status Perbankan Organisasi
+              </span>
+              <button type="button" onclick="openContactBankModal()" class="admin-only px-3 py-1 rounded-full bg-sun-500 text-forest-950 hover:bg-sun-400 text-[11px] font-extrabold transition">
+                ✏️ Edit Info Kontak &amp; Rekening
+              </button>
+            </div>
+
+            <div id="bankDisplayContent"></div>
+
+            <div class="mt-4 pt-4 border-t border-white/15 text-xs text-white/85 space-y-1.5">
+              <div>📍 Sekretariat: <span id="displayAddress">KPR Nabarua, Blok D No. 9, Nabire, Central Papua</span></div>
+              <div>📞 Kontak Resmi: <span id="displayPhone">+62 852-5500-0731</span></div>
+              <div>✉️ Email: <span id="displayEmail">jerryoliversimunapendi1@gmail.com</span></div>
             </div>
           </div>
 
@@ -894,7 +905,7 @@
       <div class="max-w-2xl">
         <span class="text-xs font-extrabold uppercase tracking-widest text-sun-400">Governance &amp; Structure</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Struktur Pengurus &amp; Sekretariat</h2>
-        <p class="text-sm text-white/80 mt-2">KPR Nabarua, Blok D No. 9, Nabire, Central Papua • Email: jerryoliversimunapendi1@gmail.com</p>
+        <p id="teamAddressSubtitle" class="text-sm text-white/80 mt-2">KPR Nabarua, Blok D No. 9, Nabire, Central Papua • Email: jerryoliversimunapendi1@gmail.com</p>
       </div>
 
       <div id="teamGrid" class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
@@ -906,17 +917,118 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-center sm:text-left">
       <div>
         <strong class="text-white text-sm">HAKUNA MATATA PROJECT</strong> — <em>No Worries</em>
-        <p class="mt-1 text-white/60">KPR Nabarua, Blok D No. 9, Nabire, Central Papua • WA: +62 852-5500-0731</p>
+        <p id="footerContactLine" class="mt-1 text-white/60">KPR Nabarua, Blok D No. 9, Nabire, Central Papua • WA: +62 852-5500-0731</p>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="mailto:jerryoliversimunapendi1@gmail.com" class="hover:text-sun-400 transition">jerryoliversimunapendi1@gmail.com</a>
+        <a id="footerEmailLink" href="mailto:jerryoliversimunapendi1@gmail.com" class="hover:text-sun-400 transition">jerryoliversimunapendi1@gmail.com</a>
         <a href="https://jerrless.blogspot.com" target="_blank" rel="noopener" class="hover:text-sun-400 transition">Publikasi Jerrless</a>
+        <button type="button" onclick="openContactBankModal()" class="admin-only px-3 py-1 rounded-full bg-sun-500/20 hover:bg-sun-500/30 text-sun-400 text-[11px] font-bold transition">
+          ✏️ Edit Kontak &amp; Rekening
+        </button>
         <button type="button" id="adminLockBtn" onclick="toggleAdminAccess()" class="px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white/80 text-[11px] font-bold transition">
           🔒 Mode Admin
         </button>
       </div>
     </div>
   </footer>
+
+  <!-- MODAL: EDIT INFORMASI KONTAK & REKENING ORGANISASI -->
+  <div id="contactBankModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-xl font-bold text-forest-900">Edit Informasi Kontak &amp; Rekening Resmi</h3>
+        <button type="button" onclick="closeModal('contactBankModal')" class="text-forest-900 font-bold">✕</button>
+      </div>
+      <form onsubmit="saveContactAndBank(event)" class="space-y-4 text-sm">
+        <div class="p-4 rounded-2xl bg-sand border border-forest-900/10 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-ocean-600">1. Informasi Kontak Sekretariat</div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Nomor WhatsApp Resmi (Tampilan) *</label>
+            <input type="text" id="cbPhoneDisplay" required placeholder="+62 852-5500-0731" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Nomor WhatsApp Link (Angka saja diawali 62) *</label>
+            <input type="text" id="cbPhoneWa" required placeholder="6285255000731" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Alamat Email Resmi *</label>
+            <input type="email" id="cbEmail" required placeholder="jerryoliversimunapendi1@gmail.com" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Alamat Sekretariat *</label>
+            <input type="text" id="cbAddress" required placeholder="KPR Nabarua, Blok D No. 9, Nabire, Central Papua" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs" />
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-forest-50 border border-forest-700/20 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-forest-900">2. Informasi Rekening Bank Organisasi</div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Status Rekening *</label>
+            <select id="cbBankStatus" onchange="toggleBankFieldsVisibility()" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs font-bold">
+              <option value="pending">⏳ Dalam Proses Penerbitan (Belum Dipublikasikan)</option>
+              <option value="active">✓ Aktif &amp; Resmi (Tampilkan Nomor Rekening ke Publik)</option>
+            </select>
+          </div>
+          <div id="activeBankFields" class="space-y-3 hidden">
+            <div>
+              <label class="block text-xs font-bold mb-1">Nama Bank *</label>
+              <input type="text" id="cbBankName" placeholder="Contoh: Bank Papua / BRI / Mandiri" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Nomor Rekening *</label>
+              <input type="text" id="cbAccountNumber" placeholder="Contoh: 1234-5678-9012" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Atas Nama Pemilik Rekening *</label>
+              <input type="text" id="cbAccountHolder" placeholder="Contoh: Perkumpulan Hakuna Matata Project" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Catatan Tambahan Transparansi</label>
+            <textarea id="cbBankNote" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs"></textarea>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('contactBankModal')" class="px-4 py-2 rounded-full border text-xs font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white text-xs font-bold">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH MITRA & KOLABORASI -->
+  <div id="partnerModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-xl font-bold text-forest-900">Tambah Mitra &amp; Kolaborasi</h3>
+        <button type="button" onclick="closeModal('partnerModal')" class="text-forest-900 font-bold">✕</button>
+      </div>
+      <form onsubmit="savePartner(event)" class="space-y-3.5 text-sm">
+        <div>
+          <label class="block text-xs font-bold mb-1">Nama Lembaga / Komunitas Mitra *</label>
+          <input type="text" id="partnerName" required placeholder="Contoh: Yayasan Mutiara Hitam Papua (YMHP)" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Peran / Kategori Kemitraan *</label>
+          <input type="text" id="partnerRole" required placeholder="Contoh: Mitra Pendidikan & Pemberdayaan" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">URL / Link Website Mitra *</label>
+          <input type="url" id="partnerUrl" required placeholder="https://contohwebsite.org" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Unggah Logo Merek Mitra (Opsional)</label>
+          <input type="file" id="partnerLogoFile" accept="image/*" class="w-full text-xs" />
+          <p class="text-[11px] text-forest-900/60 mt-1">Jika logo tidak diunggah, otomatis menampilkan emblem inisial nama mitra.</p>
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('partnerModal')" class="px-4 py-2 rounded-full border text-xs font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white text-xs font-bold">Simpan Mitra</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- MODAL: LOGIN ADMIN PENGURUS -->
   <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
@@ -925,7 +1037,7 @@
         <h3 class="font-serif text-lg font-bold text-forest-900">Akses Admin Pengurus</h3>
         <button type="button" onclick="closeModal('adminLoginModal')" class="text-forest-900 font-bold">✕</button>
       </div>
-      <p class="text-xs text-forest-900/75 mb-4">Masukkan kode sandi pengurus untuk memunculkan tombol unggah foto, profil pengurus, dan berita.</p>
+      <p class="text-xs text-forest-900/75 mb-4">Masukkan kode sandi pengurus (<code class="bg-sand px-1.5 py-0.5 rounded font-bold">hamtapro2027</code>) untuk memunculkan tombol pengelolaan kontak, rekening, mitra, foto, dan berita.</p>
       <form onsubmit="verifyAdminPasscode(event)" class="space-y-3">
         <input type="password" id="adminPasscodeInput" required placeholder="Kode sandi admin..." class="w-full px-3.5 py-2.5 rounded-xl border border-forest-900/20 bg-sand text-sm" />
         <div class="flex justify-end gap-2">
@@ -1167,6 +1279,26 @@
       window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 4200);
     }
 
+    function copyTextSafe(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(successMsg);
+    }
+
     function compressImageFile(file, maxWidth, callback) {
       const reader = new FileReader();
       reader.onload = function (ev) {
@@ -1191,6 +1323,49 @@
     }
 
     // --- DEFAULT DATA ---
+    const defaultContactAndBank = {
+      phoneDisplay: '+62 852-5500-0731',
+      phoneWa: '6285255000731',
+      email: 'jerryoliversimunapendi1@gmail.com',
+      address: 'KPR Nabarua, Blok D No. 9, Nabire, Central Papua',
+      bankStatus: 'pending',
+      bankName: '',
+      accountNumber: '',
+      accountHolder: 'Hakuna Matata Project',
+      bankNote: 'Demi menjamin akuntabilitas penuh dan tata kelola keuangan yang transparan, rekening resmi atas nama Hakuna Matata Project akan dibuka segera setelah pengesahan dokumen administrasi organisasi selesai.'
+    };
+
+    const defaultPartners = [
+      {
+        id: 'partner-ymhp',
+        name: 'Yayasan Mutiara Hitam Papua (YMHP)',
+        role: 'Mitra Pendidikan & Pengembangan Masyarakat',
+        url: 'https://www.instagram.com/mutiarahitampapua/',
+        logo: ''
+      },
+      {
+        id: 'partner-bpn',
+        name: 'Black Pearl Network (BPN) Australia',
+        role: 'Jejaring Pertukaran Pemuda & Mentorship',
+        url: 'https://www.blackpearlnetwork.org.au/',
+        logo: ''
+      },
+      {
+        id: 'partner-pts',
+        name: 'Papua Trada Sampah (PTS) Nabire',
+        role: 'Kolaborator Konservasi & Aksi Lingkungan',
+        url: 'https://www.instagram.com/papuatradasampah/',
+        logo: ''
+      },
+      {
+        id: 'partner-jerrless',
+        name: 'Jerrless Eco-Literacy & Publications',
+        role: 'Media Publikasi & Literasi Lingkungan',
+        url: 'https://jerrless.blogspot.com',
+        logo: ''
+      }
+    ];
+
     const defaultGallery = [];
     const defaultChildren = [
       {
@@ -1278,6 +1453,8 @@
       localStorage.setItem('hm_clean_slate_v5', 'true');
     }
 
+    let contactBankData = JSON.parse(localStorage.getItem('hm_contact_bank')) || defaultContactAndBank;
+    let partnersList = JSON.parse(localStorage.getItem('hm_partners')) || defaultPartners;
     let galleryList = JSON.parse(localStorage.getItem('hm_gallery')) || defaultGallery;
     let childrenList = JSON.parse(localStorage.getItem('hm_children')) || defaultChildren;
     let donorsList = JSON.parse(localStorage.getItem('hm_donors')) || defaultDonors;
@@ -1288,6 +1465,201 @@
     let currentPage = 'home';
     let activePillarKey = null;
     let activeChildId = null;
+
+    // --- CONTACT & BANK ACCOUNT MANAGEMENT ---
+    function renderContactAndBank() {
+      const cb = contactBankData;
+
+      const headerWa = document.getElementById('headerWaLink');
+      if (headerWa) {
+        headerWa.href = `https://wa.me/${cb.phoneWa}?text=Halo%20Hakuna%20Matata%20Project%20Nabire,%20saya%20ingin%20berdiskusi%20mengenai%20program%20dan%20kolaborasi.`;
+      }
+
+      const dispAddr = document.getElementById('displayAddress');
+      const dispPhone = document.getElementById('displayPhone');
+      const dispEmail = document.getElementById('displayEmail');
+      if (dispAddr) dispAddr.textContent = cb.address;
+      if (dispPhone) dispPhone.textContent = cb.phoneDisplay;
+      if (dispEmail) dispEmail.textContent = cb.email;
+
+      const teamSub = document.getElementById('teamAddressSubtitle');
+      if (teamSub) teamSub.textContent = `${cb.address} • Email: ${cb.email}`;
+
+      const footerLine = document.getElementById('footerContactLine');
+      if (footerLine) footerLine.textContent = `${cb.address} • WA: ${cb.phoneDisplay}`;
+
+      const footerEmail = document.getElementById('footerEmailLink');
+      if (footerEmail) {
+        footerEmail.href = `mailto:${cb.email}`;
+        footerEmail.textContent = cb.email;
+      }
+
+      const badgeEl = document.getElementById('bankStatusBadge');
+      const contentEl = document.getElementById('bankDisplayContent');
+      if (!badgeEl || !contentEl) return;
+
+      if (cb.bankStatus === 'active' && cb.accountNumber) {
+        badgeEl.textContent = '✓ Rekening Resmi Organisasi';
+        badgeEl.className = 'px-3 py-1 rounded-full bg-forest-700 text-white text-[11px] font-extrabold uppercase tracking-wider';
+        contentEl.innerHTML = `
+          <h3 class="font-serif text-xl font-bold mt-3">${cb.bankName}</h3>
+          <div class="mt-3 p-3.5 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-between gap-2">
+            <div>
+              <span class="block text-[10px] uppercase tracking-wider text-sun-400 font-bold">Nomor Rekening Resmi</span>
+              <span class="block font-mono text-lg sm:text-xl font-extrabold tracking-wide text-white mt-0.5">${cb.accountNumber}</span>
+              <span class="block text-xs text-white/85 mt-0.5">a.n. <strong>${cb.accountHolder}</strong></span>
+            </div>
+            <button type="button" onclick="copyAccountNumber()" class="px-3.5 py-2 rounded-xl bg-sun-500 text-forest-950 hover:bg-sun-400 text-xs font-extrabold shrink-0 transition">
+              📋 Salin
+            </button>
+          </div>
+          ${cb.bankNote ? `<p class="text-xs text-white/80 mt-2.5 leading-relaxed">${cb.bankNote}</p>` : ''}
+        `;
+      } else {
+        badgeEl.textContent = 'Status Perbankan Organisasi';
+        badgeEl.className = 'px-3 py-1 rounded-full bg-sun-500/20 text-sun-400 text-[11px] font-extrabold uppercase tracking-wider';
+        contentEl.innerHTML = `
+          <h3 class="font-serif text-xl font-bold mt-3">Rekening Resmi dalam Proses Penerbitan</h3>
+          <p class="text-xs text-white/85 mt-2.5 leading-relaxed">${cb.bankNote}</p>
+        `;
+      }
+    }
+
+    function copyAccountNumber() {
+      if (!contactBankData.accountNumber) return;
+      copyTextSafe(contactBankData.accountNumber, `Nomor rekening ${contactBankData.accountNumber} (${contactBankData.bankName}) berhasil disalin!`);
+    }
+
+    function toggleBankFieldsVisibility() {
+      const status = document.getElementById('cbBankStatus').value;
+      const fieldsBox = document.getElementById('activeBankFields');
+      if (status === 'active') {
+        fieldsBox.classList.remove('hidden');
+      } else {
+        fieldsBox.classList.add('hidden');
+      }
+    }
+
+    function openContactBankModal() {
+      const cb = contactBankData;
+      document.getElementById('cbPhoneDisplay').value = cb.phoneDisplay;
+      document.getElementById('cbPhoneWa').value = cb.phoneWa;
+      document.getElementById('cbEmail').value = cb.email;
+      document.getElementById('cbAddress').value = cb.address;
+      document.getElementById('cbBankStatus').value = cb.bankStatus || 'pending';
+      document.getElementById('cbBankName').value = cb.bankName || '';
+      document.getElementById('cbAccountNumber').value = cb.accountNumber || '';
+      document.getElementById('cbAccountHolder').value = cb.accountHolder || 'Hakuna Matata Project';
+      document.getElementById('cbBankNote').value = cb.bankNote || '';
+      toggleBankFieldsVisibility();
+      openModal('contactBankModal');
+    }
+
+    function saveContactAndBank(e) {
+      e.preventDefault();
+      contactBankData = {
+        phoneDisplay: document.getElementById('cbPhoneDisplay').value.trim(),
+        phoneWa: document.getElementById('cbPhoneWa').value.replace(/\D/g, ''),
+        email: document.getElementById('cbEmail').value.trim(),
+        address: document.getElementById('cbAddress').value.trim(),
+        bankStatus: document.getElementById('cbBankStatus').value,
+        bankName: document.getElementById('cbBankName').value.trim(),
+        accountNumber: document.getElementById('cbAccountNumber').value.trim(),
+        accountHolder: document.getElementById('cbAccountHolder').value.trim(),
+        bankNote: document.getElementById('cbBankNote').value.trim()
+      };
+      localStorage.setItem('hm_contact_bank', JSON.stringify(contactBankData));
+      renderContactAndBank();
+      closeModal('contactBankModal');
+      showToast('Informasi kontak dan rekening organisasi berhasil diperbarui!');
+    }
+
+    // --- PARTNERS & COLLABORATION MANAGEMENT ---
+    function renderPartners() {
+      const grid = document.getElementById('partnersGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      if (partnersList.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-2xl bg-sand border-2 border-dashed border-forest-900/15 p-6 text-center text-xs text-forest-900/70">
+            Belum ada data mitra yang ditambahkan. Klik tombol <strong>+ Tambah Mitra &amp; Logo</strong> di Mode Admin untuk menampilkan mitra kolaborasi.
+          </div>
+        `;
+        return;
+      }
+
+      partnersList.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'group relative rounded-2xl bg-sand border border-forest-900/10 p-5 flex flex-col justify-between card-lift hover:border-ocean-600/40';
+
+        const logoDisplay = p.logo
+          ? `<img src="${p.logo}" alt="Logo ${p.name}" class="h-14 w-auto max-w-[140px] object-contain mx-auto transition duration-300 group-hover:scale-105" />`
+          : `<div class="w-14 h-14 mx-auto rounded-2xl bg-forest-900 text-sun-400 font-serif font-bold text-lg flex items-center justify-center shadow-xs">${getInitials(p.name)}</div>`;
+
+        card.innerHTML = `
+          <a href="${p.url}" target="_blank" rel="noopener" class="block text-center focus:outline-none">
+            <div class="h-16 flex items-center justify-center mb-3 bg-white rounded-xl p-2 border border-forest-900/5">
+              ${logoDisplay}
+            </div>
+            <h3 class="font-bold text-forest-950 text-xs sm:text-sm leading-snug group-hover:text-ocean-600 transition">${p.name}</h3>
+            <p class="text-[11px] text-forest-900/70 mt-1 line-clamp-2">${p.role}</p>
+            <span class="mt-3 inline-flex items-center gap-1 text-[11px] font-extrabold text-ocean-600 group-hover:underline">
+              Kunjungi Website ↗
+            </span>
+          </a>
+          <div class="admin-only mt-3 pt-2.5 border-t border-forest-900/10 flex justify-center">
+            <button type="button" onclick="deletePartner('${p.id}')" class="px-3 py-1 rounded-full bg-red-100 text-red-700 hover:bg-red-200 text-[10px] font-bold transition">
+              🗑️ Hapus Mitra
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openAddPartnerModal() {
+      document.getElementById('partnerName').value = '';
+      document.getElementById('partnerRole').value = '';
+      document.getElementById('partnerUrl').value = '';
+      document.getElementById('partnerLogoFile').value = '';
+      openModal('partnerModal');
+    }
+
+    function savePartner(e) {
+      e.preventDefault();
+      const name = document.getElementById('partnerName').value.trim();
+      const role = document.getElementById('partnerRole').value.trim();
+      const url = document.getElementById('partnerUrl').value.trim();
+      const fileInput = document.getElementById('partnerLogoFile');
+
+      const commitPartner = (logoDataUrl) => {
+        partnersList.push({
+          id: 'partner-' + Date.now(),
+          name,
+          role,
+          url,
+          logo: logoDataUrl || ''
+        });
+        localStorage.setItem('hm_partners', JSON.stringify(partnersList));
+        renderPartners();
+        closeModal('partnerModal');
+        showToast(`Mitra "${name}" berhasil ditambahkan!`);
+      };
+
+      if (fileInput.files && fileInput.files[0]) {
+        compressImageFile(fileInput.files[0], 400, commitPartner);
+      } else {
+        commitPartner('');
+      }
+    }
+
+    function deletePartner(id) {
+      partnersList = partnersList.filter(p => p.id !== id);
+      localStorage.setItem('hm_partners', JSON.stringify(partnersList));
+      renderPartners();
+      showToast('Mitra telah dihapus dari daftar.');
+    }
 
     // --- INTERACTIVE 3 PILLARS DATA & CONTROLLER ---
     const pillarsMeta = {
@@ -1318,7 +1690,7 @@
           '• Riset Aksi Lokal: Pemetaan sederhana persoalan sampah, pesisir, dan pertanian bersama pelajar.',
           '• Jejaring Pertukaran Ilmu lintas mentor nasional dan internasional.'
         ],
-        ctaHtml: `<a href="https://wa.me/6285255000731?text=Halo%20HaMtaPro,%20saya%20tertarik%20menjadi%20mentor/relawan%20di%20Hakuna%20Matata%20Academy." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-forest-900 text-white text-xs font-extrabold hover:bg-forest-800 transition">💬 Gabung sebagai Mentor / Relawan</a>`
+        ctaHtml: `<a href="https://wa.me/${contactBankData.phoneWa}?text=Halo%20HaMtaPro,%20saya%20tertarik%20menjadi%20mentor/relawan%20di%20Hakuna%20Matata%20Academy." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-forest-900 text-white text-xs font-extrabold hover:bg-forest-800 transition">💬 Gabung sebagai Mentor / Relawan</a>`
       },
       action: {
         badge: 'Pilar 03 • Aksi & Pengabdian',
@@ -1331,7 +1703,7 @@
           '• Aksi Bersih Lingkungan & Edukasi Pilah Sampah di sekolah serta ruang publik.',
           '• Pemberdayaan Ekonomi Pemuda Kampung: Percontohan peternakan ayam petelur komunal bersama Dinas Peternakan Kab. Nabire.'
         ],
-        ctaHtml: `<a href="https://wa.me/6285255000731?text=Halo%20HaMtaPro,%20kami%20ingin%20berkolaborasi%20program%20sekolah/lingkungan%20Hakuna%20Matata%20Action." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-forest-900 text-white text-xs font-extrabold hover:bg-forest-800 transition">🌱 Ajukan Kemitraan Sekolah / Kampung</a>`
+        ctaHtml: `<a href="https://wa.me/${contactBankData.phoneWa}?text=Halo%20HaMtaPro,%20kami%20ingin%20berkolaborasi%20program%20sekolah/lingkungan%20Hakuna%20Matata%20Action." target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-forest-900 text-white text-xs font-extrabold hover:bg-forest-800 transition">🌱 Ajukan Kemitraan Sekolah / Kampung</a>`
       }
     };
 
@@ -1437,10 +1809,8 @@
     }
 
     function copyInauguralBulletin() {
-      const text = `🌿 *BULETIN EDISI PERDANA — HAKUNA MATATA PROJECT (HaMtaPro)*\n📍 Nabire, Papua Tengah | Edisi: Desember 2026 (Menuju Aksi 2027)\n_Empowering Generations, Nurturing the Earth, Building the Future_\n\nSalam Hangat dari Nabire,\nMenutup tahun 2026 dan menyongsong langkah perdana Hakuna Matata Project (HaMtaPro) di tahun 2027, kami tengah memetakan rekomendasi calon penerima *Hakuna Matata Scholarship* bersama para guru sekolah serta menyiapkan 3 fokus aksi utama:\n1. Scholarship & Academy (Beasiswa, mentorship, klub bahasa Inggris aktif & eko-literasi)\n2. Climate-Smart Agriculture di Sekolah (Penanaman pohon & hortikultura bersama DLH & Dinas Pertanian Nabire)\n3. Kemandirian Ekonomi Pemuda Kampung (Percontohan ayam petelur komunal bersama Dinas Peternakan Nabire)\n\n📝 Form Rekomendasi Guru: https://forms.gle/1diKJFdjxd6AtXVv5\n🌐 Website Resmi: https://hakunamatataproject.netlify.app\n📞 Sekretariat WA: +62 852-5500-0731`;
-      navigator.clipboard.writeText(text).then(() => {
-        showToast('Naskah Buletin Edisi Perdana berhasil disalin!');
-      });
+      const text = `🌿 *BULETIN EDISI PERDANA — HAKUNA MATATA PROJECT (HaMtaPro)*\n📍 Nabire, Papua Tengah | Edisi: Desember 2026 (Menuju Aksi 2027)\n_Empowering Generations, Nurturing the Earth, Building the Future_\n\nSalam Hangat dari Nabire,\nMenutup tahun 2026 dan menyongsong langkah perdana Hakuna Matata Project (HaMtaPro) di tahun 2027, kami tengah memetakan rekomendasi calon penerima *Hakuna Matata Scholarship* bersama para guru sekolah serta menyiapkan 3 fokus aksi utama:\n1. Scholarship & Academy (Beasiswa, mentorship, klub bahasa Inggris aktif & eko-literasi)\n2. Climate-Smart Agriculture di Sekolah (Penanaman pohon & hortikultura bersama DLH & Dinas Pertanian Nabire)\n3. Kemandirian Ekonomi Pemuda Kampung (Percontohan ayam petelur komunal bersama Dinas Peternakan Nabire)\n\n📝 Form Rekomendasi Guru: https://forms.gle/1diKJFdjxd6AtXVv5\n🌐 Website Resmi: https://hakunamatataproject.netlify.app\n📞 Sekretariat WA: ${contactBankData.phoneDisplay}`;
+      copyTextSafe(text, 'Naskah Buletin Edisi Perdana berhasil disalin!');
     }
 
     // --- MULTI-PAGE NAVIGATION CONTROLLER ---
@@ -1959,7 +2329,7 @@
       const name = document.getElementById('donorName').value.trim() || 'Calon Pendonor';
       const msg = document.getElementById('donorMessage').value.trim();
       const text = `Halo Hakuna Matata Project Nabire,%0A%0ASaya *${name}* ingin mendaftarkan komitmen dukungan:%0A• Target: *${target}*%0A• Rencana Nominal: *Rp ${amount}*%0A• Pesan: ${msg || '-'}`;
-      window.open(`https://wa.me/6285255000731?text=${text}`, '_blank', 'noopener');
+      window.open(`https://wa.me/${contactBankData.phoneWa}?text=${text}`, '_blank', 'noopener');
     }
 
     // --- MONTHLY NEWS & PILLAR SYNC ---
@@ -2111,7 +2481,16 @@
     }
 
     function exportAllJSON() {
-      const blob = new Blob([JSON.stringify({ gallery: galleryList, news: newsList, children: childrenList, donors: donorsList, team: teamList, subscribers: subscribersList }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({
+        contactBank: contactBankData,
+        partners: partnersList,
+        gallery: galleryList,
+        news: newsList,
+        children: childrenList,
+        donors: donorsList,
+        team: teamList,
+        subscribers: subscribersList
+      }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'hakuna-matata-project-backup.json';
@@ -2217,16 +2596,14 @@
         });
       }
 
-      digest += `♥ *Dukung Pendidikan Anak & Aksi Konservasi:*\nKunjungi website resmi kami di https://hakunamatataproject.netlify.app atau hubungi Sekretariat (WA: +62 852-5500-0731).\n\nSalam hangat tanpa kekhawatiran,\n*Tim Hakuna Matata Project*`;
+      digest += `♥ *Dukung Pendidikan Anak & Aksi Konservasi:*\nKunjungi website resmi kami di https://hakunamatataproject.netlify.app atau hubungi Sekretariat (WA: ${contactBankData.phoneDisplay}).\n\nSalam hangat tanpa kekhawatiran,\n*Tim Hakuna Matata Project*`;
       document.getElementById('digestOutput').value = digest;
     }
 
     function copyDigestText() {
       const textarea = document.getElementById('digestOutput');
       if (!textarea.value.trim()) generateMonthlyDigest();
-      textarea.select();
-      document.execCommand('copy');
-      showToast('Teks buletin bulanan berhasil disalin! Siap ditempel ke Email atau WhatsApp.');
+      copyTextSafe(textarea.value, 'Teks buletin bulanan berhasil disalin! Siap ditempel ke Email atau WhatsApp.');
     }
 
     // --- BILINGUAL TOGGLE (ID / EN) ---
@@ -2245,6 +2622,9 @@
         hero_desc: 'Inisiatif sosial-lingkungan holistik di Nabire, Papua Tengah yang memadukan beasiswa pendidikan, penguatan bahasa Inggris & riset terapan, serta aksi pelestarian lingkungan bersama masyarakat.',
         hero_cta_donate: '♥ Sponsori Pendidikan Anak',
         hero_cta_learn: 'Jelajahi 3 Pilar & Kegiatan',
+        partners_tag: 'Jejaring & Kemitraan',
+        partners_title: 'Mitra & Kolaborasi',
+        partners_desc: 'Klik pada logo atau kartu mitra untuk mengunjungi laman resmi lembaga dan komunitas kolaborator kami.',
         profile_tag: 'Profil, Visi & Misi',
         profile_title: 'Masa Depan Tanpa Kekhawatiran Melalui Pendidikan & Konservasi',
         p3_tag: 'Pilar 03 • Aksi & Pengabdian',
@@ -2295,6 +2675,9 @@
         hero_desc: 'A holistic social-environmental initiative in Nabire, Central Papua integrating educational scholarships, English & applied local research training, and sustainable environmental conservation.',
         hero_cta_donate: '♥ Sponsor a Child / Fellow',
         hero_cta_learn: 'Explore 3 Pillars & Activities',
+        partners_tag: 'Networks & Partnerships',
+        partners_title: 'Partners & Collaborators',
+        partners_desc: 'Click on any partner logo or card to visit the official website of our collaborating institutions and communities.',
         profile_tag: 'Profile, Vision & Mission',
         profile_title: 'A Future With No Worries Through Education & Conservation',
         p3_tag: 'Pillar 03 • Action & Service',
@@ -2392,6 +2775,8 @@
 
     // INIT
     applyAdminState(sessionStorage.getItem('hm_admin_unlocked') === 'true');
+    renderContactAndBank();
+    renderPartners();
     applyCanvaLink();
     renderGallery();
     renderChildren();
