@@ -79,9 +79,33 @@
     body:not(.admin-unlocked) .admin-only {
       display: none !important;
     }
+    body.admin-unlocked [data-editable-text] {
+      outline: 1.5px dashed rgba(244, 162, 97, 0.75);
+      outline-offset: 3px;
+      border-radius: 6px;
+      cursor: text;
+      transition: background-color 0.2s ease, outline-color 0.2s ease;
+    }
+    body.admin-unlocked [data-editable-text]:hover,
+    body.admin-unlocked [data-editable-text]:focus {
+      outline: 2px solid #F4A261;
+      background-color: rgba(253, 246, 231, 0.22);
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-sun-400 selection:text-forest-950">
+
+  <!-- ADMIN FLOATING LIVE TEXT EDITOR BAR -->
+  <div id="adminEditorBar" class="admin-only fixed bottom-5 left-5 z-50 bg-forest-950/95 text-white px-4 py-3 rounded-2xl shadow-2xl border border-sun-400/50 backdrop-blur-md flex flex-wrap items-center gap-2.5 text-xs">
+    <span class="font-extrabold text-sun-400">✏️ Mode Edit Teks Aktif</span>
+    <span class="hidden sm:inline text-white/75">Klik tulisan mana saja di layar untuk menyunting</span>
+    <button type="button" onclick="saveAllEditedTexts()" class="px-3.5 py-1.5 rounded-full bg-sun-500 text-forest-950 font-extrabold hover:bg-sun-400 transition">
+      💾 Simpan Teks ke Cloud
+    </button>
+    <button type="button" onclick="resetEditedTexts()" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold transition" title="Kembalikan tulisan bawaan awal">
+      ↺ Reset Teks
+    </button>
+  </div>
 
   <!-- TOAST NOTIFICATION BANNER -->
   <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-forest-950 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-white/15 text-xs sm:text-sm font-medium flex items-center gap-3">
@@ -1418,12 +1442,17 @@
         subscribers: subscribersList,
         canvaUrl: localStorage.getItem('hm_canva_bulletin_url') || '',
         customLogo: localStorage.getItem('hm_custom_logo') || '',
-        dashboardCover: localStorage.getItem('hm_dashboard_cover') || ''
+        dashboardCover: localStorage.getItem('hm_dashboard_cover') || '',
+        customTexts: JSON.parse(localStorage.getItem('hm_custom_texts') || '{}')
       };
     }
 
     function applyStatePayload(payload) {
       if (!payload || typeof payload !== 'object') return;
+      if (payload.customTexts && typeof payload.customTexts === 'object') {
+        localStorage.setItem('hm_custom_texts', JSON.stringify(payload.customTexts));
+        applySavedCustomTexts();
+      }
       if (Array.isArray(payload.gallery)) {
         galleryList = payload.gallery;
         localStorage.setItem('hm_gallery', JSON.stringify(galleryList));
@@ -1473,6 +1502,7 @@
       renderNews();
       renderTeam();
       renderSubscribers();
+      applySavedCustomTexts();
     }
 
     async function pushStateToCloud() {
@@ -2719,8 +2749,60 @@
     // --- ADMIN VIEWER LOCK CONTROLLER ---
     const ADMIN_PASSCODE = 'hamtapro2027';
 
+    function setupEditableTextNodes() {
+      const selectors = [
+        'h1', 'h2', 'h3', 'h4', 'p', 'blockquote',
+        '#profile li', '#inauguralBulletinBody li', '#pillars .grid > div > div > span'
+      ];
+      let idx = 0;
+      document.querySelectorAll(selectors.join(',')).forEach(el => {
+        if (el.closest('header') || el.closest('footer') || el.closest('[id$="Modal"]') || el.closest('#adminEditorBar') || el.closest('#toastBanner')) return;
+        if (el.querySelector('input, select, textarea, button')) return;
+        const key = el.getAttribute('data-i18n') || el.id || `txt-node-${idx++}`;
+        el.setAttribute('data-editable-text', key);
+      });
+      applySavedCustomTexts();
+    }
+
+    function applySavedCustomTexts() {
+      const savedTexts = JSON.parse(localStorage.getItem('hm_custom_texts') || '{}');
+      document.querySelectorAll('[data-editable-text]').forEach(el => {
+        const key = el.getAttribute('data-editable-text');
+        if (key && typeof savedTexts[key] === 'string') {
+          el.innerHTML = savedTexts[key];
+        }
+      });
+    }
+
+    function enableDirectTextEditing(enable) {
+      document.querySelectorAll('[data-editable-text]').forEach(el => {
+        el.setAttribute('contenteditable', enable ? 'true' : 'false');
+      });
+    }
+
+    function saveAllEditedTexts() {
+      const savedTexts = JSON.parse(localStorage.getItem('hm_custom_texts') || '{}');
+      document.querySelectorAll('[data-editable-text]').forEach(el => {
+        const key = el.getAttribute('data-editable-text');
+        if (key) {
+          savedTexts[key] = el.innerHTML.trim();
+        }
+      });
+      localStorage.setItem('hm_custom_texts', JSON.stringify(savedTexts));
+      scheduleCloudSave();
+      showToast('Semua perubahan tulisan berhasil disimpan ke Cloud Supabase!');
+    }
+
+    function resetEditedTexts() {
+      localStorage.removeItem('hm_custom_texts');
+      scheduleCloudSave();
+      showToast('Tulisan dikembalikan ke bawaan awal. Memuat ulang...');
+      setTimeout(() => location.reload(), 900);
+    }
+
     function applyAdminState(isUnlocked) {
       document.body.classList.toggle('admin-unlocked', isUnlocked);
+      enableDirectTextEditing(isUnlocked);
       const btn = document.getElementById('adminLockBtn');
       if (btn) {
         btn.textContent = isUnlocked ? '🔓 Keluar Mode Admin' : '🔒 Mode Admin';
@@ -2755,13 +2837,14 @@
         sessionStorage.setItem('hm_admin_unlocked', 'true');
         applyAdminState(true);
         closeModal('adminLoginModal');
-        showToast('Mode Admin aktif! Tombol pengelolaan telah ditampilkan.');
+        showToast('Mode Admin aktif! Klik tulisan mana saja untuk langsung menyunting.');
       } else {
         showToast('Kode sandi admin tidak sesuai.');
       }
     }
 
     // INIT
+    setupEditableTextNodes();
     applyAdminState(sessionStorage.getItem('hm_admin_unlocked') === 'true');
     applyCanvaLink();
     renderGallery();
