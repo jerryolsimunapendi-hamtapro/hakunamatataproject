@@ -271,6 +271,24 @@
 
   <!-- QUICK PAGE OVERVIEW CARDS ON HOME PAGE -->
   <section id="homeOverview" data-page-section="home" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <!-- 5 IMPACT CALCULATION & REACH CARDS -->
+    <div id="impactReachSection" class="bg-white rounded-3xl p-7 sm:p-10 shadow-xs border border-forest-900/10 relative overflow-hidden">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-forest-900/10 pb-6">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-sun-600" data-i18n="impact_tag">Rekam Jejak &amp; Capaian Terukur</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1" data-i18n="impact_title">Dampak &amp; Jangkauan</h2>
+          <p class="text-xs sm:text-sm text-forest-900/75 mt-1.5 max-w-2xl" data-i18n="impact_desc">
+            Perhitungan langsung capaian pendidikan, konservasi lingkungan, dan kolaborasi masyarakat yang terus bertumbuh dari Nabire, Papua Tengah.
+          </p>
+        </div>
+        <button type="button" onclick="openImpactModal()" class="admin-only self-start sm:self-auto px-4 py-2.5 rounded-full bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 transition shadow-xs">
+          ✏️ Edit Angka Dampak
+        </button>
+      </div>
+
+      <div id="impactCardsGrid" class="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+    </div>
+
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <button type="button" onclick="switchPage('profile')" class="text-left p-5 rounded-3xl bg-white border border-forest-900/10 shadow-xs card-lift">
         <span class="text-xs font-extrabold text-ocean-600 uppercase">Halaman 01</span>
@@ -997,6 +1015,47 @@
     </div>
   </div>
 
+  <!-- MODAL: EDIT ANGKA DAMPAK & JANGKAUAN -->
+  <div id="impactModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-xl font-bold text-forest-900">Edit Perhitungan Dampak &amp; Jangkauan</h3>
+        <button type="button" onclick="closeModal('impactModal')" class="text-forest-900 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-forest-900/70 mb-4">Angka Penerima Beasiswa dan Mitra Kolaborator otomatis menjumlahkan data aktif di website dengan nilai dasar (baseline) yang Anda atur di bawah ini.</p>
+      <form onsubmit="saveImpactMetrics(event)" class="space-y-3.5 text-sm">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Baseline Penerima Beasiswa</label>
+            <input type="number" id="impFellowsBase" min="0" required class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Pohon Ditanam &amp; Dirawat</label>
+            <input type="number" id="impTrees" min="0" required class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1">Sekolah &amp; Kampung Dampingan</label>
+            <input type="number" id="impLocations" min="0" required class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Jam Pelatihan &amp; Pendampingan</label>
+            <input type="number" id="impHours" min="0" required class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Baseline Mitra &amp; Kolaborator Tambahan</label>
+          <input type="number" id="impPartnersBase" min="0" required class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('impactModal')" class="px-4 py-2 rounded-full border text-xs font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white text-xs font-bold">Simpan Angka Dampak</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: TAMBAH MITRA & KOLABORASI -->
   <div id="partnerModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
@@ -1323,6 +1382,14 @@
     }
 
     // --- DEFAULT DATA ---
+    const defaultImpactMetrics = {
+      fellowsBase: 0,
+      treesPlanted: 1000,
+      schoolsVillages: 4,
+      trainingHours: 120,
+      partnersBase: 0
+    };
+
     const defaultContactAndBank = {
       phoneDisplay: '+62 852-5500-0731',
       phoneWa: '6285255000731',
@@ -1454,6 +1521,7 @@
     }
 
     let contactBankData = JSON.parse(localStorage.getItem('hm_contact_bank')) || defaultContactAndBank;
+    let impactMetricsData = JSON.parse(localStorage.getItem('hm_impact_metrics')) || defaultImpactMetrics;
     let partnersList = JSON.parse(localStorage.getItem('hm_partners')) || defaultPartners;
     let galleryList = JSON.parse(localStorage.getItem('hm_gallery')) || defaultGallery;
     let childrenList = JSON.parse(localStorage.getItem('hm_children')) || defaultChildren;
@@ -1465,6 +1533,106 @@
     let currentPage = 'home';
     let activePillarKey = null;
     let activeChildId = null;
+
+    // --- 5 IMPACT & REACH CALCULATION CARDS ---
+    function renderImpactCards() {
+      const grid = document.getElementById('impactCardsGrid');
+      if (!grid) return;
+
+      const activeFellowsCount = childrenList.filter(c => c.status === 'funded').length + Number(impactMetricsData.fellowsBase || 0);
+      const treesCount = Number(impactMetricsData.treesPlanted || 1000);
+      const locationsCount = Number(impactMetricsData.schoolsVillages || 4);
+      const hoursCount = Number(impactMetricsData.trainingHours || 120);
+      const activePartnersCount = partnersList.length + Number(impactMetricsData.partnersBase || 0);
+
+      const isEN = currentLang === 'EN';
+
+      const cards = [
+        {
+          icon: '🎓',
+          number: `${activeFellowsCount}`,
+          suffix: isEN ? 'Fellows' : 'Anak Asuh',
+          label: isEN ? 'Scholarship Fellows' : 'Penerima Beasiswa',
+          sub: isEN ? 'Direct tuition support in Nabire' : 'Penyaluran langsung ke sekolah/kursus',
+          style: 'bg-forest-900 text-white border-forest-800',
+          badgeStyle: 'bg-sun-500/20 text-sun-400'
+        },
+        {
+          icon: '🌳',
+          number: `${treesCount.toLocaleString('id-ID')}+`,
+          suffix: isEN ? 'Trees' : 'Pohon',
+          label: isEN ? 'Trees Planted & Nurtured' : 'Pohon Ditanam & Dirawat',
+          sub: isEN ? 'Target survival rate ≥80%' : 'Target tingkat hidup ≥80%',
+          style: 'bg-forest-50 text-forest-950 border-forest-700/20',
+          badgeStyle: 'bg-forest-700/15 text-forest-800'
+        },
+        {
+          icon: '🏫',
+          number: `${locationsCount}`,
+          suffix: isEN ? 'Sites' : 'Lokasi',
+          label: isEN ? 'Partner Schools & Villages' : 'Sekolah & Kampung Dampingan',
+          sub: isEN ? 'Nabire, Central Papua' : 'Wilayah Nabire, Papua Tengah',
+          style: 'bg-ocean-100/50 text-forest-950 border-ocean-600/20',
+          badgeStyle: 'bg-ocean-600/15 text-ocean-800'
+        },
+        {
+          icon: '⏱️',
+          number: `${hoursCount}+`,
+          suffix: isEN ? 'Hours' : 'Jam',
+          label: isEN ? 'Training & Mentorship' : 'Jam Pelatihan & Pendampingan',
+          sub: isEN ? 'English Club & Eco-Literacy' : 'English Club, Eko-Literasi & Agrikultur',
+          style: 'bg-sun-100/70 text-forest-950 border-sun-500/25',
+          badgeStyle: 'bg-sun-500/20 text-sun-600'
+        },
+        {
+          icon: '🤝',
+          number: `${activePartnersCount}`,
+          suffix: isEN ? 'Partners' : 'Mitra',
+          label: isEN ? 'Active Partners & Networks' : 'Mitra & Kolaborator Aktif',
+          sub: isEN ? 'Local & international alliances' : 'Jejaring lokal & internasional',
+          style: 'bg-ocean-800 text-white border-ocean-600',
+          badgeStyle: 'bg-white/15 text-ocean-100'
+        }
+      ];
+
+      grid.innerHTML = cards.map(c => `
+        <div class="rounded-2xl p-5 border ${c.style} flex flex-col justify-between card-lift shadow-2xs">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="w-10 h-10 rounded-xl ${c.badgeStyle} flex items-center justify-center text-xl">${c.icon}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${c.badgeStyle}">${c.suffix}</span>
+            </div>
+            <div class="font-serif text-3xl sm:text-4xl font-bold tracking-tight">${c.number}</div>
+            <h3 class="font-bold text-xs sm:text-sm mt-1.5 leading-snug">${c.label}</h3>
+          </div>
+          <p class="text-[11px] opacity-75 mt-2 pt-2 border-t border-current/10 leading-relaxed">${c.sub}</p>
+        </div>
+      `).join('');
+    }
+
+    function openImpactModal() {
+      document.getElementById('impFellowsBase').value = impactMetricsData.fellowsBase || 0;
+      document.getElementById('impTrees').value = impactMetricsData.treesPlanted || 1000;
+      document.getElementById('impLocations').value = impactMetricsData.schoolsVillages || 4;
+      document.getElementById('impHours').value = impactMetricsData.trainingHours || 120;
+      document.getElementById('impPartnersBase').value = impactMetricsData.partnersBase || 0;
+      openModal('impactModal');
+    }
+
+    function saveImpactMetrics(e) {
+      e.preventDefault();
+      impactMetricsData = {
+        fellowsBase: Number(document.getElementById('impFellowsBase').value) || 0,
+        treesPlanted: Number(document.getElementById('impTrees').value) || 0,
+        schoolsVillages: Number(document.getElementById('impLocations').value) || 0,
+        trainingHours: Number(document.getElementById('impHours').value) || 0,
+        partnersBase: Number(document.getElementById('impPartnersBase').value) || 0
+      };
+      localStorage.setItem('hm_impact_metrics', JSON.stringify(impactMetricsData));
+      renderImpactCards();
+      closeModal('impactModal');
+      showToast('Angka perhitungan dampak & jangkauan berhasil diperbarui!');
+    }
 
     // --- CONTACT & BANK ACCOUNT MANAGEMENT ---
     function renderContactAndBank() {
@@ -1643,6 +1811,7 @@
         });
         localStorage.setItem('hm_partners', JSON.stringify(partnersList));
         renderPartners();
+        renderImpactCards();
         closeModal('partnerModal');
         showToast(`Mitra "${name}" berhasil ditambahkan!`);
       };
@@ -1658,6 +1827,7 @@
       partnersList = partnersList.filter(p => p.id !== id);
       localStorage.setItem('hm_partners', JSON.stringify(partnersList));
       renderPartners();
+      renderImpactCards();
       showToast('Mitra telah dihapus dari daftar.');
     }
 
@@ -2150,6 +2320,7 @@
       childrenList = childrenList.filter(c => c.id !== id);
       localStorage.setItem('hm_children', JSON.stringify(childrenList));
       renderChildren();
+      renderImpactCards();
       showToast('Kartu profil penerima beasiswa telah dihapus.');
     }
 
@@ -2263,6 +2434,7 @@
         }
         localStorage.setItem('hm_children', JSON.stringify(childrenList));
         renderChildren();
+        renderImpactCards();
         document.getElementById('editChildId').value = '';
         document.getElementById('childFormModalTitle').textContent = 'Tambah Profil Anak / Calon Fellow';
         closeModal('addChildModal');
@@ -2622,6 +2794,9 @@
         hero_desc: 'Inisiatif sosial-lingkungan holistik di Nabire, Papua Tengah yang memadukan beasiswa pendidikan, penguatan bahasa Inggris & riset terapan, serta aksi pelestarian lingkungan bersama masyarakat.',
         hero_cta_donate: '♥ Sponsori Pendidikan Anak',
         hero_cta_learn: 'Jelajahi 3 Pilar & Kegiatan',
+        impact_tag: 'Rekam Jejak & Capaian Terukur',
+        impact_title: 'Dampak & Jangkauan',
+        impact_desc: 'Perhitungan langsung capaian pendidikan, konservasi lingkungan, dan kolaborasi masyarakat yang terus bertumbuh dari Nabire, Papua Tengah.',
         partners_tag: 'Jejaring & Kemitraan',
         partners_title: 'Mitra & Kolaborasi',
         partners_desc: 'Klik pada logo atau kartu mitra untuk mengunjungi laman resmi lembaga dan komunitas kolaborator kami.',
@@ -2675,6 +2850,9 @@
         hero_desc: 'A holistic social-environmental initiative in Nabire, Central Papua integrating educational scholarships, English & applied local research training, and sustainable environmental conservation.',
         hero_cta_donate: '♥ Sponsor a Child / Fellow',
         hero_cta_learn: 'Explore 3 Pillars & Activities',
+        impact_tag: 'Measurable Track Record & Reach',
+        impact_title: 'Impact & Reach',
+        impact_desc: 'Live calculation of educational support, environmental conservation, and community collaborations growing from Nabire, Central Papua.',
         partners_tag: 'Networks & Partnerships',
         partners_title: 'Partners & Collaborators',
         partners_desc: 'Click on any partner logo or card to visit the official website of our collaborating institutions and communities.',
@@ -2726,6 +2904,7 @@
           el.textContent = i18nDict[currentLang][key];
         }
       });
+      renderImpactCards();
     }
 
     // --- ADMIN VIEWER LOCK CONTROLLER ---
@@ -2776,6 +2955,7 @@
     // INIT
     applyAdminState(sessionStorage.getItem('hm_admin_unlocked') === 'true');
     renderContactAndBank();
+    renderImpactCards();
     renderPartners();
     applyCanvaLink();
     renderGallery();
