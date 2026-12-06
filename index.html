@@ -1157,6 +1157,12 @@
   </div>
 
   <script>
+    // --- SUPABASE CLOUD SYNC CONFIGURATION ---
+    const SUPABASE_URL = 'https://wekhkchdlwffwdbpljks.supabase.co';
+    const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_kzWSyBxPNr-3p1X_TMzgTg_uLPLh1dk';
+    const CLOUD_ROW_ID = 'hakuna_matata_main_v1';
+    let _cloudSyncTimer = null;
+
     // --- HELPER: TOAST NOTIFICATION & IMAGE COMPRESSION ---
     function showToast(msg) {
       const banner = document.getElementById('toastBanner');
@@ -1288,6 +1294,121 @@
     let currentPage = 'home';
     let activePillarKey = null;
     let activeChildId = null;
+
+    function buildStatePayload() {
+      return {
+        gallery: galleryList,
+        children: childrenList,
+        donors: donorsList,
+        news: newsList,
+        team: teamList,
+        subscribers: subscribersList,
+        canvaUrl: localStorage.getItem('hm_canva_bulletin_url') || '',
+        customLogo: localStorage.getItem('hm_custom_logo') || '',
+        dashboardCover: localStorage.getItem('hm_dashboard_cover') || ''
+      };
+    }
+
+    function applyStatePayload(payload) {
+      if (!payload || typeof payload !== 'object') return;
+      if (Array.isArray(payload.gallery)) {
+        galleryList = payload.gallery;
+        localStorage.setItem('hm_gallery', JSON.stringify(galleryList));
+      }
+      if (Array.isArray(payload.children)) {
+        childrenList = payload.children;
+        localStorage.setItem('hm_children', JSON.stringify(childrenList));
+      }
+      if (Array.isArray(payload.donors)) {
+        donorsList = payload.donors;
+        localStorage.setItem('hm_donors', JSON.stringify(donorsList));
+      }
+      if (Array.isArray(payload.news)) {
+        newsList = payload.news;
+        localStorage.setItem('hm_news', JSON.stringify(newsList));
+      }
+      if (Array.isArray(payload.team)) {
+        teamList = payload.team;
+        localStorage.setItem('hm_team', JSON.stringify(teamList));
+      }
+      if (Array.isArray(payload.subscribers)) {
+        subscribersList = payload.subscribers;
+        localStorage.setItem('hm_subscribers', JSON.stringify(subscribersList));
+      }
+      if (payload.canvaUrl) {
+        localStorage.setItem('hm_canva_bulletin_url', payload.canvaUrl);
+      }
+      if (payload.customLogo) {
+        localStorage.setItem('hm_custom_logo', payload.customLogo);
+        applyCustomLogo(payload.customLogo);
+      }
+      if (payload.dashboardCover) {
+        localStorage.setItem('hm_dashboard_cover', payload.dashboardCover);
+        const coverEl = document.getElementById('dashboardCoverImg');
+        if (coverEl) coverEl.src = payload.dashboardCover;
+      }
+
+      applyCanvaLink();
+      renderGallery();
+      renderChildren();
+      renderDonors();
+      renderNews();
+      renderTeam();
+      renderSubscribers();
+    }
+
+    async function pushStateToCloud() {
+      try {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/site_state?on_conflict=id`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_PUBLISHABLE_KEY,
+            'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`,
+            'Prefer': 'resolution=merge-duplicates,return=minimal'
+          },
+          body: JSON.stringify([{
+            id: CLOUD_ROW_ID,
+            data: buildStatePayload(),
+            updated_at: new Date().toISOString()
+          }])
+        });
+        if (!res.ok) {
+          console.warn('Cloud sync status:', res.status);
+        }
+      } catch (err) {
+        console.warn('Cloud sync offline fallback:', err);
+      }
+    }
+
+    function scheduleCloudSave() {
+      clearTimeout(_cloudSyncTimer);
+      _cloudSyncTimer = setTimeout(pushStateToCloud, 350);
+    }
+
+    async function pullStateFromCloud() {
+      try {
+        const res = await fetch(
+          `${SUPABASE_URL}/rest/v1/site_state?id=eq.${encodeURIComponent(CLOUD_ROW_ID)}&select=data`,
+          {
+            headers: {
+              'apikey': SUPABASE_PUBLISHABLE_KEY,
+              'Authorization': `Bearer ${SUPABASE_PUBLISHABLE_KEY}`
+            }
+          }
+        );
+        if (!res.ok) return;
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length > 0 && rows[0].data) {
+          applyStatePayload(rows[0].data);
+        } else {
+          // Initialize cloud row with current default data
+          await pushStateToCloud();
+        }
+      } catch (err) {
+        console.warn('Initial cloud load fallback to localStorage:', err);
+      }
+    }
 
     // --- INTERACTIVE 3 PILLARS DATA & CONTROLLER ---
     const pillarsMeta = {
@@ -1433,11 +1554,12 @@
       if (!url) return;
       localStorage.setItem('hm_canva_bulletin_url', url);
       applyCanvaLink();
-      showToast('Tautan buletin Canva berhasil dihubungkan ke website!');
+      scheduleCloudSave();
+      showToast('Tautan buletin Canva berhasil disimpan ke Cloud!');
     }
 
     function copyInauguralBulletin() {
-      const text = `🌿 *BULETIN EDISI PERDANA — HAKUNA MATATA PROJECT (HaMtaPro)*\n📍 Nabire, Papua Tengah | Edisi: Desember 2026 (Menuju Aksi 2027)\n_Empowering Generations, Nurturing the Earth, Building the Future_\n\nSalam Hangat dari Nabire,\nMenutup tahun 2026 dan menyongsong langkah perdana Hakuna Matata Project (HaMtaPro) di tahun 2027, kami tengah memetakan rekomendasi calon penerima *Hakuna Matata Scholarship* bersama para guru sekolah serta menyiapkan 3 fokus aksi utama:\n1. Scholarship & Academy (Beasiswa, mentorship, klub bahasa Inggris aktif & eko-literasi)\n2. Climate-Smart Agriculture di Sekolah (Penanaman pohon & hortikultura bersama DLH & Dinas Pertanian Nabire)\n3. Kemandirian Ekonomi Pemuda Kampung (Percontohan ayam petelur komunal bersama Dinas Peternakan Nabire)\n\n📝 Form Rekomendasi Guru: https://forms.gle/1diKJFdjxd6AtXVv5\n🌐 Website Resmi: https://hakunamatataproject.netlify.app\n📞 Sekretariat WA: +62 852-5500-0731`;
+      const text = `🌿 *BULETIN EDISI PERDANA — HAKUNA MATATA PROJECT (HaMtaPro)*\n📍 Nabire, Papua Tengah | Edisi: Desember 2026 (Menuju Aksi 2027)\n_Empowering Generations, Nurturing the Earth, Building the Future_\n\nSalam Hangat dari Nabire,\nMenutup tahun 2026 dan menyongsong langkah perdana Hakuna Matata Project (HaMtaPro) di tahun 2027, kami tengah memetakan rekomendasi calon penerima *Hakuna Matata Scholarship* bersama para guru sekolah serta menyiapkan 3 fokus aksi utama:\n1. Scholarship & Academy (Beasiswa, mentorship, klub bahasa Inggris aktif & eko-literasi)\n2. Climate-Smart Agriculture di Sekolah (Penanaman pohon & hortikultura bersama DLH & Dinas Pertanian Nabire)\n3. Kemandirian Ekonomi Pemuda Kampung (Percontohan ayam petelur komunal bersama Dinas Peternakan Nabire)\n\n📝 Form Rekomendasi Guru: https://forms.gle/1diKJFdjxd6AtXVv5\n🌐 Website Resmi: https://jerryolsimunapendi-hamtapro.github.io/hakunamatataproject/\n📞 Sekretariat WA: +62 852-5500-0731`;
       navigator.clipboard.writeText(text).then(() => {
         showToast('Naskah Buletin Edisi Perdana berhasil disalin!');
       });
@@ -1539,8 +1661,9 @@
         teamList = teamList.map(m => m.id === id ? { ...m, role, name, bio, photo: newPhoto || m.photo } : m);
         localStorage.setItem('hm_team', JSON.stringify(teamList));
         renderTeam();
+        scheduleCloudSave();
         closeModal('editTeamModal');
-        showToast('Data dan foto pengurus berhasil diperbarui!');
+        showToast('Data & foto pengurus tersimpan ke Cloud!');
       };
 
       if (fileInput.files && fileInput.files[0]) {
@@ -1557,7 +1680,8 @@
         teamList = teamList.map(m => m.id === memberId ? { ...m, photo: dataUrl } : m);
         localStorage.setItem('hm_team', JSON.stringify(teamList));
         renderTeam();
-        showToast('Foto pengurus berhasil diperbarui!');
+        scheduleCloudSave();
+        showToast('Foto pengurus tersimpan ke Cloud!');
       });
     }
 
@@ -1565,6 +1689,7 @@
       teamList = teamList.map(m => m.id === memberId ? { ...m, photo: '' } : m);
       localStorage.setItem('hm_team', JSON.stringify(teamList));
       renderTeam();
+      scheduleCloudSave();
       showToast('Foto pengurus dihapus.');
     }
 
@@ -1586,7 +1711,8 @@
       compressImageFile(file, 600, (dataUrl) => {
         applyCustomLogo(dataUrl);
         localStorage.setItem('hm_custom_logo', dataUrl);
-        showToast('File logo organisasi berhasil dipasang di header & beranda!');
+        scheduleCloudSave();
+        showToast('Logo organisasi tersimpan ke Cloud!');
       });
     }
 
@@ -1596,7 +1722,8 @@
       compressImageFile(file, 1200, (dataUrl) => {
         document.getElementById('dashboardCoverImg').src = dataUrl;
         localStorage.setItem('hm_dashboard_cover', dataUrl);
-        showToast('Foto sampul berhasil diperbarui!');
+        scheduleCloudSave();
+        showToast('Foto sampul tersimpan ke Cloud!');
       });
     }
 
@@ -1657,9 +1784,10 @@
           galleryList.unshift({ id: 'gal-' + Date.now(), caption, meta, image: dataUrl });
           localStorage.setItem('hm_gallery', JSON.stringify(galleryList));
           renderGallery();
+          scheduleCloudSave();
           closeModal('galleryModal');
           e.target.reset();
-          showToast('Foto kegiatan berhasil ditambahkan ke galeri!');
+          showToast('Foto kegiatan tersimpan ke Cloud galeri!');
         });
       }
     }
@@ -1780,6 +1908,7 @@
       childrenList = childrenList.filter(c => c.id !== id);
       localStorage.setItem('hm_children', JSON.stringify(childrenList));
       renderChildren();
+      scheduleCloudSave();
       showToast('Kartu profil penerima beasiswa telah dihapus.');
     }
 
@@ -1844,8 +1973,9 @@
       renderChildren();
       const updatedChild = childrenList.find(c => c.id === activeChildId);
       if (updatedChild) renderChildTimeline(updatedChild);
+      scheduleCloudSave();
       e.target.reset();
-      showToast('Catatan penyaluran & perkembangan anak berhasil ditambahkan!');
+      showToast('Catatan penyaluran & perkembangan tersimpan ke Cloud!');
     }
 
     function selectChildForDonation(childName) {
@@ -1878,7 +2008,7 @@
             }
             return c;
           });
-          showToast('Profil & foto penerima beasiswa berhasil diperbarui!');
+          showToast('Profil & foto penerima beasiswa tersimpan ke Cloud!');
         } else {
           const initialUpdates = (status === 'funded' && startDate)
             ? [{ date: startDate, amount: `${formatRupiah(target)} (Pembayaran Langsung ke Sekolah/Kursus)`, note: 'Mulai menerima dukungan aktif Hakuna Matata Scholarship.' }]
@@ -1889,10 +2019,11 @@
             image: imgSrc || 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80',
             updates: initialUpdates
           });
-          showToast('Profil anak asuh baru berhasil ditambahkan!');
+          showToast('Profil anak asuh baru tersimpan ke Cloud!');
         }
         localStorage.setItem('hm_children', JSON.stringify(childrenList));
         renderChildren();
+        scheduleCloudSave();
         document.getElementById('editChildId').value = '';
         document.getElementById('childFormModalTitle').textContent = 'Tambah Profil Anak / Calon Fellow';
         closeModal('addChildModal');
@@ -1948,9 +2079,10 @@
       });
       localStorage.setItem('hm_donors', JSON.stringify(donorsList));
       renderDonors();
+      scheduleCloudSave();
       e.target.reset();
       document.getElementById('showDonorPublic').checked = true;
-      showToast(`Terima kasih ${rawName}! Komitmen dukungan Anda telah tercatat.`);
+      showToast(`Terima kasih ${rawName}! Komitmen dukungan Anda tersimpan di Cloud.`);
     }
 
     function sendCommitmentViaWA() {
@@ -2063,6 +2195,7 @@
       newsList = newsList.filter(n => n.id !== id);
       localStorage.setItem('hm_news', JSON.stringify(newsList));
       renderNews();
+      scheduleCloudSave();
       showToast('Berita berhasil dihapus.');
     }
 
@@ -2078,17 +2211,18 @@
       const commit = (imgSrc) => {
         if (id) {
           newsList = newsList.map(n => n.id === id ? { ...n, title, month, category, content, image: imgSrc || n.image } : n);
-          showToast('Berita & kegiatan pilar berhasil diperbarui!');
+          showToast('Berita & kegiatan pilar tersimpan ke Cloud!');
         } else {
           newsList.unshift({
             id: 'news-' + Date.now(),
             title, month, category, content,
             image: imgSrc || 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80'
           });
-          showToast('Kegiatan berhasil dipublikasikan ke Berita & Pilar terkait!');
+          showToast('Kegiatan tersimpan ke Cloud & tampil di Pilar terkait!');
         }
         localStorage.setItem('hm_news', JSON.stringify(newsList));
         renderNews();
+        scheduleCloudSave();
         closeModal('newsModal');
       };
 
@@ -2172,14 +2306,16 @@
       });
       localStorage.setItem('hm_subscribers', JSON.stringify(subscribersList));
       renderSubscribers();
+      scheduleCloudSave();
       e.target.reset();
-      showToast(`Terima kasih ${name}! Anda berhasil terdaftar untuk menerima buletin bulanan.`);
+      showToast(`Terima kasih ${name}! Pendaftaran buletin Anda tersimpan di Cloud.`);
     }
 
     function removeSubscriber(id) {
       subscribersList = subscribersList.filter(s => s.id !== id);
       localStorage.setItem('hm_subscribers', JSON.stringify(subscribersList));
       renderSubscribers();
+      scheduleCloudSave();
       showToast('Kontak pelanggan dihapus.');
     }
 
@@ -2217,7 +2353,7 @@
         });
       }
 
-      digest += `♥ *Dukung Pendidikan Anak & Aksi Konservasi:*\nKunjungi website resmi kami di https://hakunamatataproject.netlify.app atau hubungi Sekretariat (WA: +62 852-5500-0731).\n\nSalam hangat tanpa kekhawatiran,\n*Tim Hakuna Matata Project*`;
+      digest += `♥ *Dukung Pendidikan Anak & Aksi Konservasi:*\nKunjungi website resmi kami di https://jerryolsimunapendi-hamtapro.github.io/hakunamatataproject/ atau hubungi Sekretariat (WA: +62 852-5500-0731).\n\nSalam hangat tanpa kekhawatiran,\n*Tim Hakuna Matata Project*`;
       document.getElementById('digestOutput').value = digest;
     }
 
@@ -2400,6 +2536,7 @@
     renderTeam();
     renderSubscribers();
     switchPage('home');
+    pullStateFromCloud();
   </script>
 </body>
 </html>
