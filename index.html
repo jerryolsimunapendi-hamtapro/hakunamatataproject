@@ -1581,7 +1581,9 @@
           if (typeof window.updateCloudStatusUI === 'function') {
             window.updateCloudStatusUI('connected', '☁️ Cloud Terhubung');
           }
-          await window.pullStateFromCloud(false);
+          if (typeof window.pullStateFromCloud === 'function') {
+            await window.pullStateFromCloud(false);
+          }
         }
       } catch (err) {
         console.error('Cloud init info:', err);
@@ -1812,286 +1814,270 @@
         photo: ''
       },
       {
-    // =========================================================================
-    // 1. KONFIGURASI SUPABASE CLOUD (TERTANAM OTOMATIS) & STATE UTAMA
-    // =========================================================================
-    const SUPABASE_CONFIG = {
-      url: 'https://wekhkchdlwffwdbpljks.supabase.co',
-      anonKey: 'sb_publishable_kzWSyBxPNr-3p1X_TMzgTg_uLPLh1dk',
-      table: 'site_content',
-      rowId: 'hamtapro_main'
+        id: 'team-6',
+        role: 'Conservation & Community Action',
+        name: 'Divisi Konservasi & Aksi Kampung',
+        bio: 'Penanaman pohon (target hidup ≥80%), pengelolaan sampah, dan program pemberdayaan ekonomi kampung.',
+        photo: ''
+      }
+    ];
+
+    // --- GLOBAL STATE INITIALIZATION ---
+    let donationPageEnabled = localStorage.getItem('hm_donation_enabled') !== 'false';
+    let impactCardsList = JSON.parse(localStorage.getItem('hm_impact_cards') || 'null') || JSON.parse(JSON.stringify(defaultImpactCards));
+    let beneficiaryBase = JSON.parse(localStorage.getItem('hm_beneficiary_base') || 'null') || JSON.parse(JSON.stringify(defaultBeneficiaryBase));
+    let contactBankData = JSON.parse(localStorage.getItem('hm_contact_bank') || 'null') || JSON.parse(JSON.stringify(defaultContactAndBank));
+    let partnersList = JSON.parse(localStorage.getItem('hm_partners') || 'null') || JSON.parse(JSON.stringify(defaultPartners));
+    let galleryList = JSON.parse(localStorage.getItem('hm_gallery') || 'null') || JSON.parse(JSON.stringify(defaultGallery));
+    let childrenList = JSON.parse(localStorage.getItem('hm_children') || 'null') || JSON.parse(JSON.stringify(defaultChildren));
+    let donorsList = JSON.parse(localStorage.getItem('hm_donors') || 'null') || JSON.parse(JSON.stringify(defaultDonors));
+    let newsList = JSON.parse(localStorage.getItem('hm_news') || 'null') || JSON.parse(JSON.stringify(defaultNews));
+    let teamList = JSON.parse(localStorage.getItem('hm_team') || 'null') || JSON.parse(JSON.stringify(defaultTeam));
+    let subscribersList = JSON.parse(localStorage.getItem('hm_subscribers') || '[]');
+
+    let currentPage = 'home';
+    let activePillarKey = null;
+    let activeChildId = null;
+    let manageMode = false;
+
+    // --- CLOUD SYNC & DONATION PAGE TOGGLE CONTROLLERS ---
+    window.updateCloudStatusUI = function (status, label) {
+      const badge = document.getElementById('cloudStatusBadge');
+      const modalDetail = document.getElementById('cloudModalStatusDetail');
+      if (badge) badge.textContent = label;
+      if (modalDetail) {
+        modalDetail.textContent = status === 'connected'
+          ? 'Terhubung aktif ke Cloud Database Hakuna Matata Project.'
+          : 'Menggunakan penyimpanan lokal peramban (cadangan otomatis).';
+      }
     };
 
-    const STORAGE_KEY = 'hamtapro_v3_state';
-    const ADMIN_PASS = 'hamtapro2027';
-
-    // Default initial state (dipakai jika cloud masih kosong)
-    const defaultState = {
-      lang: 'id',
-      donationEnabled: true,
-      customLogo: '',
-      dashboardCover: '',
-      canvaUrl: 'https://www.canva.com',
-      beneficiaryBase: {
-        youth: 45,
-        women: 18,
-        coastal: 32,
-        schools: 4
-      },
-      impactCards: [
-        { id: 'cities', icon: '📍', labelId: 'Kota / Wilayah', labelEn: 'Cities / Regions', base: 1, key: 'cities' },
-        { id: 'trees', icon: '🌱', labelId: 'Pohon Ditanam', labelEn: 'Trees Planted', base: 250, key: 'trees' },
-        { id: 'trash', icon: '♻️', labelId: 'Sampah Terkumpul (kg)', labelEn: 'Waste Collected (kg)', base: 480, key: 'trash' },
-        { id: 'english', icon: '📚', labelId: 'Siswa Bahasa Inggris', labelEn: 'English Students', base: 65, key: 'english' },
-        { id: 'eco', icon: '🌊', labelId: 'Peserta Edukasi & Pelatihan', labelEn: 'Eco & Training Participants', base: 120, key: 'eco' }
-      ],
-      contactBank: {
-        email: 'halo@hakunamatataproject.org',
-        whatsapp: '+62 812-4800-2027',
-        instagram: '@hakunamatataproject.nabire',
-        bankName: 'Bank Papua / BRI Cabang Nabire',
-        accountNumber: '110-02-0008899-1',
-        accountHolder: 'Yayasan Hakuna Matata Project Papua'
-      },
-      partners: [
-        { id: 'p1', name: 'Dinas Lingkungan Hidup Kab. Nabire', roleId: 'Mitra Strategis Konservasi', roleEn: 'Strategic Conservation Partner' },
-        { id: 'p2', name: 'Komunitas Pemuda Pesisir Teluk Cenderawasih', roleId: 'Mitra Aksi Lapangan', roleEn: 'Field Action Partner' },
-        { id: 'p3', name: 'Sekolah Dasar & SMP Mitra Nabire', roleId: 'Mitra Pendidikan Literasi', roleEn: 'Literacy Education Partner' }
-      ],
-      gallery: [
-        { id: 'g1', title: 'Aksi Bersih Pantai Nabire', category: 'Action', url: 'https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?auto=format&fit=crop&w=800&q=80' },
-        { id: 'g2', title: 'Kelas Bahasa Inggris Pesisir', category: 'Academy', url: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80' },
-        { id: 'g3', title: 'Penanaman Mangrove Teluk Cenderawasih', category: 'Action', url: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80' }
-      ],
-      children: [
-        { id: 'c1', name: 'Yohanes W.', grade: 'Kelas 5 SD', location: 'Pesisir Nabarua, Nabire', dream: 'Ingin menjadi guru dan menjaga laut Nabire', sponsored: false },
-        { id: 'c2', name: 'Maria K.', grade: 'Kelas 2 SMP', location: 'Siriwini, Nabire', dream: 'Ingin menjadi dokter anak di Papua Tengah', sponsored: false },
-        { id: 'c3', name: 'Petrus M.', grade: 'Kelas 6 SD', location: 'Samabusa, Nabire', dream: 'Ingin menjadi peneliti kelautan Hiu Paus', sponsored: true }
-      ],
-      donors: [
-        { id: 'd1', name: 'Sahabat Pesisir Nabire', amount: 'Rp 1.500.000', date: 'Desember 2026', program: 'HaMtaPro Scholarship' },
-        { id: 'd2', name: 'Komunitas Peduli Papua', amount: 'Rp 2.250.000', date: 'Desember 2026', program: 'HaMtaPro Action' }
-      ],
-      news: [
-        {
-          id: 'n1',
-          titleId: 'Peluncuran Perdana Buletin & Program Kerja HaMtaPro 2027 di Nabire',
-          titleEn: 'Inaugural Launch of HaMtaPro 2027 Newsletter & Work Program in Nabire',
-          date: 'Desember 2026',
-          pillar: 'Action',
-          cities: 1,
-          trees: 100,
-          trash: 180,
-          english: 30,
-          eco: 55,
-          summaryId: 'Menyambut tahun 2027, Hakuna Matata Project meresmikan peta jalan kolaborasi pendidikan, literasi bahasa Inggris, dan aksi konservasi pesisir Teluk Cenderawasih.',
-          summaryEn: 'Welcoming 2027, Hakuna Matata Project inaugurates its collaborative roadmap for education, English literacy, and Cenderawasih Bay coastal conservation.',
-          contentId: 'Hakuna Matata Project (HaMtaPro) memulai langkah strategis di penghujung tahun 2026 dengan menyatukan pemuda lokal, relawan pendidik, dan masyarakat pesisir Nabire. Melalui tiga pilar utama—Scholarship, Academy, dan Action—kami berkomitmen menghadirkan akses pendidikan yang merata sekaligus menjaga ekosistem laut tempat tinggal Hiu Paus (Rhincodon typus) di Teluk Cenderawasih.',
-          contentEn: 'Hakuna Matata Project (HaMtaPro) begins a strategic step at the end of 2026 by uniting local youth, volunteer educators, and Nabire coastal communities. Through three core pillars—Scholarship, Academy, and Action—we are committed to providing equitable access to education while safeguarding the marine ecosystem home to Whale Sharks in Cenderawasih Bay.',
-          image: 'https://images.unsplash.com/photo-1518398046578-8cca57782e17?auto=format&fit=crop&w=900&q=80'
-        },
-        {
-          id: 'n2',
-          titleId: 'Kelas Bahasa Inggris & Literasi Lingkungan untuk Anak Pesisir',
-          titleEn: 'English & Environmental Literacy Classes for Coastal Children',
-          date: 'Desember 2026',
-          pillar: 'Academy',
-          cities: 0,
-          trees: 50,
-          trash: 120,
-          english: 35,
-          eco: 40,
-          summaryId: 'Sebanyak 35 siswa pesisir mengikuti sesi belajar bahasa Inggris interaktif yang dipadukan dengan pengenalan ekosistem terumbu karang dan pengelolaan sampah plastik.',
-          summaryEn: 'A total of 35 coastal students joined interactive English learning sessions combined with coral reef ecosystem awareness and plastic waste management.',
-          contentId: 'Melalui metode belajar sambil bermain di ruang terbuka pesisir Nabire, anak-anak diajak mengenal kosakata bahasa Inggris seputar alam dan lingkungan sekitar mereka. Setiap sesi ditutup dengan aksi pilah sampah plastik bersama.',
-          contentEn: 'Through play-based learning in Nabire coastal open spaces, children were introduced to English vocabulary surrounding nature and their local environment. Each session concluded with a collaborative plastic waste sorting action.',
-          image: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=900&q=80'
-        }
-      ],
-      team: [
-        {
-          id: 't1',
-          name: 'Farissa Fulgencia Pytorsienna Kayoi',
-          roleId: 'Pendiri & Direktur Eksekutif (Founder)',
-          roleEn: 'Founder & Executive Director',
-          bioId: 'Menginisiasi gerakan akar rumput sejak 2018 untuk memberdayakan generasi muda Papua melalui pendidikan, literasi bahasa, dan pelestarian pesisir Teluk Cenderawasih.',
-          bioEn: 'Initiated the grassroots movement since 2018 to empower young Papuans through education, language literacy, and Cenderawasih Bay coastal preservation.',
-          photo: ''
-        },
-        {
-          id: 't2',
-          name: 'Koordinator Pilar Pendidikan & Beasiswa',
-          roleId: 'Kepala Divisi Scholarship & Academy',
-          roleEn: 'Head of Scholarship & Academy Division',
-          bioId: 'Mengelola kurikulum kelas bahasa Inggris komunitas serta pendampingan anak asuh di wilayah pesisir Kabupaten Nabire.',
-          bioEn: 'Manages community English class curricula and mentorship for sponsored children across coastal Nabire Regency.',
-          photo: ''
-        },
-        {
-          id: 't3',
-          name: 'Koordinator Aksi Lingkungan & Konservasi',
-          roleId: 'Kepala Divisi HaMtaPro Action',
-          roleEn: 'Head of HaMtaPro Action Division',
-          bioId: 'Memimpin gerakan bersih pantai, rehabilitasi mangrove, dan kampanye perlindungan habitat Hiu Paus bersama relawan pemuda.',
-          bioEn: 'Leads beach clean-ups, mangrove rehabilitation, and Whale Shark habitat protection campaigns alongside youth volunteers.',
-          photo: ''
-        }
-      ],
-      subscribers: []
-    };
-
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || JSON.parse(JSON.stringify(defaultState));
-    let isAdmin = sessionStorage.getItem('hamtapro_admin_unlocked') === 'true';
-    let isManageMode = false;
-    let activeTab = 'home';
-    let selectedPillar = 'Scholarship';
-
-    // =========================================================================
-    // 2. FUNGSI SINKRONISASI SUPABASE CLOUD (OTOMATIS BACA & SIMPAN PUBLIK)
-    // =========================================================================
-    function getSupabaseHeaders(extra = {}) {
-      return {
-        'apikey': SUPABASE_CONFIG.anonKey,
-        'Authorization': `Bearer ${SUPABASE_CONFIG.anonKey}`,
-        'Content-Type': 'application/json',
-        ...extra
-      };
+    function markUnsaved() {
+      const ind = document.getElementById('unsavedIndicator');
+      if (ind) ind.classList.remove('hidden');
     }
 
-    async function loadFromSupabaseCloud() {
-      const statusBadge = document.getElementById('cloud-sync-status');
-      if (statusBadge) {
-        statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span><span>Menyelaraskan Cloud...</span>';
+    function clearUnsaved() {
+      const ind = document.getElementById('unsavedIndicator');
+      if (ind) ind.classList.add('hidden');
+    }
+
+    function applyDonationPageState() {
+      document.body.classList.toggle('donation-disabled', !donationPageEnabled);
+      const sw = document.getElementById('donationToggleSwitch');
+      const knob = document.getElementById('donationToggleKnob');
+      const lbl = document.getElementById('donationToggleLabel');
+      const overviewGrid = document.getElementById('homeOverviewGrid');
+
+      if (sw) sw.setAttribute('aria-checked', String(donationPageEnabled));
+      if (sw && knob && lbl) {
+        if (donationPageEnabled) {
+          sw.classList.remove('bg-white/25');
+          sw.classList.add('bg-forest-700');
+          knob.classList.remove('translate-x-0');
+          knob.classList.add('translate-x-5');
+          lbl.textContent = 'Aktif';
+          lbl.className = 'text-xs font-extrabold text-sun-400 min-w-[58px]';
+        } else {
+          sw.classList.remove('bg-forest-700');
+          sw.classList.add('bg-white/25');
+          knob.classList.remove('translate-x-5');
+          knob.classList.add('translate-x-0');
+          lbl.textContent = 'Nonaktif';
+          lbl.className = 'text-xs font-extrabold text-white/60 min-w-[58px]';
+        }
       }
 
+      if (overviewGrid) {
+        overviewGrid.classList.toggle('lg:grid-cols-3', !donationPageEnabled);
+        overviewGrid.classList.toggle('lg:grid-cols-4', donationPageEnabled);
+      }
+
+      if (!donationPageEnabled && currentPage === 'donation') {
+        switchPage('home');
+      }
+    }
+
+    function toggleDonationPage() {
+      donationPageEnabled = !donationPageEnabled;
+      localStorage.setItem('hm_donation_enabled', String(donationPageEnabled));
+      applyDonationPageState();
+      markUnsaved();
+      showToast(
+        donationPageEnabled
+          ? '💚 Page Donasi DIAKTIFKAN. Klik "☁️ Simpan ke Cloud" untuk menerapkan ke publik.'
+          : '🔒 Page Donasi DINONAKTIFKAN sementara. Klik "☁️ Simpan ke Cloud" untuk menyimpan.'
+      );
+    }
+
+    window.pullStateFromCloud = async function (notify = true) {
       try {
-        const endpoint = `${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.table}?id=eq.${SUPABASE_CONFIG.rowId}&select=payload`;
-        const response = await fetch(endpoint, {
-          method: 'GET',
-          headers: getSupabaseHeaders()
-        });
-
-        if (!response.ok) {
-          throw new Error(`HTTP ${response.status}`);
+        if (typeof window.fetchStateFromCloud !== 'function') {
+          if (notify) showToast('Layanan Cloud belum tersedia.');
+          return false;
+        }
+        const nsInput = document.getElementById('cloudNamespaceInput');
+        const ns = (nsInput && nsInput.value.trim()) || localStorage.getItem('hm_cloud_ns') || 'hamtapro-nabire-official';
+        const data = await window.fetchStateFromCloud(ns);
+        if (!data) {
+          if (notify) showToast('Belum ada data tersimpan di Cloud untuk namespace ini.');
+          return false;
         }
 
-        const rows = await response.json();
-        if (Array.isArray(rows) && rows.length > 0 && rows[0].payload && Object.keys(rows[0].payload).length > 0) {
-          const cloudPayload = rows[0].payload;
-          // Gabungkan payload cloud dengan state lokal (pertahankan preferensi bahasa user saat ini)
-          const currentLang = state.lang || 'id';
-          state = {
-            ...JSON.parse(JSON.stringify(defaultState)),
-            ...cloudPayload,
-            lang: currentLang
-          };
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          renderAll();
+        if (typeof data.donationPageEnabled === 'boolean') {
+          donationPageEnabled = data.donationPageEnabled;
+          localStorage.setItem('hm_donation_enabled', String(donationPageEnabled));
+        }
+        if (Array.isArray(data.impactCards)) {
+          impactCardsList = data.impactCards;
+          localStorage.setItem('hm_impact_cards', JSON.stringify(impactCardsList));
+        }
+        if (data.beneficiaryBase) {
+          beneficiaryBase = data.beneficiaryBase;
+          localStorage.setItem('hm_beneficiary_base', JSON.stringify(beneficiaryBase));
+        }
+        if (data.contactBank) {
+          contactBankData = data.contactBank;
+          localStorage.setItem('hm_contact_bank', JSON.stringify(contactBankData));
+        }
+        if (Array.isArray(data.partners)) {
+          partnersList = data.partners;
+          localStorage.setItem('hm_partners', JSON.stringify(partnersList));
+        }
+        if (Array.isArray(data.gallery)) {
+          galleryList = data.gallery;
+          localStorage.setItem('hm_gallery', JSON.stringify(galleryList));
+        }
+        if (Array.isArray(data.children)) {
+          childrenList = data.children;
+          localStorage.setItem('hm_children', JSON.stringify(childrenList));
+        }
+        if (Array.isArray(data.donors)) {
+          donorsList = data.donors;
+          localStorage.setItem('hm_donors', JSON.stringify(donorsList));
+        }
+        if (Array.isArray(data.news)) {
+          newsList = data.news;
+          localStorage.setItem('hm_news', JSON.stringify(newsList));
+        }
+        if (Array.isArray(data.team)) {
+          teamList = data.team;
+          localStorage.setItem('hm_team', JSON.stringify(teamList));
+        }
+        if (Array.isArray(data.subscribers)) {
+          subscribersList = data.subscribers;
+          localStorage.setItem('hm_subscribers', JSON.stringify(subscribersList));
+        }
+        if (data.customLogo) {
+          localStorage.setItem('hm_custom_logo', data.customLogo);
+          applyCustomLogo(data.customLogo);
+        }
+        if (data.dashboardCover) {
+          localStorage.setItem('hm_dashboard_cover', data.dashboardCover);
+          const cov = document.getElementById('dashboardCoverImg');
+          if (cov) cov.src = data.dashboardCover;
+        }
+        if (data.canvaUrl) {
+          localStorage.setItem('hm_canva_bulletin_url', data.canvaUrl);
+          applyCanvaLink();
+        }
+        if (data.updatedAt) {
+          const lastEl = document.getElementById('cloudLastSyncText');
+          if (lastEl) lastEl.textContent = 'Terakhir disimpan: ' + new Date(data.updatedAt).toLocaleString('id-ID');
         }
 
-        if (statusBadge) {
-          statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Terhubung ke Supabase Cloud</span>';
-        }
+        applyDonationPageState();
+        renderImpactCards();
+        renderContactAndBank();
+        renderPartners();
+        renderGallery();
+        renderChildren();
+        renderDonors();
+        renderNews();
+        renderTeam();
+        renderSubscribers();
+        clearUnsaved();
+
+        if (notify) showToast('☁️ Data terbaru berhasil dimuat dari Cloud!');
+        return true;
       } catch (err) {
-        console.warn('Info Cloud Fetch:', err.message);
-        if (statusBadge) {
-          statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-rose-400"></span><span>Mode Lokal (Cek Koneksi)</span>';
-        }
+        console.error('Pull cloud error:', err);
+        if (notify) showToast('Gagal memuat data dari Cloud.');
+        return false;
       }
+    };
+
+    async function loadFromCloud(notify = true) {
+      return window.pullStateFromCloud(notify);
     }
 
-    async function saveToSupabaseCloud() {
-      const btn = document.getElementById('btn-save-cloud');
-      const statusBadge = document.getElementById('cloud-sync-status');
-      const originalText = btn ? btn.innerHTML : '☁️ Simpan ke Cloud';
-
+    async function saveAllToCloud(notify = true) {
+      const btn = document.getElementById('saveToCloudBtn');
       if (btn) {
         btn.disabled = true;
-        btn.innerHTML = '⏳ Menyimpan ke Cloud...';
+        btn.innerHTML = '<span>⏳ Menyimpan...</span>';
       }
 
+      const payload = {
+        donationPageEnabled,
+        impactCards: impactCardsList,
+        beneficiaryBase,
+        contactBank: contactBankData,
+        partners: partnersList,
+        gallery: galleryList,
+        children: childrenList,
+        donors: donorsList,
+        news: newsList,
+        team: teamList,
+        subscribers: subscribersList,
+        customLogo: localStorage.getItem('hm_custom_logo') || '',
+        dashboardCover: localStorage.getItem('hm_dashboard_cover') || '',
+        canvaUrl: localStorage.getItem('hm_canva_bulletin_url') || ''
+      };
+
       try {
-        // Siapkan payload lengkap tanpa menyimpan flag sementara
-        const payloadToSave = {
-          donationEnabled: state.donationEnabled !== false,
-          customLogo: state.customLogo || '',
-          dashboardCover: state.dashboardCover || '',
-          canvaUrl: state.canvaUrl || 'https://www.canva.com',
-          beneficiaryBase: state.beneficiaryBase,
-          impactCards: state.impactCards,
-          contactBank: state.contactBank,
-          partners: state.partners,
-          gallery: state.gallery,
-          children: state.children,
-          donors: state.donors,
-          news: state.news,
-          team: state.team,
-          subscribers: state.subscribers || []
-        };
+        const nsInput = document.getElementById('cloudNamespaceInput');
+        const ns = (nsInput && nsInput.value.trim()) || localStorage.getItem('hm_cloud_ns') || 'hamtapro-nabire-official';
+        localStorage.setItem('hm_cloud_ns', ns);
 
-        const endpoint = `${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.table}?id=eq.${SUPABASE_CONFIG.rowId}`;
-        const response = await fetch(endpoint, {
-          method: 'PATCH',
-          headers: getSupabaseHeaders({ 'Prefer': 'return=representation' }),
-          body: JSON.stringify({
-            payload: payloadToSave,
-            updated_at: new Date().toISOString()
-          })
-        });
-
-        if (!response.ok) {
-          const errText = await response.text();
-          throw new Error(`Gagal menyimpan (${response.status}): ${errText}`);
+        let synced = false;
+        if (typeof window.pushStateToCloud === 'function' && window._cloudAvailable) {
+          synced = await window.pushStateToCloud(payload, ns);
         }
 
-        const updatedRows = await response.json();
-        // Jika baris belum ada, lakukan POST upsert
-        if (!Array.isArray(updatedRows) || updatedRows.length === 0) {
-          const insertEndpoint = `${SUPABASE_CONFIG.url}/rest/v1/${SUPABASE_CONFIG.table}`;
-          const insertRes = await fetch(insertEndpoint, {
-            method: 'POST',
-            headers: getSupabaseHeaders({ 'Prefer': 'resolution=merge-duplicates,return=representation' }),
-            body: JSON.stringify({
-              id: SUPABASE_CONFIG.rowId,
-              payload: payloadToSave,
-              updated_at: new Date().toISOString()
-            })
-          });
-          if (!insertRes.ok) {
-            throw new Error(`Gagal membuat baris cloud (${insertRes.status})`);
-          }
-        }
+        const nowLabel = new Date().toLocaleString('id-ID');
+        const lastEl = document.getElementById('cloudLastSyncText');
+        if (lastEl) lastEl.textContent = 'Terakhir disimpan: ' + nowLabel;
 
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-
-        if (statusBadge) {
-          statusBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Tersinkronisasi ke Cloud</span>';
+        clearUnsaved();
+        if (notify) {
+          showToast(synced ? '☁️ Semua perubahan berhasil disimpan ke Cloud!' : '💾 Perubahan tersimpan di penyimpanan lokal.');
         }
-        showToast('✅ Berhasil! Perubahan telah dipublikasikan ke Supabase Cloud dan kini terlihat oleh semua pengunjung.');
       } catch (err) {
-        console.error('Supabase Save Error:', err);
-        showToast('❌ Gagal menyimpan ke Cloud: ' + err.message, true);
+        console.error('Save cloud error:', err);
+        if (notify) showToast('⚠️ Gagal menyinkronkan ke Cloud, data tetap aman di lokal.');
       } finally {
         if (btn) {
           btn.disabled = false;
-          btn.innerHTML = originalText;
+          btn.innerHTML = '<span>☁️ Simpan ke Cloud</span>';
         }
       }
     }
 
-    function saveLocalState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function openCloudSettingsModal() {
+      const savedNs = localStorage.getItem('hm_cloud_ns');
+      const nsInput = document.getElementById('cloudNamespaceInput');
+      if (savedNs && nsInput) nsInput.value = savedNs;
+      openModal('cloudSettingsModal');
     }
 
-    function toggleDonationFeature(enabled) {
-      state.donationEnabled = Boolean(enabled);
-      saveLocalState();
-      renderAll();
-      showToast(
-        state.donationEnabled
-          ? '💚 Halaman Donasi DIAKTIFKAN. Klik "☁️ Simpan ke Cloud" agar berlaku untuk semua pengunjung.'
-          : '🔒 Halaman Donasi DINONAKTIFKAN sementara. Klik "☁️ Simpan ke Cloud" untuk menyimpan ke publik.'
-      );
+    async function saveCloudNamespaceAndSync() {
+      const nsInput = document.getElementById('cloudNamespaceInput');
+      if (nsInput && nsInput.value.trim()) {
+        localStorage.setItem('hm_cloud_ns', nsInput.value.trim());
+      }
+      await saveAllToCloud(true);
+      closeModal('cloudSettingsModal');
     }
 
     // --- INTEGRATED 5 IMPACT & REACH CARDS CONTROLLER ---
@@ -2117,45 +2103,43 @@
       return {
         fundedScholars,
         activityTrees,
-  <!-- ADMIN CONTROL BAR (MUNCUL SAAT MODE ADMIN AKTIF) -->
-  <div id="admin-control-bar" class="hidden sticky top-0 z-50 bg-slate-900 text-white border-b border-teal-500/40 shadow-lg px-4 py-2.5">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
-      <div class="flex flex-wrap items-center gap-2.5">
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-500/20 text-teal-300 font-semibold border border-teal-500/30">
-          🛡️ Mode Admin Aktif
-        </span>
-        <span id="cloud-sync-status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 text-slate-200 border border-slate-700 text-xs">
-          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-          <span>Terhubung ke Supabase Cloud</span>
-        </span>
-      </div>
+        activityWaste,
+        uniqueCities: citySet.size,
+        englishTotal,
+        envTotal,
+        otherTotal,
+        totalBeneficiaries: englishTotal + envTotal + otherTotal
+      };
+    }
 
-      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-        <!-- Sakelar Aktif/Nonaktif Halaman Donasi -->
-        <label class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-750 px-3 py-1.5 rounded-xl border border-slate-700 cursor-pointer select-none">
-          <span class="text-slate-300 font-medium">Halaman Donasi:</span>
-          <input type="checkbox" id="toggle-donation-switch" onchange="toggleDonationFeature(this.checked)" class="sr-only peer" checked>
-          <div class="relative w-9 h-5 bg-slate-600 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-500"></div>
-          <span id="donation-switch-label" class="font-bold text-emerald-400">AKTIF</span>
-        </label>
+    function calculateCardTotalValue(card, metrics) {
+      const base = Number(card.baseValue) || 0;
+      switch (card.autoSource) {
+        case 'scholarship':
+          return base + metrics.fundedScholars;
+        case 'trees':
+          return base + metrics.activityTrees;
+        case 'waste':
+          return base + metrics.activityWaste;
+        case 'cities':
+          return Math.max(base, metrics.uniqueCities);
+        case 'beneficiaries':
+          return base + metrics.totalBeneficiaries;
+        default:
+          return base;
+      }
+    }
 
-        <!-- Sakelar Mode Kelola Edit Inline -->
-        <button id="btn-toggle-manage" onclick="toggleManageMode()" class="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-semibold transition">
-          ✏️ Mode Kelola: OFF
-        </button>
+    function renderImpactCards() {
+      const grid = document.getElementById('impactCardsGrid');
+      if (!grid) return;
+      const metrics = computeIntegratedMetrics();
 
-        <!-- Tombol Simpan Utama ke Supabase Cloud -->
-        <button id="btn-save-cloud" onclick="saveToSupabaseCloud()" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-400 hover:to-emerald-500 text-white font-bold shadow-md shadow-teal-900/40 transition flex items-center gap-1.5">
-          ☁️ Simpan ke Cloud
-        </button>
-
-        <!-- Tombol Keluar Mode Admin -->
-        <button onclick="logoutAdmin()" class="px-3 py-1.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/30 font-medium transition">
-          Keluar
-        </button>
-      </div>
-    </div>
-  </div>
+      if (impactCardsList.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full rounded-3xl bg-white border-2 border-dashed border-forest-900/15 p-6 text-center text-xs text-forest-900/70">
+            Belum ada kartu dampak yang ditampilkan. Klik <strong>+ Tambah Kartu Dampak</strong> di Mode Admin untuk menambahkan indikator dampak.
+          </div>
         `;
         return;
       }
@@ -2294,56 +2278,53 @@
       document.getElementById('icIcon').value = '✨';
       document.getElementById('icLabel').value = '';
       document.getElementById('icBaseValue').value = '0';
-    // =========================================================================
-    // RENDER UTAMA & KONTROL VISIBILITAS DONASI
-    // =========================================================================
-    function syncDonationVisibility() {
-      const enabled = state.donationEnabled !== false;
-      const switchEl = document.getElementById('toggle-donation-switch');
-      const labelEl = document.getElementById('donation-switch-label');
-
-      if (switchEl) switchEl.checked = enabled;
-      if (labelEl) {
-        labelEl.textContent = enabled ? 'AKTIF' : 'NONAKTIF';
-        labelEl.className = enabled ? 'font-bold text-emerald-400' : 'font-bold text-rose-400';
-      }
-
-      // Sembunyikan/tampilkan semua elemen navigasi & kartu donasi
-      document.querySelectorAll('[data-donation-element="true"]').forEach(el => {
-        if (enabled) {
-          el.classList.remove('hidden');
-        } else {
-          el.classList.add('hidden');
-        }
-      });
-
-      // Jika user sedang membuka tab donasi saat dinonaktifkan, arahkan ke beranda
-      if (!enabled && activeTab === 'donation') {
-        switchTab('home');
-      }
+      document.getElementById('icUnit').value = '';
+      document.getElementById('icAutoSource').value = 'manual';
+      document.getElementById('icLinkAction').value = 'news';
+      document.getElementById('icSubtext').value = '';
+      openModal('impactCardModal');
     }
 
-    function renderAll() {
-      applyLanguage();
-      syncDonationVisibility();
-      renderAdminBar();
-      renderBranding();
-      renderImpactCards();
-      renderBeneficiaries();
-      renderPillarDetail(selectedPillar);
-      renderNewsList();
-      renderTeamList();
-      renderGallery();
-      renderPartners();
-      renderChildrenAndDonors();
-      renderContactAndBank();
+    function openEditImpactCardModal(id) {
+      const card = impactCardsList.find(c => c.id === id);
+      if (!card) return;
+      document.getElementById('editImpactCardId').value = card.id;
+      document.getElementById('impactCardModalTitle').textContent = 'Edit Kartu Dampak & Jangkauan';
+      document.getElementById('icIcon').value = card.icon;
+      document.getElementById('icLabel').value = card.label;
+      document.getElementById('icBaseValue').value = card.baseValue;
+      document.getElementById('icUnit').value = card.unit || '';
+      document.getElementById('icAutoSource').value = card.autoSource;
+      document.getElementById('icLinkAction').value = card.linkAction;
+      document.getElementById('icSubtext').value = card.subtext;
+      openModal('impactCardModal');
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      renderAll();
-      // Otomatis ambil data terbaru dari Supabase Cloud untuk setiap pengunjung
-      loadFromSupabaseCloud();
-    });
+    function saveImpactCard(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editImpactCardId').value;
+      const icon = document.getElementById('icIcon').value.trim() || '📊';
+      const label = document.getElementById('icLabel').value.trim();
+      const baseValue = Number(document.getElementById('icBaseValue').value) || 0;
+      const unit = document.getElementById('icUnit').value.trim();
+      const autoSource = document.getElementById('icAutoSource').value;
+      const linkAction = document.getElementById('icLinkAction').value;
+      const subtext = document.getElementById('icSubtext').value.trim();
+
+      if (editId) {
+        impactCardsList = impactCardsList.map(c => c.id === editId ? { ...c, icon, label, baseValue, unit, autoSource, linkAction, subtext } : c);
+        showToast(`Kartu "${label}" berhasil diperbarui!`);
+      } else {
+        impactCardsList.push({
+          id: 'ic-' + Date.now(),
+          icon,
+          label,
+          baseValue,
+          unit,
+          autoSource,
+          linkAction,
+          subtext
+        });
         showToast(`Kartu "${label}" berhasil ditambahkan!`);
       }
       localStorage.setItem('hm_impact_cards', JSON.stringify(impactCardsList));
