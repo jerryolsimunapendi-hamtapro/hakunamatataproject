@@ -95,7 +95,13 @@
       <!-- Brand Identity & Logo -->
       <a href="#top" onclick="switchPage('home')" class="flex items-center gap-3 min-w-0">
         <div id="navLogoContainer" class="w-12 h-12 rounded-xl bg-white border border-forest-900/15 flex items-center justify-center overflow-hidden shadow-xs p-1 shrink-0">
-          <svg viewBox="0 0 260 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emblem Hakuna Matata Project">
+          <img
+            src="logo-hakuna-matata.jpeg"
+            alt="Logo Hakuna Matata Project"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg viewBox="0 0 260 200" class="hidden w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Emblem Hakuna Matata Project">
             <defs>
               <linearGradient id="navEmblemGrad" x1="25" y1="165" x2="235" y2="25" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#0D3B26"/>
@@ -167,7 +173,13 @@
         <div class="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
           <div class="inline-flex items-center gap-4 bg-white/95 text-forest-950 px-5 py-3.5 rounded-2xl shadow-lg border border-white/40 mb-6">
             <div id="heroLogoContainer" class="w-14 h-14 sm:w-16 sm:h-16 flex items-center justify-center shrink-0">
-              <svg viewBox="0 0 260 200" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <img
+                src="logo-hakuna-matata.jpeg"
+                alt="Logo Resmi Hakuna Matata Project"
+                class="w-full h-full object-contain"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <svg viewBox="0 0 260 200" class="hidden w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <defs>
                   <linearGradient id="heroEmblemGrad" x1="25" y1="165" x2="235" y2="25" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#0D3B26"/>
@@ -269,52 +281,47 @@
   <!-- PAPUAN BATIK GEOMETRIC DIVIDER -->
   <div class="papua-batik-strip" aria-hidden="true"></div>
 
-  <!-- QUICK PAGE OVERVIEW CARDS ON HOME PAGE -->
-  <section id="homeOverview" data-page-section="home" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-    <!-- 5 INTEGRATED IMPACT CALCULATION & REACH CARDS -->
-    <div id="impactReachSection" class="bg-white rounded-3xl p-7 sm:p-10 shadow-xs border border-forest-900/10 relative overflow-hidden">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-forest-900/10 pb-6">
-        <div>
-          <span class="text-xs font-extrabold uppercase tracking-widest text-sun-600" data-i18n="impact_tag">Rekam Jejak &amp; Capaian Terukur</span>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1" data-i18n="impact_title">Dampak &amp; Jangkauan</h2>
-          <p class="text-xs sm:text-sm text-forest-900/75 mt-1.5 max-w-2xl" data-i18n="impact_desc">
-            Terhitung otomatis dari data kegiatan lapangan &amp; penerima beasiswa. Klik setiap kartu untuk melihat rincian halaman terkait.
-          </p>
-        </div>
-        <div class="admin-only flex flex-wrap items-center gap-2 self-start sm:self-auto">
-          <button type="button" onclick="openAddImpactCardModal()" class="px-4 py-2.5 rounded-full bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 transition shadow-xs">
-            + Tambah Kartu Dampak
-          </button>
-          <button type="button" onclick="openBeneficiaryBreakdown()" class="px-4 py-2.5 rounded-full bg-ocean-600 text-white text-xs font-bold hover:bg-ocean-800 transition shadow-xs">
-            📊 Rincian Penerima Dampak
-          </button>
-        </div>
+  <!-- 5 INTEGRATED IMPACT & REACH CARDS SECTION -->
+  <section id="impactCounterSection" data-page-section="home" class="pt-10 pb-4 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+      <div>
+        <span class="text-xs font-extrabold uppercase tracking-widest text-ocean-600" data-i18n="impact_tag">Dampak &amp; Jangkauan Terintegrasi</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1" data-i18n="impact_title">Jejak Dampak Nyata Hakuna Matata Project</h2>
+        <p class="text-xs text-forest-900/75 mt-1">Terhitung otomatis dari laporan kegiatan lapangan &amp; data penerima beasiswa. Klik kartu untuk melihat detail tujuan.</p>
       </div>
-
-      <div id="impactCardsGrid" class="mt-7 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
-
-      <!-- DEDICATED BENEFICIARY SUB-BREAKDOWN PANEL (OPENED WHEN CLICKING "JUMLAH PENERIMA DAMPAK") -->
-      <div id="beneficiaryBreakdownDrawer" class="hidden mt-8 rounded-3xl bg-sand border-2 border-ocean-600/25 p-6 sm:p-8 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-forest-900/10 pb-4">
-          <div>
-            <span class="px-3 py-1 rounded-full bg-ocean-600 text-white text-[11px] font-extrabold uppercase tracking-wider">Rincian Kategori Penerima Dampak</span>
-            <h3 class="font-serif text-xl sm:text-2xl font-bold text-forest-900 mt-2">Distribusi Penerima Manfaat Program</h3>
-            <p class="text-xs text-forest-900/75 mt-1">Akumulasi otomatis dari laporan kegiatan lapangan ditambah angka dasar (baseline) yang dapat diedit oleh pengurus.</p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="openBeneficiaryEditModal()" class="admin-only px-4 py-2 rounded-full bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 transition">
-              ✏️ Edit Rincian Penerima
-            </button>
-            <button type="button" onclick="closeBeneficiaryBreakdown()" class="px-4 py-2 rounded-full bg-white border border-forest-900/20 text-xs font-bold text-forest-900 hover:bg-forest-50">
-              ✕ Tutup Rincian
-            </button>
-          </div>
-        </div>
-
-        <div id="beneficiarySubCardsGrid" class="mt-6 grid sm:grid-cols-3 gap-4"></div>
+      <div class="admin-only flex flex-wrap gap-2">
+        <button type="button" onclick="openAddImpactCardModal()" class="px-4 py-2 rounded-full bg-forest-900 text-white hover:bg-forest-800 text-xs font-extrabold transition shadow-xs">
+          + Tambah Kartu Dampak
+        </button>
       </div>
     </div>
 
+    <div id="impactCardsGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"></div>
+
+    <!-- INTERACTIVE BENEFICIARY BREAKDOWN DRAWER (WHEN CLICKING PENERIMA DAMPAK CARD) -->
+    <div id="beneficiaryDetailPanel" class="hidden mt-6 rounded-3xl bg-white border-2 border-ocean-600/30 p-6 sm:p-8 shadow-md">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-forest-900/10 pb-4">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-ocean-100 text-ocean-800 text-[11px] font-extrabold uppercase tracking-wider">Rincian Penerima Dampak</span>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-forest-900 mt-1.5">Distribusi Penerima Manfaat Program</h3>
+          <p class="text-xs text-forest-900/75 mt-0.5">Akumulasi otomatis dari setiap kegiatan yang tercatat pada masing-masing kategori pembelajaran &amp; pelatihan.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" onclick="openBeneficiaryEditModal()" class="admin-only px-4 py-2 rounded-full bg-sun-500 text-forest-950 hover:bg-sun-400 text-xs font-extrabold transition">
+            ✏️ Edit Angka Dasar Rincian
+          </button>
+          <button type="button" onclick="closeBeneficiaryPanel()" class="px-4 py-2 rounded-full bg-sand border border-forest-900/20 text-xs font-bold text-forest-900 hover:bg-forest-50">
+            ✕ Tutup Rincian
+          </button>
+        </div>
+      </div>
+
+      <div id="beneficiarySubcardsGrid" class="mt-6 grid sm:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- QUICK PAGE OVERVIEW CARDS ON HOME PAGE -->
+  <section id="homeOverview" data-page-section="home" class="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <button type="button" onclick="switchPage('profile')" class="text-left p-5 rounded-3xl bg-white border border-forest-900/10 shadow-xs card-lift">
         <span class="text-xs font-extrabold text-ocean-600 uppercase">Halaman 01</span>
@@ -337,23 +344,23 @@
         <p class="text-xs text-forest-900/75 mt-1">Buletin perdana, dokumentasi kegiatan nyata, dan struktur pengurus.</p>
       </button>
     </div>
+  </section>
 
-    <!-- MITRA & KOLABORASI SECTION -->
-    <div id="partnersSection" class="bg-white rounded-3xl p-7 sm:p-10 shadow-xs border border-forest-900/10">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-forest-900/10 pb-6">
+  <!-- PARTNERS & COLLABORATORS SECTION (MITRA & KOLABORASI) -->
+  <section id="partnersSection" data-page-section="home" class="py-12 bg-white border-y border-forest-900/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <span class="text-xs font-extrabold uppercase tracking-widest text-ocean-600" data-i18n="partners_tag">Jejaring &amp; Kemitraan</span>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest-900 mt-1" data-i18n="partners_title">Mitra &amp; Kolaborasi</h2>
-          <p class="text-xs sm:text-sm text-forest-900/75 mt-1.5 max-w-2xl" data-i18n="partners_desc">
-            Klik pada logo atau kartu mitra untuk mengunjungi laman resmi lembaga dan komunitas kolaborator kami.
-          </p>
+          <p class="text-xs sm:text-sm text-forest-900/75 mt-1" data-i18n="partners_desc">Klik pada logo atau kartu mitra untuk mengunjungi laman resmi lembaga dan komunitas kolaborator kami.</p>
         </div>
         <button type="button" onclick="openAddPartnerModal()" class="admin-only self-start sm:self-auto px-4 py-2.5 rounded-full bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 transition shadow-xs">
           + Tambah Mitra &amp; Logo
         </button>
       </div>
 
-      <div id="partnersGrid" class="mt-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5"></div>
+      <div id="partnersGrid" class="mt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5"></div>
     </div>
   </section>
 
@@ -658,7 +665,7 @@
       </div>
 
       <!-- 1. Profil Anak / Calon Fellow -->
-      <div class="mt-10">
+      <div id="scholarshipRecipientsBlock" class="mt-10">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div>
             <h3 class="font-serif text-xl sm:text-2xl font-bold text-forest-900">1. Penerima &amp; Calon Fellow Hakuna Matata Scholarship</h3>
@@ -675,7 +682,7 @@
       <div class="mt-12 grid lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-forest-900/10">
           <h3 class="font-serif text-2xl font-bold text-forest-900">2. Formulir Komitmen Dukungan &amp; Sponsorship</h3>
-          <p class="text-xs text-forest-900/70 mt-1">Catatan: Nomor rekening resmi organisasi dapat dikelola langsung oleh pengurus pada panel informasi di samping.</p>
+          <p class="text-xs text-forest-900/70 mt-1">Isi formulir ini untuk mendaftarkan komitmen dukungan pendidikan maupun konservasi lingkungan.</p>
 
           <form id="donationForm" onsubmit="submitDonation(event)" class="mt-5 space-y-4">
             <div class="grid sm:grid-cols-2 gap-4">
@@ -760,7 +767,7 @@
       <div>
         <span class="text-xs font-extrabold uppercase tracking-widest text-ocean-600">Monthly News &amp; Field Updates</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest-900 mt-1">Berita &amp; Laporan Kegiatan Bulanan</h2>
-        <p class="text-sm text-forest-900/75 mt-2">Setiap laporan yang Anda tambahkan di sini juga akan otomatis muncul di dalam halaman detail 3 Pilar terkait.</p>
+        <p class="text-sm text-forest-900/75 mt-2">Setiap laporan yang Anda tambahkan otomatis menghitung dampak pada kartu Dampak &amp; Jangkauan di Beranda serta muncul di halaman detail 3 Pilar.</p>
       </div>
       <div class="admin-only flex flex-wrap gap-2.5">
         <button type="button" onclick="openNewsModal()" class="px-5 py-2.5 rounded-full bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 transition shadow-xs">
@@ -988,108 +995,160 @@
           <div class="text-xs font-extrabold uppercase tracking-wider text-ocean-600">1. Informasi Kontak Sekretariat</div>
           <div>
             <label class="block text-xs font-bold mb-1">Nomor WhatsApp Resmi (Tampilan) *</label>
+            <input type="text" id="cbPhoneDisplay" required placeholder="+62 852-5500-0731" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Nomor WhatsApp Link (Angka saja diawali 62) *</label>
+            <input type="text" id="cbPhoneWa" required placeholder="6285255000731" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Alamat Email Resmi *</label>
+            <input type="email" id="cbEmail" required placeholder="jerryoliversimunapendi1@gmail.com" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Alamat Sekretariat *</label>
+            <input type="text" id="cbAddress" required placeholder="KPR Nabarua, Blok D No. 9, Nabire, Central Papua" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs" />
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-forest-50 border border-forest-700/20 space-y-3">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-forest-900">2. Informasi Rekening Bank Organisasi</div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Status Rekening *</label>
+            <select id="cbBankStatus" onchange="toggleBankFieldsVisibility()" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs font-bold">
+              <option value="pending">⏳ Dalam Proses Penerbitan (Belum Dipublikasikan)</option>
+              <option value="active">✓ Aktif &amp; Resmi (Tampilkan Nomor Rekening ke Publik)</option>
+            </select>
+          </div>
+          <div id="activeBankFields" class="space-y-3 hidden">
+            <div>
+              <label class="block text-xs font-bold mb-1">Nama Bank *</label>
+              <input type="text" id="cbBankName" placeholder="Contoh: Bank Papua / BRI / Mandiri" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Nomor Rekening *</label>
+              <input type="text" id="cbAccountNumber" placeholder="Contoh: 1234-5678-9012" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs font-mono" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1">Atas Nama Pemilik Rekening *</label>
+              <input type="text" id="cbAccountHolder" placeholder="Contoh: Perkumpulan Hakuna Matata Project" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">Catatan Tambahan Transparansi</label>
+            <textarea id="cbBankNote" rows="2" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs"></textarea>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('contactBankModal')" class="px-4 py-2 rounded-full border text-xs font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white text-xs font-bold">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL: TAMBAH / EDIT KARTU DAMPAK & JANGKAUAN -->
-  <div id="impactModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="impactCardModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
-        <h3 id="impactModalTitle" class="font-serif text-xl font-bold text-forest-900">Edit Kartu Dampak &amp; Jangkauan</h3>
-        <button type="button" onclick="closeModal('impactModal')" class="text-forest-900 font-bold">✕</button>
+        <h3 id="impactCardModalTitle" class="font-serif text-xl font-bold text-forest-900">Edit Kartu Dampak &amp; Jangkauan</h3>
+        <button type="button" onclick="closeModal('impactCardModal')" class="text-forest-900 font-bold">✕</button>
       </div>
       <form onsubmit="saveImpactCard(event)" class="space-y-3.5 text-sm">
         <input type="hidden" id="editImpactCardId" />
         <div class="grid grid-cols-4 gap-3">
           <div>
-            <label class="block text-xs font-bold mb-1">Ikon *</label>
-            <input type="text" id="impCardIcon" required placeholder="🌳" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand text-center text-base" />
+            <label class="block text-xs font-bold mb-1">Ikon Emoji *</label>
+            <input type="text" id="icIcon" required placeholder="🌱" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand text-center text-base" />
           </div>
           <div class="col-span-3">
             <label class="block text-xs font-bold mb-1">Judul Kartu Dampak *</label>
-            <input type="text" id="impCardTitle" required placeholder="Contoh: Jumlah Pohon Berhasil Ditanam" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs" />
+            <input type="text" id="icLabel" required placeholder="Contoh: Jumlah Pohon Ditanam" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
           </div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold mb-1">Satuan / Unit *</label>
-            <input type="text" id="impCardUnit" required placeholder="Contoh: Pohon / Kg / Kota / Orang" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs" />
+            <label class="block text-xs font-bold mb-1">Angka Dasar / Manual *</label>
+            <input type="number" id="icBaseValue" required min="0" value="0" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+            <p class="text-[10px] text-forest-900/65 mt-1">Ditambahkan otomatis dengan data kegiatan/beasiswa.</p>
           </div>
           <div>
-            <label class="block text-xs font-bold mb-1">Sumber Perhitungan Otomatis *</label>
-            <select id="impCardSyncType" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs font-semibold">
-              <option value="fellows">Otomatis: Penerima Beasiswa</option>
-              <option value="trees">Otomatis: Pohon dari Kegiatan</option>
-              <option value="waste">Otomatis: Sampah (kg) dari Kegiatan</option>
-              <option value="cities">Otomatis: Kota/Wilayah dari Kegiatan</option>
-              <option value="beneficiaries">Otomatis: Total Penerima Dampak</option>
-              <option value="manual">Manual / Input Langsung Saja</option>
-            </select>
+            <label class="block text-xs font-bold mb-1">Satuan (Opsional)</label>
+            <input type="text" id="icUnit" placeholder="Contoh: Pohon / kg / Orang" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
           </div>
         </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-bold mb-1">Angka Dasar / Tambahan Manual *</label>
-            <input type="number" id="impCardBaseValue" min="0" required class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs" />
-            <span class="block text-[10px] text-forest-900/60 mt-1">Ditambahkan ke hasil hitungan otomatis kegiatan.</span>
-          </div>
-          <div>
-            <label class="block text-xs font-bold mb-1">Tujuan Halaman Saat Kartu Diklik *</label>
-            <select id="impCardAction" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs font-semibold">
-              <option value="donation_fellows">Halaman Penerima Beasiswa</option>
-              <option value="pillars_action">Halaman Pilar Aksi &amp; Lingkungan</option>
-              <option value="pillars_academy">Halaman Pilar Akademi &amp; Pelatihan</option>
-              <option value="news_updates">Halaman Berita &amp; Sebaran Wilayah</option>
-              <option value="beneficiary_breakdown">Buka Rincian Penerima Dampak</option>
-            </select>
-          </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Sumber Perhitungan Otomatis *</label>
+          <select id="icAutoSource" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs font-semibold">
+            <option value="scholarship">Otomatis dari Jumlah Penerima Beasiswa</option>
+            <option value="trees">Otomatis dari Pohon Ditanam pada Kegiatan</option>
+            <option value="waste">Otomatis dari Sampah Diangkut (kg) pada Kegiatan</option>
+            <option value="cities">Otomatis dari Kota/Wilayah Unik Kegiatan</option>
+            <option value="beneficiaries">Otomatis dari Total Penerima Dampak (Bahasa Inggris + Lingkungan + Pelatihan)</option>
+            <option value="manual">Hitung Manual Saja (Gunakan Angka Dasar di atas)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Tujuan Klik Kartu *</label>
+          <select id="icLinkAction" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs font-semibold">
+            <option value="donation_recipients">Buka Halaman Penerima Beasiswa</option>
+            <option value="beneficiary_panel">Buka Rincian Penerima Dampak (Sub-kategori)</option>
+            <option value="pillar_action">Buka Pilar 3: Hakuna Matata Action</option>
+            <option value="pillar_academy">Buka Pilar 2: Hakuna Matata Academy</option>
+            <option value="news">Buka Berita &amp; Laporan Kegiatan</option>
+          </select>
         </div>
         <div>
           <label class="block text-xs font-bold mb-1">Keterangan Singkat Bawah Kartu *</label>
-          <input type="text" id="impCardSubtitle" required placeholder="Contoh: Target tingkat hidup ≥80% di Nabire" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs" />
+          <input type="text" id="icSubtext" required placeholder="Contoh: Akumulasi aksi tanam pohon di Nabire" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
         </div>
         <div class="flex justify-end gap-2 pt-3">
-          <button type="button" onclick="closeModal('impactModal')" class="px-4 py-2 rounded-full border text-xs font-bold">Batal</button>
-          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white text-xs font-bold">Simpan Kartu</button>
+          <button type="button" onclick="closeModal('impactCardModal')" class="px-4 py-2 rounded-full border text-xs font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white text-xs font-bold">Simpan Kartu Dampak</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: EDIT RINCIAN KATEGORI PENERIMA DAMPAK -->
-  <div id="beneficiaryModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
+  <!-- MODAL: EDIT ANGKA DASAR RINCIAN PENERIMA DAMPAK -->
+  <div id="beneficiaryEditModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="font-serif text-xl font-bold text-forest-900">Edit Angka Dasar Rincian Penerima Dampak</h3>
-        <button type="button" onclick="closeModal('beneficiaryModal')" class="text-forest-900 font-bold">✕</button>
+        <h3 class="font-serif text-xl font-bold text-forest-900">Edit Angka Dasar Penerima Dampak</h3>
+        <button type="button" onclick="closeModal('beneficiaryEditModal')" class="text-forest-900 font-bold">✕</button>
       </div>
-      <p class="text-xs text-forest-900/75 mb-4">Total masing-masing kategori = <strong>Angka Dasar</strong> di bawah ini + <strong>Jumlah Peserta</strong> yang Anda masukkan pada setiap laporan kegiatan.</p>
+      <p class="text-xs text-forest-900/75 mb-4">Angka dasar ini akan otomatis dijumlahkan dengan data peserta dari setiap laporan kegiatan bulanan yang ditambahkan.</p>
       <form onsubmit="saveBeneficiaryBase(event)" class="space-y-3.5 text-sm">
         <div>
-          <label class="block text-xs font-bold mb-1">1. Angka Dasar Siswa Diajar Bahasa Inggris (Orang)</label>
-          <input type="number" id="benBaseEnglish" min="0" required class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs" />
+          <label class="block text-xs font-bold mb-1">Siswa Diajar Bahasa Inggris (Angka Dasar)</label>
+          <input type="number" id="benBaseEnglish" required min="0" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
         </div>
         <div>
-          <label class="block text-xs font-bold mb-1">2. Angka Dasar Penerima Sosialisasi / Edukasi Lingkungan (Orang)</label>
-          <input type="number" id="benBaseEnvironment" min="0" required class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs" />
+          <label class="block text-xs font-bold mb-1">Penerima Sosialisasi Lingkungan (Angka Dasar)</label>
+          <input type="number" id="benBaseEnv" required min="0" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
         </div>
         <div>
-          <label class="block text-xs font-bold mb-1">3. Angka Dasar Peserta Pelatihan Lainnya (Orang)</label>
-          <input type="number" id="benBaseOtherTraining" min="0" required class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs" />
+          <label class="block text-xs font-bold mb-1">Peserta Pelatihan Lainnya (Angka Dasar)</label>
+          <input type="number" id="benBaseOther" required min="0" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
         </div>
         <div class="flex justify-end gap-2 pt-3">
-          <button type="button" onclick="closeModal('beneficiaryModal')" class="px-4 py-2 rounded-full border text-xs font-bold">Batal</button>
-          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white text-xs font-bold">Simpan Rincian</button>
+          <button type="button" onclick="closeModal('beneficiaryEditModal')" class="px-4 py-2 rounded-full border text-xs font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white text-xs font-bold">Simpan Angka Dasar</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: TAMBAH MITRA & KOLABORASI -->
+  <!-- MODAL: TAMBAH / EDIT MITRA & KOLABORASI -->
   <div id="partnerModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl">
       <div class="flex items-center justify-between mb-4">
-        <h3 class="font-serif text-xl font-bold text-forest-900">Tambah Mitra &amp; Kolaborasi</h3>
+        <h3 id="partnerModalTitle" class="font-serif text-xl font-bold text-forest-900">Tambah Mitra &amp; Kolaborasi</h3>
         <button type="button" onclick="closeModal('partnerModal')" class="text-forest-900 font-bold">✕</button>
       </div>
       <form onsubmit="savePartner(event)" class="space-y-3.5 text-sm">
+        <input type="hidden" id="editPartnerId" />
         <div>
           <label class="block text-xs font-bold mb-1">Nama Lembaga / Komunitas Mitra *</label>
           <input type="text" id="partnerName" required placeholder="Contoh: Yayasan Mutiara Hitam Papua (YMHP)" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
@@ -1122,7 +1181,7 @@
         <h3 class="font-serif text-lg font-bold text-forest-900">Akses Admin Pengurus</h3>
         <button type="button" onclick="closeModal('adminLoginModal')" class="text-forest-900 font-bold">✕</button>
       </div>
-      <p class="text-xs text-forest-900/75 mb-4">Masukkan kode sandi pengurus (<code class="bg-sand px-1.5 py-0.5 rounded font-bold">hamtapro2027</code>) untuk memunculkan tombol pengelolaan kontak, rekening, mitra, foto, dan berita.</p>
+      <p class="text-xs text-forest-900/75 mb-4">Masukkan kode sandi pengurus untuk memunculkan tombol unggah foto, kartu dampak, profil pengurus, kontak/rekening, mitra, dan berita.</p>
       <form onsubmit="verifyAdminPasscode(event)" class="space-y-3">
         <input type="password" id="adminPasscodeInput" required placeholder="Kode sandi admin..." class="w-full px-3.5 py-2.5 rounded-xl border border-forest-900/20 bg-sand text-sm" />
         <div class="flex justify-end gap-2">
@@ -1293,7 +1352,7 @@
     </div>
   </div>
 
-  <!-- MODAL: TAMBAH / EDIT BERITA & KEGIATAN -->
+  <!-- MODAL: TAMBAH / EDIT BERITA & KEGIATAN (TERINTEGRASI DENGAN KARTU DAMPAK) -->
   <div id="newsModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
@@ -1321,13 +1380,13 @@
           </div>
         </div>
 
-        <!-- INTEGRATED IMPACT METRICS FOR THIS ACTIVITY -->
+        <!-- Integrated Activity Impact Metrics -->
         <div class="p-4 rounded-2xl bg-forest-50 border border-forest-700/20 space-y-3">
-          <div class="text-xs font-extrabold uppercase tracking-wider text-forest-900">📊 Data Dampak Kegiatan (Otomatis Terhitung ke Kartu Beranda)</div>
+          <div class="text-xs font-extrabold uppercase tracking-wider text-forest-900">📊 Data Dampak Kegiatan (Otomatis Update Kartu Beranda)</div>
           <div class="grid grid-cols-3 gap-2.5">
             <div>
               <label class="block text-[11px] font-bold mb-1">Kota / Wilayah</label>
-              <input type="text" id="newsCity" placeholder="Mis. Nabire" class="w-full px-3 py-1.5 rounded-xl border border-forest-900/20 bg-white text-xs" />
+              <input type="text" id="newsCity" placeholder="Mis. Nabire" value="Nabire" class="w-full px-3 py-1.5 rounded-xl border border-forest-900/20 bg-white text-xs" />
             </div>
             <div>
               <label class="block text-[11px] font-bold mb-1">Pohon Ditanam</label>
@@ -1340,16 +1399,16 @@
           </div>
           <div class="grid grid-cols-3 gap-2.5">
             <div>
-              <label class="block text-[11px] font-bold mb-1">Siswa Bhs. Inggris</label>
-              <input type="number" id="newsBenEnglish" min="0" value="0" class="w-full px-3 py-1.5 rounded-xl border border-forest-900/20 bg-white text-xs" />
+              <label class="block text-[11px] font-bold mb-1">Siswa B. Inggris</label>
+              <input type="number" id="newsEnglishStudents" min="0" value="0" class="w-full px-3 py-1.5 rounded-xl border border-forest-900/20 bg-white text-xs" />
             </div>
             <div>
               <label class="block text-[11px] font-bold mb-1">Sosialisasi Lingk.</label>
-              <input type="number" id="newsBenEnv" min="0" value="0" class="w-full px-3 py-1.5 rounded-xl border border-forest-900/20 bg-white text-xs" />
+              <input type="number" id="newsEnvStudents" min="0" value="0" class="w-full px-3 py-1.5 rounded-xl border border-forest-900/20 bg-white text-xs" />
             </div>
             <div>
               <label class="block text-[11px] font-bold mb-1">Pelatihan Lainnya</label>
-              <input type="number" id="newsBenOther" min="0" value="0" class="w-full px-3 py-1.5 rounded-xl border border-forest-900/20 bg-white text-xs" />
+              <input type="number" id="newsOtherTrainees" min="0" value="0" class="w-full px-3 py-1.5 rounded-xl border border-forest-900/20 bg-white text-xs" />
             </div>
           </div>
         </div>
@@ -1382,6 +1441,7 @@
           <span id="readNewsMonth"></span> • <span id="readNewsCat"></span>
         </div>
         <h3 id="readNewsTitle" class="font-serif text-2xl font-bold text-forest-900 mt-2"></h3>
+        <div id="readNewsMetricsBadges" class="mt-3 flex flex-wrap gap-2"></div>
         <p id="readNewsBody" class="text-sm text-forest-900/85 mt-4 leading-relaxed whitespace-pre-line"></p>
       </div>
     </div>
@@ -1396,26 +1456,6 @@
       banner.classList.remove('hidden');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 4200);
-    }
-
-    function copyTextSafe(text, successMsg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-      } else {
-        fallbackCopy(text, successMsg);
-      }
-    }
-
-    function fallbackCopy(text, successMsg) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-      showToast(successMsg);
     }
 
     function compressImageFile(file, maxWidth, callback) {
@@ -1444,66 +1484,61 @@
     // --- DEFAULT DATA ---
     const defaultImpactCards = [
       {
-        id: 'imp-fellows',
+        id: 'ic-scholarship',
         icon: '🎓',
-        title: 'Jumlah Penerima Beasiswa',
-        unit: 'Penerima',
-        syncType: 'fellows',
+        label: 'Penerima Beasiswa',
         baseValue: 0,
-        action: 'donation_fellows',
-        subtitle: 'Klik untuk melihat profil & riwayat penyaluran beasiswa',
-        theme: 'forest'
+        unit: 'Fellow',
+        autoSource: 'scholarship',
+        linkAction: 'donation_recipients',
+        subtext: 'Klik untuk lihat profil penerima'
       },
       {
-        id: 'imp-trees',
+        id: 'ic-trees',
         icon: '🌳',
-        title: 'Jumlah Pohon Berhasil Ditanam',
-        unit: 'Pohon',
-        syncType: 'trees',
+        label: 'Pohon Berhasil Ditanam',
         baseValue: 1000,
-        action: 'pillars_action',
-        subtitle: 'Target tingkat hidup ≥80% • Terintegrasi aksi lapangan',
-        theme: 'leaf'
+        unit: 'Pohon',
+        autoSource: 'trees',
+        linkAction: 'pillar_action',
+        subtext: 'Rekam jejak PTS Nabire & Aksi'
       },
       {
-        id: 'imp-waste',
+        id: 'ic-waste',
         icon: '♻️',
-        title: 'Jumlah Sampah yang Diangkut',
-        unit: 'Kg',
-        syncType: 'waste',
+        label: 'Sampah Diangkut',
         baseValue: 0,
-        action: 'pillars_action',
-        subtitle: 'Aksi bersih pesisir, sekolah & lingkungan Nabire',
-        theme: 'ocean'
+        unit: 'kg',
+        autoSource: 'waste',
+        linkAction: 'pillar_action',
+        subtext: 'Aksi bersih pesisir & sekolah'
       },
       {
-        id: 'imp-cities',
+        id: 'ic-cities',
         icon: '📍',
-        title: 'Jumlah Kota / Wilayah Dijangkau',
-        unit: 'Kota',
-        syncType: 'cities',
+        label: 'Kota / Wilayah Dijangkau',
         baseValue: 1,
-        action: 'news_updates',
-        subtitle: 'Terhitung otomatis dari lokasi kegiatan lapangan',
-        theme: 'sun'
+        unit: 'Kota',
+        autoSource: 'cities',
+        linkAction: 'news',
+        subtext: 'Pusat gerakan di Nabire & sekitar'
       },
       {
-        id: 'imp-beneficiaries',
-        icon: '👥',
-        title: 'Jumlah Penerima Dampak',
-        unit: 'Orang',
-        syncType: 'beneficiaries',
+        id: 'ic-beneficiaries',
+        icon: '🤝',
+        label: 'Total Penerima Dampak',
         baseValue: 0,
-        action: 'beneficiary_breakdown',
-        subtitle: 'Klik untuk rincian siswa Bhs. Inggris, lingkungan & pelatihan',
-        theme: 'deep_ocean'
+        unit: 'Orang',
+        autoSource: 'beneficiaries',
+        linkAction: 'beneficiary_panel',
+        subtext: 'Klik untuk rincian per kategori →'
       }
     ];
 
     const defaultBeneficiaryBase = {
-      english: 0,
-      environment: 0,
-      otherTraining: 0
+      englishStudents: 0,
+      envStudents: 0,
+      otherTrainees: 0
     };
 
     const defaultContactAndBank = {
@@ -1636,9 +1671,9 @@
       localStorage.setItem('hm_clean_slate_v5', 'true');
     }
 
+    let impactCardsList = JSON.parse(localStorage.getItem('hm_impact_cards')) || defaultImpactCards;
+    let beneficiaryBase = JSON.parse(localStorage.getItem('hm_beneficiary_base')) || defaultBeneficiaryBase;
     let contactBankData = JSON.parse(localStorage.getItem('hm_contact_bank')) || defaultContactAndBank;
-    let impactCardsList = JSON.parse(localStorage.getItem('hm_impact_cards_v2')) || defaultImpactCards;
-    let beneficiaryBaseData = JSON.parse(localStorage.getItem('hm_beneficiary_base')) || defaultBeneficiaryBase;
     let partnersList = JSON.parse(localStorage.getItem('hm_partners')) || defaultPartners;
     let galleryList = JSON.parse(localStorage.getItem('hm_gallery')) || defaultGallery;
     let childrenList = JSON.parse(localStorage.getItem('hm_children')) || defaultChildren;
@@ -1651,126 +1686,100 @@
     let activePillarKey = null;
     let activeChildId = null;
 
-    // --- INTEGRATED IMPACT & REACH CALCULATION CARDS ---
-    function computeActivityAggregates() {
-      let totalTrees = 0;
-      let totalWaste = 0;
-      let engStudents = Number(beneficiaryBaseData.english || 0);
-      let envStudents = Number(beneficiaryBaseData.environment || 0);
-      let otherTrainees = Number(beneficiaryBaseData.otherTraining || 0);
-      const citySet = new Set();
+    // --- INTEGRATED 5 IMPACT & REACH CARDS CONTROLLER ---
+    function computeIntegratedMetrics() {
+      const fundedScholars = childrenList.filter(c => c.status === 'funded').length;
+      const activityTrees = newsList.reduce((sum, n) => sum + (Number(n.trees) || 0), 0);
+      const activityWaste = newsList.reduce((sum, n) => sum + (Number(n.waste) || 0), 0);
 
-      newsList.forEach(item => {
-        totalTrees += Number(item.trees || 0);
-        totalWaste += Number(item.waste || 0);
-        engStudents += Number(item.benEnglish || 0);
-        envStudents += Number(item.benEnv || 0);
-        otherTrainees += Number(item.benOther || 0);
-        if (item.city && item.city.trim()) {
-          citySet.add(item.city.trim().toLowerCase());
+      const citySet = new Set();
+      newsList.forEach(n => {
+        if (n.city && n.city.trim()) {
+          citySet.add(n.city.trim().toLowerCase());
         }
       });
 
+      const englishTotal = (Number(beneficiaryBase.englishStudents) || 0) +
+        newsList.reduce((sum, n) => sum + (Number(n.englishStudents) || 0), 0);
+      const envTotal = (Number(beneficiaryBase.envStudents) || 0) +
+        newsList.reduce((sum, n) => sum + (Number(n.envStudents) || 0), 0);
+      const otherTotal = (Number(beneficiaryBase.otherTrainees) || 0) +
+        newsList.reduce((sum, n) => sum + (Number(n.otherTrainees) || 0), 0);
+
       return {
-        fellowsCount: childrenList.filter(c => c.status === 'funded').length,
-        treesCount: totalTrees,
-        wasteCount: totalWaste,
-        citiesCount: citySet.size,
-        engStudents,
-        envStudents,
-        otherTrainees,
-        totalBeneficiaries: engStudents + envStudents + otherTrainees
+        fundedScholars,
+        activityTrees,
+        activityWaste,
+        uniqueCitiesCount: citySet.size,
+        englishTotal,
+        envTotal,
+        otherTotal,
+        totalBeneficiaries: englishTotal + envTotal + otherTotal
       };
     }
 
-    function getComputedCardValue(card, agg) {
-      const base = Number(card.baseValue || 0);
-      switch (card.syncType) {
-        case 'fellows':
-          return base + agg.fellowsCount;
+    function calculateCardTotalValue(card, metrics) {
+      const base = Number(card.baseValue) || 0;
+      switch (card.autoSource) {
+        case 'scholarship':
+          return base + metrics.fundedScholars;
         case 'trees':
-          return base + agg.treesCount;
+          return base + metrics.activityTrees;
         case 'waste':
-          return base + agg.wasteCount;
+          return base + metrics.activityWaste;
         case 'cities':
-          return base + agg.citiesCount;
+          return metrics.uniqueCitiesCount > 0 ? Math.max(base, metrics.uniqueCitiesCount) : base;
         case 'beneficiaries':
-          return base + agg.totalBeneficiaries;
+          return base + metrics.totalBeneficiaries;
+        case 'manual':
         default:
           return base;
-      }
-    }
-
-    function getCardThemeClasses(theme) {
-      switch (theme) {
-        case 'forest':
-          return { card: 'bg-forest-900 text-white border-forest-800', badge: 'bg-sun-500/20 text-sun-400' };
-        case 'leaf':
-          return { card: 'bg-forest-50 text-forest-950 border-forest-700/20', badge: 'bg-forest-700/15 text-forest-800' };
-        case 'ocean':
-          return { card: 'bg-ocean-100/50 text-forest-950 border-ocean-600/20', badge: 'bg-ocean-600/15 text-ocean-800' };
-        case 'sun':
-          return { card: 'bg-sun-100/70 text-forest-950 border-sun-500/25', badge: 'bg-sun-500/20 text-sun-600' };
-        default:
-          return { card: 'bg-ocean-800 text-white border-ocean-600', badge: 'bg-white/15 text-ocean-100' };
-      }
-    }
-
-    function handleImpactCardClick(action) {
-      if (action === 'donation_fellows') {
-        switchPage('donation');
-        setTimeout(() => {
-          const el = document.getElementById('childrenGrid');
-          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 120);
-      } else if (action === 'pillars_action') {
-        switchPage('pillars');
-        setTimeout(() => openPillarDetail('action'), 120);
-      } else if (action === 'pillars_academy') {
-        switchPage('pillars');
-        setTimeout(() => openPillarDetail('academy'), 120);
-      } else if (action === 'news_updates') {
-        switchPage('news');
-      } else if (action === 'beneficiary_breakdown') {
-        openBeneficiaryBreakdown();
       }
     }
 
     function renderImpactCards() {
       const grid = document.getElementById('impactCardsGrid');
       if (!grid) return;
-      const agg = computeActivityAggregates();
+      const metrics = computeIntegratedMetrics();
 
       if (impactCardsList.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full rounded-2xl bg-sand border-2 border-dashed border-forest-900/15 p-6 text-center text-xs text-forest-900/70">
-            Belum ada kartu dampak yang ditampilkan. Aktifkan <strong>Mode Admin</strong> lalu klik <strong>+ Tambah Kartu Dampak</strong>.
+          <div class="col-span-full rounded-3xl bg-white border-2 border-dashed border-forest-900/15 p-6 text-center text-xs text-forest-900/70">
+            Belum ada kartu dampak yang ditampilkan. Klik <strong>+ Tambah Kartu Dampak</strong> di Mode Admin untuk menambahkan.
           </div>
         `;
         return;
       }
 
-      grid.innerHTML = impactCardsList.map(c => {
-        const val = getComputedCardValue(c, agg);
-        const style = getCardThemeClasses(c.theme);
-        const formattedVal = val.toLocaleString('id-ID');
+      grid.innerHTML = impactCardsList.map((c, idx) => {
+        const totalVal = calculateCardTotalValue(c, metrics);
+        const isHighlight = idx === 0 || idx === 4;
+        const cardStyle = isHighlight
+          ? 'bg-forest-900 noken-weave-bg text-white border-forest-900'
+          : 'bg-white text-forest-950 border-forest-900/10';
+        const subtextStyle = isHighlight ? 'text-sun-300' : 'text-ocean-600';
 
         return `
-          <div class="rounded-2xl p-5 border ${style.card} flex flex-col justify-between card-lift shadow-2xs relative group">
-            <div onclick="handleImpactCardClick('${c.action}')" role="button" tabindex="0" class="cursor-pointer focus:outline-none">
-              <div class="flex items-center justify-between gap-2 mb-3">
-                <span class="w-10 h-10 rounded-xl ${style.badge} flex items-center justify-center text-xl">${c.icon}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${style.badge}">${c.unit}</span>
+          <div onclick="handleImpactCardClick('${c.linkAction}')" role="button" tabindex="0" class="cursor-pointer rounded-3xl border p-5 shadow-xs card-lift flex flex-col justify-between ${cardStyle}">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-2xl">${c.icon}</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full ${isHighlight ? 'bg-white/15 text-sun-300' : 'bg-forest-50 text-forest-700'}">
+                  ${c.autoSource === 'manual' ? 'Manual' : 'Auto-Sync'}
+                </span>
               </div>
-              <div class="font-serif text-3xl sm:text-4xl font-bold tracking-tight">${formattedVal}</div>
-              <h3 class="font-bold text-xs sm:text-sm mt-1.5 leading-snug group-hover:underline">${c.title}</h3>
-              <p class="text-[11px] opacity-80 mt-2 pt-2 border-t border-current/15 leading-relaxed">${c.subtitle} →</p>
+              <div class="mt-3 font-serif text-2xl sm:text-3xl font-bold leading-none">
+                ${totalVal.toLocaleString('id-ID')}${c.unit ? ` <span class="text-xs sm:text-sm font-sans font-bold opacity-85">${c.unit}</span>` : ''}
+              </div>
+              <div class="mt-1.5 font-extrabold text-xs sm:text-sm leading-snug">${c.label}</div>
+              <p class="mt-1 text-[11px] font-semibold ${subtextStyle}">${c.subtext}</p>
             </div>
+
             <div class="admin-only mt-3 pt-2.5 border-t border-current/15 flex items-center justify-between gap-1.5">
-              <button type="button" onclick="openEditImpactCardModal('${c.id}')" class="flex-1 py-1.5 px-2 rounded-lg bg-sun-500 text-forest-950 hover:bg-sun-400 text-[11px] font-extrabold transition">
+              <button type="button" onclick="event.stopPropagation(); openEditImpactCardModal('${c.id}')" class="flex-1 py-1.5 px-2 rounded-lg bg-sun-500 text-forest-950 hover:bg-sun-400 text-[11px] font-extrabold transition">
                 ✏️ Edit
               </button>
-              <button type="button" onclick="deleteImpactCard('${c.id}')" class="py-1.5 px-2.5 rounded-lg bg-red-600 text-white hover:bg-red-700 text-[11px] font-bold transition">
+              <button type="button" onclick="event.stopPropagation(); deleteImpactCard('${c.id}')" class="py-1.5 px-2.5 rounded-lg bg-red-600 text-white hover:bg-red-700 text-[11px] font-bold transition">
                 🗑️ Hapus
               </button>
             </div>
@@ -1778,68 +1787,54 @@
         `;
       }).join('');
 
-      renderBeneficiarySubCards();
+      renderBeneficiaryBreakdown();
     }
 
-    function openBeneficiaryBreakdown() {
-      renderBeneficiarySubCards();
-      const drawer = document.getElementById('beneficiaryBreakdownDrawer');
-      if (drawer) {
-        drawer.classList.remove('hidden');
-        drawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    }
-
-    function closeBeneficiaryBreakdown() {
-      const drawer = document.getElementById('beneficiaryBreakdownDrawer');
-      if (drawer) drawer.classList.add('hidden');
-    }
-
-    function renderBeneficiarySubCards() {
-      const grid = document.getElementById('beneficiarySubCardsGrid');
-      if (!grid) return;
-      const agg = computeActivityAggregates();
+    function renderBeneficiaryBreakdown() {
+      const subGrid = document.getElementById('beneficiarySubcardsGrid');
+      if (!subGrid) return;
+      const metrics = computeIntegratedMetrics();
 
       const subItems = [
         {
           icon: '🗣️',
           title: 'Siswa Diajar Bahasa Inggris',
-          count: agg.engStudents,
-          desc: 'Peserta kelas bahasa Inggris aktif, English Club, dan pendampingan komunikasi kontekstual.',
+          count: metrics.englishTotal,
+          desc: 'Peserta kelas bahasa Inggris aktif, English Club sekolah, dan pendampingan BPEC.',
           targetPillar: 'academy'
         },
         {
           icon: '🌿',
-          title: 'Penerima Sosialisasi & Edukasi Lingkungan',
-          count: agg.envStudents,
-          desc: 'Siswa sekolah & warga yang mengikuti eko-literasi, edukasi pilah sampah, dan Climate-Smart Agriculture.',
+          title: 'Penerima Sosialisasi Lingkungan',
+          count: metrics.envTotal,
+          desc: 'Siswa SD/SMP/SMA & warga dalam edukasi pilah sampah, konservasi pesisir, dan tanam pohon.',
           targetPillar: 'action'
         },
         {
           icon: '🛠️',
-          title: 'Peserta Pelatihan & Pendampingan Lainnya',
-          count: agg.otherTrainees,
-          desc: 'Pemuda dan masyarakat peserta riset aksi lokal, literasi menulis, dan wirausaha kampung.',
-          targetPillar: 'academy'
+          title: 'Peserta Pelatihan Lainnya',
+          count: metrics.otherTotal,
+          desc: 'Peserta pelatihan Climate-Smart Agriculture, riset aksi lokal, dan wirausaha pemuda kampung.',
+          targetPillar: 'action'
         }
       ];
 
-      grid.innerHTML = subItems.map(s => `
-        <div class="bg-white rounded-2xl p-5 border border-forest-900/10 shadow-xs flex flex-col justify-between">
+      subGrid.innerHTML = subItems.map(s => `
+        <div class="rounded-2xl bg-sand border border-forest-900/10 p-5 flex flex-col justify-between">
           <div>
-            <div class="flex items-center justify-between mb-2">
+            <div class="flex items-center justify-between">
               <span class="text-2xl">${s.icon}</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-forest-100 text-forest-900 text-[10px] font-extrabold">Orang</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-white text-[10px] font-extrabold text-forest-900 border border-forest-900/10">Kategori Penerima</span>
             </div>
-            <div class="font-serif text-3xl font-bold text-forest-900">${s.count.toLocaleString('id-ID')}</div>
-            <h4 class="font-bold text-sm text-forest-950 mt-1">${s.title}</h4>
-            <p class="text-xs text-forest-900/75 mt-1.5 leading-relaxed">${s.desc}</p>
+            <h4 class="font-bold text-forest-950 text-sm mt-2.5">${s.title}</h4>
+            <span class="block font-serif text-2xl font-bold text-forest-900 mt-1">${s.count.toLocaleString('id-ID')} <span class="text-xs font-sans font-semibold text-forest-900/70">Orang</span></span>
+            <p class="text-[11px] text-forest-900/70 mt-1.5 leading-relaxed">${s.desc}</p>
           </div>
           <div class="mt-4 pt-3 border-t border-forest-900/10 flex items-center justify-between">
-            <button type="button" onclick="switchPage('pillars'); setTimeout(() => openPillarDetail('${s.targetPillar}'), 120);" class="text-xs font-extrabold text-ocean-600 hover:underline">
+            <button type="button" onclick="event.stopPropagation(); switchPage('pillars'); setTimeout(() => openPillarDetail('${s.targetPillar}'), 120);" class="text-xs font-extrabold text-ocean-600 hover:underline">
               Lihat Kegiatan Terkait →
             </button>
-            <button type="button" onclick="openBeneficiaryEditModal()" class="admin-only text-[11px] font-bold text-sun-600 hover:underline">
+            <button type="button" onclick="event.stopPropagation(); openBeneficiaryEditModal()" class="admin-only text-[11px] font-bold text-sun-600 hover:underline">
               ✏️ Edit
             </button>
           </div>
@@ -1847,95 +1842,125 @@
       `).join('');
     }
 
-    function openBeneficiaryEditModal() {
-      document.getElementById('benBaseEnglish').value = beneficiaryBaseData.english || 0;
-      document.getElementById('benBaseEnvironment').value = beneficiaryBaseData.environment || 0;
-      document.getElementById('benBaseOtherTraining').value = beneficiaryBaseData.otherTraining || 0;
-      openModal('beneficiaryModal');
+    function handleImpactCardClick(action) {
+      if (action === 'donation_recipients') {
+        switchPage('donation');
+        setTimeout(() => {
+          const el = document.getElementById('scholarshipRecipientsBlock');
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      } else if (action === 'beneficiary_panel') {
+        const panel = document.getElementById('beneficiaryDetailPanel');
+        if (panel) {
+          panel.classList.toggle('hidden');
+          if (!panel.classList.contains('hidden')) {
+            renderBeneficiaryBreakdown();
+            panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        }
+      } else if (action === 'pillar_action') {
+        switchPage('pillars');
+        setTimeout(() => openPillarDetail('action'), 120);
+      } else if (action === 'pillar_academy') {
+        switchPage('pillars');
+        setTimeout(() => openPillarDetail('academy'), 120);
+      } else {
+        switchPage('news');
+      }
     }
 
-    function saveBeneficiaryBase(e) {
-      e.preventDefault();
-      beneficiaryBaseData = {
-        english: Number(document.getElementById('benBaseEnglish').value) || 0,
-        environment: Number(document.getElementById('benBaseEnvironment').value) || 0,
-        otherTraining: Number(document.getElementById('benBaseOtherTraining').value) || 0
-      };
-      localStorage.setItem('hm_beneficiary_base', JSON.stringify(beneficiaryBaseData));
-      renderImpactCards();
-      closeModal('beneficiaryModal');
-      showToast('Rincian kategori penerima dampak berhasil diperbarui!');
+    function closeBeneficiaryPanel() {
+      const panel = document.getElementById('beneficiaryDetailPanel');
+      if (panel) panel.classList.add('hidden');
     }
 
     function openAddImpactCardModal() {
       document.getElementById('editImpactCardId').value = '';
-      document.getElementById('impactModalTitle').textContent = 'Tambah Kartu Dampak Baru';
-      document.getElementById('impCardIcon').value = '🌟';
-      document.getElementById('impCardTitle').value = '';
-      document.getElementById('impCardUnit').value = 'Orang';
-      document.getElementById('impCardSyncType').value = 'manual';
-      document.getElementById('impCardBaseValue').value = 0;
-      document.getElementById('impCardAction').value = 'news_updates';
-      document.getElementById('impCardSubtitle').value = 'Klik untuk melihat detail capaian lapangan';
-      openModal('impactModal');
+      document.getElementById('impactCardModalTitle').textContent = 'Tambah Kartu Dampak & Jangkauan';
+      document.getElementById('icIcon').value = '✨';
+      document.getElementById('icLabel').value = '';
+      document.getElementById('icBaseValue').value = '0';
+      document.getElementById('icUnit').value = '';
+      document.getElementById('icAutoSource').value = 'manual';
+      document.getElementById('icLinkAction').value = 'news';
+      document.getElementById('icSubtext').value = '';
+      openModal('impactCardModal');
     }
 
     function openEditImpactCardModal(id) {
       const card = impactCardsList.find(c => c.id === id);
       if (!card) return;
       document.getElementById('editImpactCardId').value = card.id;
-      document.getElementById('impactModalTitle').textContent = 'Edit Kartu Dampak & Jangkauan';
-      document.getElementById('impCardIcon').value = card.icon;
-      document.getElementById('impCardTitle').value = card.title;
-      document.getElementById('impCardUnit').value = card.unit;
-      document.getElementById('impCardSyncType').value = card.syncType || 'manual';
-      document.getElementById('impCardBaseValue').value = card.baseValue || 0;
-      document.getElementById('impCardAction').value = card.action || 'news_updates';
-      document.getElementById('impCardSubtitle').value = card.subtitle || '';
-      openModal('impactModal');
+      document.getElementById('impactCardModalTitle').textContent = 'Edit Kartu Dampak & Jangkauan';
+      document.getElementById('icIcon').value = card.icon;
+      document.getElementById('icLabel').value = card.label;
+      document.getElementById('icBaseValue').value = card.baseValue;
+      document.getElementById('icUnit').value = card.unit || '';
+      document.getElementById('icAutoSource').value = card.autoSource || 'manual';
+      document.getElementById('icLinkAction').value = card.linkAction || 'news';
+      document.getElementById('icSubtext').value = card.subtext || '';
+      openModal('impactCardModal');
     }
 
     function saveImpactCard(e) {
       e.preventDefault();
-      const id = document.getElementById('editImpactCardId').value;
-      const icon = document.getElementById('impCardIcon').value.trim() || '📊';
-      const title = document.getElementById('impCardTitle').value.trim();
-      const unit = document.getElementById('impCardUnit').value.trim();
-      const syncType = document.getElementById('impCardSyncType').value;
-      const baseValue = Number(document.getElementById('impCardBaseValue').value) || 0;
-      const action = document.getElementById('impCardAction').value;
-      const subtitle = document.getElementById('impCardSubtitle').value.trim();
+      const editId = document.getElementById('editImpactCardId').value;
+      const icon = document.getElementById('icIcon').value.trim();
+      const label = document.getElementById('icLabel').value.trim();
+      const baseValue = Number(document.getElementById('icBaseValue').value) || 0;
+      const unit = document.getElementById('icUnit').value.trim();
+      const autoSource = document.getElementById('icAutoSource').value;
+      const linkAction = document.getElementById('icLinkAction').value;
+      const subtext = document.getElementById('icSubtext').value.trim();
 
-      if (id) {
-        impactCardsList = impactCardsList.map(c => c.id === id ? { ...c, icon, title, unit, syncType, baseValue, action, subtitle } : c);
-        showToast('Kartu dampak berhasil diperbarui!');
+      if (editId) {
+        impactCardsList = impactCardsList.map(c =>
+          c.id === editId ? { ...c, icon, label, baseValue, unit, autoSource, linkAction, subtext } : c
+        );
+        showToast(`Kartu "${label}" berhasil diperbarui!`);
       } else {
-        const themes = ['forest', 'leaf', 'ocean', 'sun', 'deep_ocean'];
-        const nextTheme = themes[impactCardsList.length % themes.length];
         impactCardsList.push({
-          id: 'imp-' + Date.now(),
+          id: 'ic-' + Date.now(),
           icon,
-          title,
-          unit,
-          syncType,
+          label,
           baseValue,
-          action,
-          subtitle,
-          theme: nextTheme
+          unit,
+          autoSource,
+          linkAction,
+          subtext
         });
-        showToast('Kartu dampak baru berhasil ditambahkan!');
+        showToast(`Kartu "${label}" berhasil ditambahkan!`);
       }
-
-      localStorage.setItem('hm_impact_cards_v2', JSON.stringify(impactCardsList));
+      localStorage.setItem('hm_impact_cards', JSON.stringify(impactCardsList));
       renderImpactCards();
-      closeModal('impactModal');
+      closeModal('impactCardModal');
     }
 
     function deleteImpactCard(id) {
       impactCardsList = impactCardsList.filter(c => c.id !== id);
-      localStorage.setItem('hm_impact_cards_v2', JSON.stringify(impactCardsList));
+      localStorage.setItem('hm_impact_cards', JSON.stringify(impactCardsList));
       renderImpactCards();
-      showToast('Kartu dampak telah dihapus.');
+      showToast('Kartu dampak berhasil dihapus.');
+    }
+
+    function openBeneficiaryEditModal() {
+      document.getElementById('benBaseEnglish').value = beneficiaryBase.englishStudents || 0;
+      document.getElementById('benBaseEnv').value = beneficiaryBase.envStudents || 0;
+      document.getElementById('benBaseOther').value = beneficiaryBase.otherTrainees || 0;
+      openModal('beneficiaryEditModal');
+    }
+
+    function saveBeneficiaryBase(e) {
+      e.preventDefault();
+      beneficiaryBase = {
+        englishStudents: Number(document.getElementById('benBaseEnglish').value) || 0,
+        envStudents: Number(document.getElementById('benBaseEnv').value) || 0,
+        otherTrainees: Number(document.getElementById('benBaseOther').value) || 0
+      };
+      localStorage.setItem('hm_beneficiary_base', JSON.stringify(beneficiaryBase));
+      renderImpactCards();
+      closeModal('beneficiaryEditModal');
+      showToast('Angka dasar rincian penerima dampak berhasil diperbarui!');
     }
 
     // --- CONTACT & BANK ACCOUNT MANAGEMENT ---
@@ -1999,7 +2024,13 @@
 
     function copyAccountNumber() {
       if (!contactBankData.accountNumber) return;
-      copyTextSafe(contactBankData.accountNumber, `Nomor rekening ${contactBankData.accountNumber} (${contactBankData.bankName}) berhasil disalin!`);
+      const tempInput = document.createElement('input');
+      tempInput.value = contactBankData.accountNumber;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`Nomor rekening ${contactBankData.accountNumber} (${contactBankData.bankName}) berhasil disalin!`);
     }
 
     function toggleBankFieldsVisibility() {
@@ -2080,9 +2111,12 @@
               Kunjungi Website ↗
             </span>
           </a>
-          <div class="admin-only mt-3 pt-2.5 border-t border-forest-900/10 flex justify-center">
-            <button type="button" onclick="deletePartner('${p.id}')" class="px-3 py-1 rounded-full bg-red-100 text-red-700 hover:bg-red-200 text-[10px] font-bold transition">
-              🗑️ Hapus Mitra
+          <div class="admin-only mt-3 pt-2.5 border-t border-forest-900/10 flex justify-center gap-2">
+            <button type="button" onclick="event.stopPropagation(); openEditPartnerModal('${p.id}')" class="px-3 py-1 rounded-full bg-sun-100 text-sun-600 hover:bg-sun-400 hover:text-forest-950 text-[10px] font-extrabold transition">
+              ✏️ Edit
+            </button>
+            <button type="button" onclick="event.stopPropagation(); deletePartner('${p.id}')" class="px-3 py-1 rounded-full bg-red-100 text-red-700 hover:bg-red-200 text-[10px] font-bold transition">
+              🗑️ Hapus
             </button>
           </div>
         `;
@@ -2091,6 +2125,8 @@
     }
 
     function openAddPartnerModal() {
+      document.getElementById('editPartnerId').value = '';
+      document.getElementById('partnerModalTitle').textContent = 'Tambah Mitra & Kolaborasi';
       document.getElementById('partnerName').value = '';
       document.getElementById('partnerRole').value = '';
       document.getElementById('partnerUrl').value = '';
@@ -2098,26 +2134,43 @@
       openModal('partnerModal');
     }
 
+    function openEditPartnerModal(id) {
+      const p = partnersList.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById('editPartnerId').value = p.id;
+      document.getElementById('partnerModalTitle').textContent = 'Edit Mitra & Kolaborasi';
+      document.getElementById('partnerName').value = p.name;
+      document.getElementById('partnerRole').value = p.role;
+      document.getElementById('partnerUrl').value = p.url;
+      document.getElementById('partnerLogoFile').value = '';
+      openModal('partnerModal');
+    }
+
     function savePartner(e) {
       e.preventDefault();
+      const editId = document.getElementById('editPartnerId').value;
       const name = document.getElementById('partnerName').value.trim();
       const role = document.getElementById('partnerRole').value.trim();
       const url = document.getElementById('partnerUrl').value.trim();
       const fileInput = document.getElementById('partnerLogoFile');
 
       const commitPartner = (logoDataUrl) => {
-        partnersList.push({
-          id: 'partner-' + Date.now(),
-          name,
-          role,
-          url,
-          logo: logoDataUrl || ''
-        });
+        if (editId) {
+          partnersList = partnersList.map(p => p.id === editId ? { ...p, name, role, url, logo: logoDataUrl || p.logo } : p);
+          showToast(`Mitra "${name}" berhasil diperbarui!`);
+        } else {
+          partnersList.push({
+            id: 'partner-' + Date.now(),
+            name,
+            role,
+            url,
+            logo: logoDataUrl || ''
+          });
+          showToast(`Mitra "${name}" berhasil ditambahkan!`);
+        }
         localStorage.setItem('hm_partners', JSON.stringify(partnersList));
         renderPartners();
-        renderImpactCards();
         closeModal('partnerModal');
-        showToast(`Mitra "${name}" berhasil ditambahkan!`);
       };
 
       if (fileInput.files && fileInput.files[0]) {
@@ -2131,7 +2184,6 @@
       partnersList = partnersList.filter(p => p.id !== id);
       localStorage.setItem('hm_partners', JSON.stringify(partnersList));
       renderPartners();
-      renderImpactCards();
       showToast('Mitra telah dihapus dari daftar.');
     }
 
@@ -2284,7 +2336,13 @@
 
     function copyInauguralBulletin() {
       const text = `🌿 *BULETIN EDISI PERDANA — HAKUNA MATATA PROJECT (HaMtaPro)*\n📍 Nabire, Papua Tengah | Edisi: Desember 2026 (Menuju Aksi 2027)\n_Empowering Generations, Nurturing the Earth, Building the Future_\n\nSalam Hangat dari Nabire,\nMenutup tahun 2026 dan menyongsong langkah perdana Hakuna Matata Project (HaMtaPro) di tahun 2027, kami tengah memetakan rekomendasi calon penerima *Hakuna Matata Scholarship* bersama para guru sekolah serta menyiapkan 3 fokus aksi utama:\n1. Scholarship & Academy (Beasiswa, mentorship, klub bahasa Inggris aktif & eko-literasi)\n2. Climate-Smart Agriculture di Sekolah (Penanaman pohon & hortikultura bersama DLH & Dinas Pertanian Nabire)\n3. Kemandirian Ekonomi Pemuda Kampung (Percontohan ayam petelur komunal bersama Dinas Peternakan Nabire)\n\n📝 Form Rekomendasi Guru: https://forms.gle/1diKJFdjxd6AtXVv5\n🌐 Website Resmi: https://hakunamatataproject.netlify.app\n📞 Sekretariat WA: ${contactBankData.phoneDisplay}`;
-      copyTextSafe(text, 'Naskah Buletin Edisi Perdana berhasil disalin!');
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+      showToast('Naskah Buletin Edisi Perdana berhasil disalin!');
     }
 
     // --- MULTI-PAGE NAVIGATION CONTROLLER ---
@@ -2453,11 +2511,13 @@
     }
 
     function openModal(id) {
-      document.getElementById(id).classList.remove('hidden');
+      const el = document.getElementById(id);
+      if (el) el.classList.remove('hidden');
     }
 
     function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
+      const el = document.getElementById(id);
+      if (el) el.classList.add('hidden');
     }
 
     // --- GALLERY ---
@@ -2577,10 +2637,10 @@
               }
             </div>
             <div class="admin-only pt-2 border-t border-forest-900/10 flex items-center justify-between gap-2">
-              <button type="button" onclick="openEditChildModal('${child.id}')" class="flex-1 py-1.5 rounded-full bg-sun-100 text-sun-600 hover:bg-sun-400 hover:text-forest-950 text-xs font-extrabold transition">
+              <button type="button" onclick="event.stopPropagation(); openEditChildModal('${child.id}')" class="flex-1 py-1.5 rounded-full bg-sun-100 text-sun-600 hover:bg-sun-400 hover:text-forest-950 text-xs font-extrabold transition">
                 ✏️ Edit Profil &amp; Foto
               </button>
-              <button type="button" onclick="deleteChild('${child.id}')" class="px-3.5 py-1.5 rounded-full bg-red-100 text-red-700 hover:bg-red-200 text-xs font-bold transition">
+              <button type="button" onclick="event.stopPropagation(); deleteChild('${child.id}')" class="px-3.5 py-1.5 rounded-full bg-red-100 text-red-700 hover:bg-red-200 text-xs font-bold transition">
                 🗑️ Hapus
               </button>
             </div>
@@ -2822,6 +2882,7 @@
     function renderNews() {
       updateMonthFilterOptions();
       updatePillarCounts();
+      renderImpactCards();
       if (activePillarKey) openPillarDetail(activePillarKey);
 
       const grid = document.getElementById('newsGrid');
@@ -2850,23 +2911,16 @@
       filtered.forEach(item => {
         const card = document.createElement('article');
         card.className = 'bg-white rounded-3xl overflow-hidden border border-forest-900/10 shadow-xs card-lift flex flex-col justify-between';
-        const impactTags = [];
-        if (item.city) impactTags.push(`📍 ${item.city}`);
-        if (Number(item.trees) > 0) impactTags.push(`🌳 ${item.trees} Pohon`);
-        if (Number(item.waste) > 0) impactTags.push(`♻️ ${item.waste} kg`);
-        const totalItemBen = Number(item.benEnglish || 0) + Number(item.benEnv || 0) + Number(item.benOther || 0);
-        if (totalItemBen > 0) impactTags.push(`👥 ${totalItemBen} Penerima Dampak`);
-
         card.innerHTML = `
           <div>
             <div class="h-44 bg-forest-900 relative overflow-hidden">
               <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" />
               <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 text-forest-900 text-[11px] font-extrabold">📅 ${item.month}</span>
+              ${item.city ? `<span class="absolute bottom-3 right-3 px-2.5 py-0.5 rounded-full bg-forest-950/80 text-white text-[10px] font-bold">📍 ${item.city}</span>` : ''}
             </div>
             <div class="p-6">
               <span class="text-[11px] font-extrabold uppercase text-ocean-600">${item.category}</span>
               <h3 class="font-serif text-lg font-bold text-forest-900 mt-1 line-clamp-2">${item.title}</h3>
-              ${impactTags.length > 0 ? `<div class="mt-2 flex flex-wrap gap-1.5">${impactTags.map(t => `<span class="px-2 py-0.5 rounded-full bg-forest-50 text-forest-800 border border-forest-700/15 text-[10px] font-bold">${t}</span>`).join('')}</div>` : ''}
               <p class="text-xs text-forest-900/75 mt-2.5 line-clamp-3 leading-relaxed">${item.content}</p>
             </div>
           </div>
@@ -2898,12 +2952,13 @@
       document.getElementById('newsTitle').value = '';
       document.getElementById('newsMonth').value = '';
       document.getElementById('newsCity').value = 'Nabire';
-      document.getElementById('newsTrees').value = 0;
-      document.getElementById('newsWaste').value = 0;
-      document.getElementById('newsBenEnglish').value = 0;
-      document.getElementById('newsBenEnv').value = 0;
-      document.getElementById('newsBenOther').value = 0;
+      document.getElementById('newsTrees').value = '0';
+      document.getElementById('newsWaste').value = '0';
+      document.getElementById('newsEnglishStudents').value = '0';
+      document.getElementById('newsEnvStudents').value = '0';
+      document.getElementById('newsOtherTrainees').value = '0';
       document.getElementById('newsContent').value = '';
+      document.getElementById('newsImage').value = '';
       openModal('newsModal');
     }
 
@@ -2915,13 +2970,14 @@
       document.getElementById('newsTitle').value = item.title;
       document.getElementById('newsMonth').value = item.month;
       document.getElementById('newsCategory').value = item.category;
-      document.getElementById('newsCity').value = item.city || '';
+      document.getElementById('newsCity').value = item.city || 'Nabire';
       document.getElementById('newsTrees').value = item.trees || 0;
       document.getElementById('newsWaste').value = item.waste || 0;
-      document.getElementById('newsBenEnglish').value = item.benEnglish || 0;
-      document.getElementById('newsBenEnv').value = item.benEnv || 0;
-      document.getElementById('newsBenOther').value = item.benOther || 0;
+      document.getElementById('newsEnglishStudents').value = item.englishStudents || 0;
+      document.getElementById('newsEnvStudents').value = item.envStudents || 0;
+      document.getElementById('newsOtherTrainees').value = item.otherTrainees || 0;
       document.getElementById('newsContent').value = item.content;
+      document.getElementById('newsImage').value = '';
       openModal('newsModal');
     }
 
@@ -2929,8 +2985,7 @@
       newsList = newsList.filter(n => n.id !== id);
       localStorage.setItem('hm_news', JSON.stringify(newsList));
       renderNews();
-      renderImpactCards();
-      showToast('Berita & perhitungan dampak terkait telah diperbarui.');
+      showToast('Berita berhasil dihapus.');
     }
 
     function saveNews(e) {
@@ -2942,30 +2997,30 @@
       const city = document.getElementById('newsCity').value.trim();
       const trees = Number(document.getElementById('newsTrees').value) || 0;
       const waste = Number(document.getElementById('newsWaste').value) || 0;
-      const benEnglish = Number(document.getElementById('newsBenEnglish').value) || 0;
-      const benEnv = Number(document.getElementById('newsBenEnv').value) || 0;
-      const benOther = Number(document.getElementById('newsBenOther').value) || 0;
+      const englishStudents = Number(document.getElementById('newsEnglishStudents').value) || 0;
+      const envStudents = Number(document.getElementById('newsEnvStudents').value) || 0;
+      const otherTrainees = Number(document.getElementById('newsOtherTrainees').value) || 0;
       const content = document.getElementById('newsContent').value.trim();
       const fileInput = document.getElementById('newsImage');
 
       const commit = (imgSrc) => {
+        const payload = {
+          title, month, category, city, trees, waste,
+          englishStudents, envStudents, otherTrainees, content
+        };
         if (id) {
-          newsList = newsList.map(n => n.id === id ? {
-            ...n, title, month, category, city, trees, waste, benEnglish, benEnv, benOther, content,
-            image: imgSrc || n.image
-          } : n);
-          showToast('Berita & angka dampak otomatis diperbarui!');
+          newsList = newsList.map(n => n.id === id ? { ...n, ...payload, image: imgSrc || n.image } : n);
+          showToast('Berita & angka dampak berhasil diperbarui!');
         } else {
           newsList.unshift({
             id: 'news-' + Date.now(),
-            title, month, category, city, trees, waste, benEnglish, benEnv, benOther, content,
+            ...payload,
             image: imgSrc || 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80'
           });
-          showToast('Kegiatan & capaian dampak berhasil ditambahkan!');
+          showToast('Kegiatan berhasil dipublikasikan & angka dampak terhitung otomatis!');
         }
         localStorage.setItem('hm_news', JSON.stringify(newsList));
         renderNews();
-        renderImpactCards();
         closeModal('newsModal');
       };
 
@@ -2984,11 +3039,26 @@
       document.getElementById('readNewsCat').textContent = item.category;
       document.getElementById('readNewsTitle').textContent = item.title;
       document.getElementById('readNewsBody').textContent = item.content;
+
+      const badges = [];
+      if (item.city) badges.push(`📍 ${item.city}`);
+      if (item.trees > 0) badges.push(`🌳 ${item.trees} Pohon`);
+      if (item.waste > 0) badges.push(`♻️ ${item.waste} kg Sampah`);
+      if (item.englishStudents > 0) badges.push(`🗣️ ${item.englishStudents} Siswa B. Inggris`);
+      if (item.envStudents > 0) badges.push(`🌿 ${item.envStudents} Sosialisasi Lingk.`);
+      if (item.otherTrainees > 0) badges.push(`🛠️ ${item.otherTrainees} Peserta Pelatihan`);
+
+      document.getElementById('readNewsMetricsBadges').innerHTML = badges
+        .map(b => `<span class="px-2.5 py-1 rounded-full bg-forest-50 border border-forest-700/20 text-forest-900 text-[11px] font-bold">${b}</span>`)
+        .join('');
+
       openModal('readNewsModal');
     }
 
     function exportAllJSON() {
       const blob = new Blob([JSON.stringify({
+        impactCards: impactCardsList,
+        beneficiaryBase: beneficiaryBase,
         contactBank: contactBankData,
         partners: partnersList,
         gallery: galleryList,
@@ -3110,7 +3180,9 @@
     function copyDigestText() {
       const textarea = document.getElementById('digestOutput');
       if (!textarea.value.trim()) generateMonthlyDigest();
-      copyTextSafe(textarea.value, 'Teks buletin bulanan berhasil disalin! Siap ditempel ke Email atau WhatsApp.');
+      textarea.select();
+      document.execCommand('copy');
+      showToast('Teks buletin bulanan berhasil disalin! Siap ditempel ke Email atau WhatsApp.');
     }
 
     // --- BILINGUAL TOGGLE (ID / EN) ---
@@ -3129,9 +3201,8 @@
         hero_desc: 'Inisiatif sosial-lingkungan holistik di Nabire, Papua Tengah yang memadukan beasiswa pendidikan, penguatan bahasa Inggris & riset terapan, serta aksi pelestarian lingkungan bersama masyarakat.',
         hero_cta_donate: '♥ Sponsori Pendidikan Anak',
         hero_cta_learn: 'Jelajahi 3 Pilar & Kegiatan',
-        impact_tag: 'Rekam Jejak & Capaian Terukur',
-        impact_title: 'Dampak & Jangkauan',
-        impact_desc: 'Perhitungan langsung capaian pendidikan, konservasi lingkungan, dan kolaborasi masyarakat yang terus bertumbuh dari Nabire, Papua Tengah.',
+        impact_tag: 'Dampak & Jangkauan Terintegrasi',
+        impact_title: 'Jejak Dampak Nyata Hakuna Matata Project',
         partners_tag: 'Jejaring & Kemitraan',
         partners_title: 'Mitra & Kolaborasi',
         partners_desc: 'Klik pada logo atau kartu mitra untuk mengunjungi laman resmi lembaga dan komunitas kolaborator kami.',
@@ -3185,9 +3256,8 @@
         hero_desc: 'A holistic social-environmental initiative in Nabire, Central Papua integrating educational scholarships, English & applied local research training, and sustainable environmental conservation.',
         hero_cta_donate: '♥ Sponsor a Child / Fellow',
         hero_cta_learn: 'Explore 3 Pillars & Activities',
-        impact_tag: 'Measurable Track Record & Reach',
-        impact_title: 'Impact & Reach',
-        impact_desc: 'Live calculation of educational support, environmental conservation, and community collaborations growing from Nabire, Central Papua.',
+        impact_tag: 'Integrated Impact & Reach',
+        impact_title: 'Tangible Impact of Hakuna Matata Project',
         partners_tag: 'Networks & Partnerships',
         partners_title: 'Partners & Collaborators',
         partners_desc: 'Click on any partner logo or card to visit the official website of our collaborating institutions and communities.',
@@ -3239,7 +3309,6 @@
           el.textContent = i18nDict[currentLang][key];
         }
       });
-      renderImpactCards();
     }
 
     // --- ADMIN VIEWER LOCK CONTROLLER ---
@@ -3281,7 +3350,7 @@
         sessionStorage.setItem('hm_admin_unlocked', 'true');
         applyAdminState(true);
         closeModal('adminLoginModal');
-        showToast('Mode Admin aktif! Tombol pengelolaan telah ditampilkan.');
+        showToast('Mode Admin aktif! Seluruh tombol edit & pengelolaan telah ditampilkan.');
       } else {
         showToast('Kode sandi admin tidak sesuai.');
       }
@@ -3289,8 +3358,8 @@
 
     // INIT
     applyAdminState(sessionStorage.getItem('hm_admin_unlocked') === 'true');
-    renderContactAndBank();
     renderImpactCards();
+    renderContactAndBank();
     renderPartners();
     applyCanvaLink();
     renderGallery();
