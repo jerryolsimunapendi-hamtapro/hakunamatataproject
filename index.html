@@ -79,6 +79,11 @@
     body:not(.admin-unlocked) .admin-only {
       display: none !important;
     }
+    /* When donation page is disabled, hide donation navigation & section cleanly */
+    body.donation-disabled .donation-nav-item,
+    body.donation-disabled #donation {
+      display: none !important;
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-sun-400 selection:text-forest-950">
@@ -132,7 +137,7 @@
         <button type="button" onclick="switchPage('home')" data-page-btn="home" class="page-tab-active px-3 py-2 rounded-full hover:bg-forest-100 transition" data-i18n="nav_home">Beranda</button>
         <button type="button" onclick="switchPage('profile')" data-page-btn="profile" class="px-3 py-2 rounded-full hover:bg-forest-100 transition" data-i18n="nav_profile">Profil &amp; Kisah</button>
         <button type="button" onclick="switchPage('pillars')" data-page-btn="pillars" class="px-3 py-2 rounded-full hover:bg-forest-100 transition" data-i18n="nav_pillars">3 Pilar &amp; Kegiatan</button>
-        <button type="button" onclick="switchPage('donation')" data-page-btn="donation" class="px-3 py-2 rounded-full text-sun-600 hover:bg-sun-100 transition" data-i18n="nav_donate">♥ Sponsor &amp; Donasi</button>
+        <button type="button" onclick="switchPage('donation')" data-page-btn="donation" class="donation-nav-item px-3 py-2 rounded-full text-sun-600 hover:bg-sun-100 transition" data-i18n="nav_donate">♥ Sponsor &amp; Donasi</button>
         <button type="button" onclick="switchPage('news')" data-page-btn="news" class="px-3 py-2 rounded-full hover:bg-forest-100 transition" data-i18n="nav_news">Berita &amp; Pengurus</button>
         <button type="button" onclick="switchPage('all')" data-page-btn="all" class="px-2.5 py-2 rounded-full border border-forest-900/15 text-[11px] hover:bg-sand transition" title="Tampilkan Semua Halaman">Semua</button>
       </nav>
@@ -158,11 +163,71 @@
       <button type="button" onclick="switchPage('home'); toggleMobileNav()" class="w-full text-left block py-2 px-3 rounded-xl hover:bg-sand" data-i18n="nav_home">Beranda</button>
       <button type="button" onclick="switchPage('profile'); toggleMobileNav()" class="w-full text-left block py-2 px-3 rounded-xl hover:bg-sand" data-i18n="nav_profile">Profil &amp; Kisah</button>
       <button type="button" onclick="switchPage('pillars'); toggleMobileNav()" class="w-full text-left block py-2 px-3 rounded-xl hover:bg-sand" data-i18n="nav_pillars">3 Pilar &amp; Kegiatan</button>
-      <button type="button" onclick="switchPage('donation'); toggleMobileNav()" class="w-full text-left block py-2 px-3 rounded-xl bg-sun-100/70 text-sun-600 font-bold" data-i18n="nav_donate">♥ Sponsor &amp; Donasi</button>
+      <button type="button" onclick="switchPage('donation'); toggleMobileNav()" class="donation-nav-item w-full text-left block py-2 px-3 rounded-xl bg-sun-100/70 text-sun-600 font-bold" data-i18n="nav_donate">♥ Sponsor &amp; Donasi</button>
       <button type="button" onclick="switchPage('news'); toggleMobileNav()" class="w-full text-left block py-2 px-3 rounded-xl hover:bg-sand" data-i18n="nav_news">Berita &amp; Pengurus</button>
       <button type="button" onclick="switchPage('all'); toggleMobileNav()" class="w-full text-left block py-2 px-3 rounded-xl border border-forest-900/15 text-xs font-bold">Tampilkan Semua Bagian</button>
     </div>
   </header>
+
+  <!-- ADMIN CONTROL BAR (SAKELAR PAGE DONASI + SIMPAN KE CLOUD) -->
+  <div id="adminControlBar" class="admin-only sticky top-20 z-30 bg-forest-950 text-white border-b border-sun-400/30 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
+      <!-- Left: Status Admin & Cloud Sync Indicator -->
+      <div class="flex flex-wrap items-center gap-2.5 text-xs">
+        <span class="px-3 py-1 rounded-full bg-sun-500 text-forest-950 font-extrabold uppercase tracking-wider">
+          🔓 Mode Admin Aktif
+        </span>
+        <span id="cloudStatusBadge" class="px-3 py-1 rounded-full bg-white/10 border border-white/15 text-sun-300 font-semibold">
+          ☁️ Cloud Terhubung
+        </span>
+        <span id="unsavedIndicator" class="hidden px-2.5 py-0.5 rounded-full bg-sun-600/30 text-sun-300 text-[11px] font-bold">
+          ● Ada perubahan belum disimpan ke Cloud
+        </span>
+      </div>
+
+      <!-- Right: Sakelar Page Donasi + Tombol Simpan ke Cloud -->
+      <div class="flex flex-wrap items-center gap-3">
+        <!-- Sakelar Aktifkan / Nonaktifkan Page Donasi -->
+        <div class="flex items-center gap-2.5 bg-white/10 px-3.5 py-1.5 rounded-full border border-white/15">
+          <span class="text-xs font-bold text-white/90">Page Donasi:</span>
+          <button
+            type="button"
+            id="donationToggleSwitch"
+            role="switch"
+            aria-checked="true"
+            onclick="toggleDonationPage()"
+            class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-forest-700 transition-colors duration-200 ease-in-out focus:outline-none"
+          >
+            <span
+              id="donationToggleKnob"
+              class="pointer-events-none inline-block h-5 w-5 translate-x-5 transform rounded-full bg-white shadow-sm transition duration-200 ease-in-out"
+            ></span>
+          </button>
+          <span id="donationToggleLabel" class="text-xs font-extrabold text-sun-400 min-w-[58px]">Aktif</span>
+        </div>
+
+        <!-- Tombol Simpan Langsung ke Cloud -->
+        <button
+          type="button"
+          id="saveToCloudBtn"
+          onclick="saveAllToCloud(true)"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sun-500 hover:bg-sun-400 text-forest-950 font-extrabold text-xs shadow-md transition"
+        >
+          <span>☁️ Simpan ke Cloud</span>
+        </button>
+
+        <!-- Pengaturan Koneksi Cloud -->
+        <button
+          type="button"
+          onclick="openCloudSettingsModal()"
+          class="px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition"
+          title="Pengaturan & Status Cloud"
+        >
+          ⚙️ Cloud
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- HERO BANNER WITH WHALE SHARK COASTAL WAVE -->
   <section id="top" data-page-section="home" class="hero-coastal-gradient relative overflow-hidden text-white">
@@ -217,7 +282,7 @@
           </p>
 
           <div class="mt-7 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
-            <button type="button" onclick="switchPage('donation')" class="px-6 py-3.5 rounded-full bg-sun-500 text-forest-950 font-extrabold text-sm hover:bg-sun-400 transition shadow-lg" data-i18n="hero_cta_donate">
+            <button type="button" id="heroDonateCta" onclick="switchPage('donation')" class="donation-nav-item px-6 py-3.5 rounded-full bg-sun-500 text-forest-950 font-extrabold text-sm hover:bg-sun-400 transition shadow-lg" data-i18n="hero_cta_donate">
               ♥ Sponsori Pendidikan Anak
             </button>
             <button type="button" onclick="switchPage('pillars')" class="px-6 py-3.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold text-sm transition backdrop-blur-xs" data-i18n="hero_cta_learn">
@@ -322,7 +387,7 @@
 
   <!-- QUICK PAGE OVERVIEW CARDS ON HOME PAGE -->
   <section id="homeOverview" data-page-section="home" class="py-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div id="homeOverviewGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
       <button type="button" onclick="switchPage('profile')" class="text-left p-5 rounded-3xl bg-white border border-forest-900/10 shadow-xs card-lift">
         <span class="text-xs font-extrabold text-ocean-600 uppercase">Halaman 01</span>
         <h3 class="font-serif text-lg font-bold text-forest-900 mt-1">Profil &amp; Rekam Jejak</h3>
@@ -333,7 +398,7 @@
         <h3 class="font-serif text-lg font-bold text-forest-900 mt-1">3 Pilar &amp; Kegiatan Nyata</h3>
         <p class="text-xs text-forest-900/75 mt-1">Klik masing-masing pilar untuk melihat detail program dan kegiatan lapangan.</p>
       </button>
-      <button type="button" onclick="switchPage('donation')" class="text-left p-5 rounded-3xl bg-white border border-forest-900/10 shadow-xs card-lift">
+      <button type="button" onclick="switchPage('donation')" class="donation-nav-item text-left p-5 rounded-3xl bg-white border border-forest-900/10 shadow-xs card-lift">
         <span class="text-xs font-extrabold text-sun-600 uppercase">Halaman 03</span>
         <h3 class="font-serif text-lg font-bold text-forest-900 mt-1">Sponsor &amp; Donasi</h3>
         <p class="text-xs text-forest-900/75 mt-1">Pendaftaran komitmen sponsor pendidikan anak dan status rekening resmi.</p>
@@ -983,6 +1048,38 @@
     </div>
   </footer>
 
+  <!-- MODAL: PENGATURAN & SINKRONISASI CLOUD -->
+  <div id="cloudSettingsModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-xl font-bold text-forest-900">☁️ Sinkronisasi &amp; Penyimpanan Cloud</h3>
+        <button type="button" onclick="closeModal('cloudSettingsModal')" class="text-forest-900 font-bold">✕</button>
+      </div>
+      <div class="space-y-4 text-xs sm:text-sm text-forest-900/85">
+        <div class="p-4 rounded-2xl bg-forest-50 border border-forest-700/20 space-y-1.5">
+          <div class="font-extrabold text-forest-900">Status Penyimpanan Cloud Saat Ini:</div>
+          <p id="cloudModalStatusDetail" class="text-xs text-forest-800">Terhubung otomatis ke Cloud Database Hakuna Matata Project.</p>
+          <p id="cloudLastSyncText" class="text-[11px] text-forest-700 font-semibold">Terakhir disimpan: -</p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-sand border border-forest-900/10 space-y-2.5">
+          <label class="block text-xs font-extrabold text-forest-900">ID / Namespace Database Cloud (Opsional)</label>
+          <p class="text-[11px] text-forest-900/70">Gunakan ID unik yang sama di semua perangkat admin Anda agar seluruh data terhubung ke ruang penyimpanan cloud yang sama.</p>
+          <input type="text" id="cloudNamespaceInput" value="hamtapro-nabire-official" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-white text-xs font-mono" />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button type="button" onclick="loadFromCloud(true)" class="px-4 py-2.5 rounded-full bg-ocean-600 text-white text-xs font-bold hover:bg-ocean-800 transition">
+            ↻ Muat Ulang Data dari Cloud
+          </button>
+          <button type="button" onclick="saveCloudNamespaceAndSync()" class="px-5 py-2.5 rounded-full bg-forest-900 text-white text-xs font-extrabold hover:bg-forest-800 transition">
+            ☁️ Simpan &amp; Sinkronkan Sekarang
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL: EDIT INFORMASI KONTAK & REKENING ORGANISASI -->
   <div id="contactBankModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
@@ -1181,7 +1278,7 @@
         <h3 class="font-serif text-lg font-bold text-forest-900">Akses Admin Pengurus</h3>
         <button type="button" onclick="closeModal('adminLoginModal')" class="text-forest-900 font-bold">✕</button>
       </div>
-      <p class="text-xs text-forest-900/75 mb-4">Masukkan kode sandi pengurus untuk memunculkan tombol unggah foto, kartu dampak, profil pengurus, kontak/rekening, mitra, dan berita.</p>
+      <p class="text-xs text-forest-900/75 mb-4">Masukkan kode sandi pengurus untuk memunculkan tombol unggah foto, sakelar halaman donasi, simpan ke cloud, dan kelola konten.</p>
       <form onsubmit="verifyAdminPasscode(event)" class="space-y-3">
         <input type="password" id="adminPasscodeInput" required placeholder="Kode sandi admin..." class="w-full px-3.5 py-2.5 rounded-xl border border-forest-900/20 bg-sand text-sm" />
         <div class="flex justify-end gap-2">
@@ -1447,6 +1544,76 @@
     </div>
   </div>
 
+  <!-- FIREBASE CLOUD SDK (MODULAR) + CLOUD SYNC BRIDGE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+
+    async function initCloudConnection() {
+      try {
+        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
+          window._cloudAvailable = false;
+          if (typeof window.updateCloudStatusUI === 'function') {
+            window.updateCloudStatusUI('local', 'Mode Lokal & Cloud Siap');
+          }
+          return;
+        }
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        window._cloudAvailable = Boolean(db && currentUser);
+
+        if (window._cloudAvailable) {
+          if (typeof window.updateCloudStatusUI === 'function') {
+            window.updateCloudStatusUI('connected', '☁️ Cloud Terhubung');
+          }
+          await window.pullStateFromCloud(false);
+        }
+      } catch (err) {
+        console.error('Cloud init info:', err);
+        window._cloudAvailable = false;
+        if (typeof window.updateCloudStatusUI === 'function') {
+          window.updateCloudStatusUI('local', '☁️ Cloud Siap (Cadangan Lokal)');
+        }
+      }
+    }
+
+    window.pushStateToCloud = async function (payload, namespace) {
+      if (!db || !currentUser) return false;
+      const safeNs = (namespace || 'hamtapro-nabire-official').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'hamtapro_site_state', safeNs);
+      await setDoc(siteDocRef, {
+        ...payload,
+        updatedAt: new Date().toISOString()
+      });
+      return true;
+    };
+
+    window.fetchStateFromCloud = async function (namespace) {
+      if (!db || !currentUser) return null;
+      const safeNs = (namespace || 'hamtapro-nabire-official').replace(/[^a-zA-Z0-9_-]/g, '_');
+      const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'hamtapro_site_state', safeNs);
+      const snap = await getDoc(siteDocRef);
+      return snap.exists() ? snap.data() : null;
+    };
+
+    initCloudConnection();
+  </script>
+
   <script>
     // --- HELPER: TOAST NOTIFICATION & IMAGE COMPRESSION ---
     function showToast(msg) {
@@ -1474,7 +1641,7 @@
           canvas.height = h;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL('image/jpeg', 0.8));
+          callback(canvas.toDataURL('image/jpeg', 0.78));
         };
         img.src = ev.target.result;
       };
@@ -1681,10 +1848,251 @@
     let newsList = JSON.parse(localStorage.getItem('hm_news')) || defaultNews;
     let teamList = JSON.parse(localStorage.getItem('hm_team')) || defaultTeam;
     let subscribersList = JSON.parse(localStorage.getItem('hm_subscribers')) || defaultSubscribers;
+    let donationPageEnabled = localStorage.getItem('hm_donation_enabled') !== 'false';
+    let cloudNamespace = localStorage.getItem('hm_cloud_namespace') || 'hamtapro-nabire-official';
     let manageMode = false;
     let currentPage = 'home';
     let activePillarKey = null;
     let activeChildId = null;
+
+    // --- MARK UNSAVED CHANGES & CLOUD SAVE CONTROLLER ---
+    function markUnsaved() {
+      const badge = document.getElementById('unsavedIndicator');
+      if (badge) badge.classList.remove('hidden');
+    }
+
+    function updateCloudStatusUI(state, text) {
+      const badge = document.getElementById('cloudStatusBadge');
+      const modalDetail = document.getElementById('cloudModalStatusDetail');
+      if (badge && text) badge.textContent = text;
+      if (modalDetail && text) modalDetail.textContent = text;
+    }
+    window.updateCloudStatusUI = updateCloudStatusUI;
+
+    function buildFullStateSnapshot() {
+      return {
+        impactCardsList,
+        beneficiaryBase,
+        contactBankData,
+        partnersList,
+        galleryList,
+        childrenList,
+        donorsList,
+        newsList,
+        teamList,
+        subscribersList,
+        donationPageEnabled,
+        customLogo: localStorage.getItem('hm_custom_logo') || '',
+        dashboardCover: localStorage.getItem('hm_dashboard_cover') || '',
+        canvaBulletinUrl: localStorage.getItem('hm_canva_bulletin_url') || ''
+      };
+    }
+
+    function applyFullStateSnapshot(data) {
+      if (!data) return;
+      if (Array.isArray(data.impactCardsList)) {
+        impactCardsList = data.impactCardsList;
+        localStorage.setItem('hm_impact_cards', JSON.stringify(impactCardsList));
+      }
+      if (data.beneficiaryBase) {
+        beneficiaryBase = data.beneficiaryBase;
+        localStorage.setItem('hm_beneficiary_base', JSON.stringify(beneficiaryBase));
+      }
+      if (data.contactBankData) {
+        contactBankData = data.contactBankData;
+        localStorage.setItem('hm_contact_bank', JSON.stringify(contactBankData));
+      }
+      if (Array.isArray(data.partnersList)) {
+        partnersList = data.partnersList;
+        localStorage.setItem('hm_partners', JSON.stringify(partnersList));
+      }
+      if (Array.isArray(data.galleryList)) {
+        galleryList = data.galleryList;
+        localStorage.setItem('hm_gallery', JSON.stringify(galleryList));
+      }
+      if (Array.isArray(data.childrenList)) {
+        childrenList = data.childrenList;
+        localStorage.setItem('hm_children', JSON.stringify(childrenList));
+      }
+      if (Array.isArray(data.donorsList)) {
+        donorsList = data.donorsList;
+        localStorage.setItem('hm_donors', JSON.stringify(donorsList));
+      }
+      if (Array.isArray(data.newsList)) {
+        newsList = data.newsList;
+        localStorage.setItem('hm_news', JSON.stringify(newsList));
+      }
+      if (Array.isArray(data.teamList)) {
+        teamList = data.teamList;
+        localStorage.setItem('hm_team', JSON.stringify(teamList));
+      }
+      if (Array.isArray(data.subscribersList)) {
+        subscribersList = data.subscribersList;
+        localStorage.setItem('hm_subscribers', JSON.stringify(subscribersList));
+      }
+      if (typeof data.donationPageEnabled === 'boolean') {
+        donationPageEnabled = data.donationPageEnabled;
+        localStorage.setItem('hm_donation_enabled', String(donationPageEnabled));
+      }
+      if (data.customLogo) {
+        localStorage.setItem('hm_custom_logo', data.customLogo);
+        applyCustomLogo(data.customLogo);
+      }
+      if (data.dashboardCover) {
+        localStorage.setItem('hm_dashboard_cover', data.dashboardCover);
+        const coverEl = document.getElementById('dashboardCoverImg');
+        if (coverEl) coverEl.src = data.dashboardCover;
+      }
+      if (data.canvaBulletinUrl) {
+        localStorage.setItem('hm_canva_bulletin_url', data.canvaBulletinUrl);
+      }
+
+      applyDonationPageState();
+      renderImpactCards();
+      renderContactAndBank();
+      renderPartners();
+      applyCanvaLink();
+      renderGallery();
+      renderChildren();
+      renderDonors();
+      renderNews();
+      renderTeam();
+      renderSubscribers();
+    }
+
+    async function saveAllToCloud(manualTrigger = false) {
+      const btn = document.getElementById('saveToCloudBtn');
+      const unsaved = document.getElementById('unsavedIndicator');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = `<span>⏳ Menyimpan...</span>`;
+      }
+
+      const snapshot = buildFullStateSnapshot();
+      const nowFormatted = new Date().toLocaleString('id-ID', {
+        day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+
+      try {
+        let savedRemote = false;
+        if (typeof window.pushStateToCloud === 'function') {
+          savedRemote = await window.pushStateToCloud(snapshot, cloudNamespace);
+        }
+
+        localStorage.setItem('hm_last_cloud_sync', nowFormatted);
+        const lastSyncEl = document.getElementById('cloudLastSyncText');
+        if (lastSyncEl) lastSyncEl.textContent = `Terakhir disimpan: ${nowFormatted}`;
+        if (unsaved) unsaved.classList.add('hidden');
+
+        if (savedRemote) {
+          updateCloudStatusUI('synced', `☁️ Tersimpan (${nowFormatted})`);
+          if (manualTrigger) showToast('Seluruh perubahan edit admin berhasil disimpan ke Cloud!');
+        } else {
+          updateCloudStatusUI('local', `💾 Tersimpan (${nowFormatted})`);
+          if (manualTrigger) showToast('Perubahan disimpan & disinkronkan ke penyimpanan sesi ini!');
+        }
+      } catch (err) {
+        console.error('Error saving to cloud:', err);
+        if (manualTrigger) showToast('Gagal terhubung ke server cloud, data tetap aman tersimpan di perangkat ini.');
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerHTML = `<span>☁️ Simpan ke Cloud</span>`;
+        }
+      }
+    }
+
+    async function pullStateFromCloud(notify = false) {
+      try {
+        if (typeof window.fetchStateFromCloud !== 'function') return;
+        const remoteData = await window.fetchStateFromCloud(cloudNamespace);
+        if (remoteData) {
+          applyFullStateSnapshot(remoteData);
+          const timeLabel = remoteData.updatedAt
+            ? new Date(remoteData.updatedAt).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' })
+            : 'Sinkron';
+          updateCloudStatusUI('synced', `☁️ Cloud Aktif (${timeLabel})`);
+          const lastSyncEl = document.getElementById('cloudLastSyncText');
+          if (lastSyncEl) lastSyncEl.textContent = `Terakhir sinkron dari Cloud: ${timeLabel}`;
+          if (notify) showToast('Data terbaru berhasil dimuat dari Cloud!');
+        } else if (notify) {
+          showToast('Belum ada data tersimpan di namespace Cloud tersebut. Klik "Simpan ke Cloud" untuk mengunggah data saat ini.');
+        }
+      } catch (err) {
+        console.error('Pull cloud error:', err);
+        if (notify) showToast('Tidak dapat memuat data dari Cloud saat ini.');
+      }
+    }
+    window.pullStateFromCloud = pullStateFromCloud;
+
+    function openCloudSettingsModal() {
+      const nsInput = document.getElementById('cloudNamespaceInput');
+      if (nsInput) nsInput.value = cloudNamespace;
+      const lastSync = localStorage.getItem('hm_last_cloud_sync');
+      const lastSyncEl = document.getElementById('cloudLastSyncText');
+      if (lastSyncEl && lastSync) lastSyncEl.textContent = `Terakhir disimpan: ${lastSync}`;
+      openModal('cloudSettingsModal');
+    }
+
+    async function saveCloudNamespaceAndSync() {
+      const nsInput = document.getElementById('cloudNamespaceInput');
+      if (nsInput && nsInput.value.trim()) {
+        cloudNamespace = nsInput.value.trim();
+        localStorage.setItem('hm_cloud_namespace', cloudNamespace);
+      }
+      await saveAllToCloud(true);
+      closeModal('cloudSettingsModal');
+    }
+
+    // --- DONATION PAGE TOGGLE SWITCH CONTROLLER ---
+    function applyDonationPageState() {
+      document.body.classList.toggle('donation-disabled', !donationPageEnabled);
+
+      const toggleBtn = document.getElementById('donationToggleSwitch');
+      const toggleKnob = document.getElementById('donationToggleKnob');
+      const toggleLabel = document.getElementById('donationToggleLabel');
+      const overviewGrid = document.getElementById('homeOverviewGrid');
+
+      if (toggleBtn && toggleKnob && toggleLabel) {
+        toggleBtn.setAttribute('aria-checked', String(donationPageEnabled));
+        if (donationPageEnabled) {
+          toggleBtn.classList.remove('bg-white/25');
+          toggleBtn.classList.add('bg-forest-700');
+          toggleKnob.classList.remove('translate-x-0');
+          toggleKnob.classList.add('translate-x-5');
+          toggleLabel.textContent = 'Aktif';
+          toggleLabel.className = 'text-xs font-extrabold text-sun-400 min-w-[58px]';
+        } else {
+          toggleBtn.classList.remove('bg-forest-700');
+          toggleBtn.classList.add('bg-white/25');
+          toggleKnob.classList.remove('translate-x-5');
+          toggleKnob.classList.add('translate-x-0');
+          toggleLabel.textContent = 'Nonaktif';
+          toggleLabel.className = 'text-xs font-extrabold text-white/60 min-w-[58px]';
+        }
+      }
+
+      if (overviewGrid) {
+        overviewGrid.classList.toggle('lg:grid-cols-4', donationPageEnabled);
+        overviewGrid.classList.toggle('lg:grid-cols-3', !donationPageEnabled);
+      }
+
+      if (!donationPageEnabled && currentPage === 'donation') {
+        switchPage('home');
+      }
+    }
+
+    function toggleDonationPage() {
+      donationPageEnabled = !donationPageEnabled;
+      localStorage.setItem('hm_donation_enabled', String(donationPageEnabled));
+      applyDonationPageState();
+      markUnsaved();
+      showToast(
+        donationPageEnabled
+          ? 'Page Donasi DIAKTIFKAN. Jangan lupa klik "Simpan ke Cloud".'
+          : 'Page Donasi DINONAKTIFKAN dari tampilan publik. Klik "Simpan ke Cloud" untuk menyimpan.'
+      );
+    }
 
     // --- INTEGRATED 5 IMPACT & REACH CARDS CONTROLLER ---
     function computeIntegratedMetrics() {
@@ -1844,6 +2252,11 @@
 
     function handleImpactCardClick(action) {
       if (action === 'donation_recipients') {
+        if (!donationPageEnabled) {
+          switchPage('pillars');
+          setTimeout(() => openPillarDetail('scholarship'), 120);
+          return;
+        }
         switchPage('donation');
         setTimeout(() => {
           const el = document.getElementById('scholarshipRecipientsBlock');
@@ -1932,6 +2345,7 @@
         showToast(`Kartu "${label}" berhasil ditambahkan!`);
       }
       localStorage.setItem('hm_impact_cards', JSON.stringify(impactCardsList));
+      markUnsaved();
       renderImpactCards();
       closeModal('impactCardModal');
     }
@@ -1939,6 +2353,7 @@
     function deleteImpactCard(id) {
       impactCardsList = impactCardsList.filter(c => c.id !== id);
       localStorage.setItem('hm_impact_cards', JSON.stringify(impactCardsList));
+      markUnsaved();
       renderImpactCards();
       showToast('Kartu dampak berhasil dihapus.');
     }
@@ -1958,6 +2373,7 @@
         otherTrainees: Number(document.getElementById('benBaseOther').value) || 0
       };
       localStorage.setItem('hm_beneficiary_base', JSON.stringify(beneficiaryBase));
+      markUnsaved();
       renderImpactCards();
       closeModal('beneficiaryEditModal');
       showToast('Angka dasar rincian penerima dampak berhasil diperbarui!');
@@ -2072,6 +2488,7 @@
         bankNote: document.getElementById('cbBankNote').value.trim()
       };
       localStorage.setItem('hm_contact_bank', JSON.stringify(contactBankData));
+      markUnsaved();
       renderContactAndBank();
       closeModal('contactBankModal');
       showToast('Informasi kontak dan rekening organisasi berhasil diperbarui!');
@@ -2169,6 +2586,7 @@
           showToast(`Mitra "${name}" berhasil ditambahkan!`);
         }
         localStorage.setItem('hm_partners', JSON.stringify(partnersList));
+        markUnsaved();
         renderPartners();
         closeModal('partnerModal');
       };
@@ -2183,6 +2601,7 @@
     function deletePartner(id) {
       partnersList = partnersList.filter(p => p.id !== id);
       localStorage.setItem('hm_partners', JSON.stringify(partnersList));
+      markUnsaved();
       renderPartners();
       showToast('Mitra telah dihapus dari daftar.');
     }
@@ -2202,7 +2621,7 @@
         ],
         ctaHtml: `<div class="flex flex-wrap gap-2">
           <a href="https://forms.gle/1diKJFdjxd6AtXVv5" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-ocean-600 text-white text-xs font-extrabold hover:bg-ocean-800 transition">📝 Form Rekomendasi Guru</a>
-          <button type="button" onclick="switchPage('donation')" class="px-4 py-2 rounded-full bg-sun-500 text-forest-950 text-xs font-extrabold hover:bg-sun-400 transition">♥ Lihat Profil Penerima</button>
+          <button type="button" onclick="switchPage('donation')" class="donation-nav-item px-4 py-2 rounded-full bg-sun-500 text-forest-950 text-xs font-extrabold hover:bg-sun-400 transition">♥ Lihat Profil Penerima</button>
         </div>`
       },
       academy: {
@@ -2330,6 +2749,7 @@
       const url = document.getElementById('canvaUrlInput').value.trim();
       if (!url) return;
       localStorage.setItem('hm_canva_bulletin_url', url);
+      markUnsaved();
       applyCanvaLink();
       showToast('Tautan buletin Canva berhasil dihubungkan ke website!');
     }
@@ -2347,11 +2767,17 @@
 
     // --- MULTI-PAGE NAVIGATION CONTROLLER ---
     function switchPage(page) {
+      if (page === 'donation' && !donationPageEnabled) {
+        showToast('Halaman Donasi saat ini sedang dinonaktifkan oleh pengurus.');
+        page = 'home';
+      }
       currentPage = page;
       const sections = document.querySelectorAll('[data-page-section]');
       sections.forEach(sec => {
         const targetPage = sec.getAttribute('data-page-section');
-        if (page === 'all' || targetPage === page) {
+        if (targetPage === 'donation' && !donationPageEnabled) {
+          sec.classList.add('hidden');
+        } else if (page === 'all' || targetPage === page) {
           sec.classList.remove('hidden');
         } else {
           sec.classList.add('hidden');
@@ -2440,6 +2866,7 @@
       const applyUpdate = (newPhoto) => {
         teamList = teamList.map(m => m.id === id ? { ...m, role, name, bio, photo: newPhoto || m.photo } : m);
         localStorage.setItem('hm_team', JSON.stringify(teamList));
+        markUnsaved();
         renderTeam();
         closeModal('editTeamModal');
         showToast('Data dan foto pengurus berhasil diperbarui!');
@@ -2458,6 +2885,7 @@
       compressImageFile(file, 500, (dataUrl) => {
         teamList = teamList.map(m => m.id === memberId ? { ...m, photo: dataUrl } : m);
         localStorage.setItem('hm_team', JSON.stringify(teamList));
+        markUnsaved();
         renderTeam();
         showToast('Foto pengurus berhasil diperbarui!');
       });
@@ -2466,6 +2894,7 @@
     function removeTeamPhoto(memberId) {
       teamList = teamList.map(m => m.id === memberId ? { ...m, photo: '' } : m);
       localStorage.setItem('hm_team', JSON.stringify(teamList));
+      markUnsaved();
       renderTeam();
       showToast('Foto pengurus dihapus.');
     }
@@ -2488,6 +2917,7 @@
       compressImageFile(file, 600, (dataUrl) => {
         applyCustomLogo(dataUrl);
         localStorage.setItem('hm_custom_logo', dataUrl);
+        markUnsaved();
         showToast('File logo organisasi berhasil dipasang di header & beranda!');
       });
     }
@@ -2498,6 +2928,7 @@
       compressImageFile(file, 1200, (dataUrl) => {
         document.getElementById('dashboardCoverImg').src = dataUrl;
         localStorage.setItem('hm_dashboard_cover', dataUrl);
+        markUnsaved();
         showToast('Foto sampul berhasil diperbarui!');
       });
     }
@@ -2560,6 +2991,7 @@
         compressImageFile(fileInput.files[0], 900, (dataUrl) => {
           galleryList.unshift({ id: 'gal-' + Date.now(), caption, meta, image: dataUrl });
           localStorage.setItem('hm_gallery', JSON.stringify(galleryList));
+          markUnsaved();
           renderGallery();
           closeModal('galleryModal');
           e.target.reset();
@@ -2683,6 +3115,7 @@
     function deleteChild(id) {
       childrenList = childrenList.filter(c => c.id !== id);
       localStorage.setItem('hm_children', JSON.stringify(childrenList));
+      markUnsaved();
       renderChildren();
       renderImpactCards();
       showToast('Kartu profil penerima beasiswa telah dihapus.');
@@ -2746,6 +3179,7 @@
         return c;
       });
       localStorage.setItem('hm_children', JSON.stringify(childrenList));
+      markUnsaved();
       renderChildren();
       const updatedChild = childrenList.find(c => c.id === activeChildId);
       if (updatedChild) renderChildTimeline(updatedChild);
@@ -2797,6 +3231,7 @@
           showToast('Profil anak asuh baru berhasil ditambahkan!');
         }
         localStorage.setItem('hm_children', JSON.stringify(childrenList));
+        markUnsaved();
         renderChildren();
         renderImpactCards();
         document.getElementById('editChildId').value = '';
@@ -2853,6 +3288,7 @@
         message
       });
       localStorage.setItem('hm_donors', JSON.stringify(donorsList));
+      saveAllToCloud(false);
       renderDonors();
       e.target.reset();
       document.getElementById('showDonorPublic').checked = true;
@@ -2984,6 +3420,7 @@
     function deleteNews(id) {
       newsList = newsList.filter(n => n.id !== id);
       localStorage.setItem('hm_news', JSON.stringify(newsList));
+      markUnsaved();
       renderNews();
       showToast('Berita berhasil dihapus.');
     }
@@ -3020,6 +3457,7 @@
           showToast('Kegiatan berhasil dipublikasikan & angka dampak terhitung otomatis!');
         }
         localStorage.setItem('hm_news', JSON.stringify(newsList));
+        markUnsaved();
         renderNews();
         closeModal('newsModal');
       };
@@ -3057,6 +3495,7 @@
 
     function exportAllJSON() {
       const blob = new Blob([JSON.stringify({
+        donationPageEnabled: donationPageEnabled,
         impactCards: impactCardsList,
         beneficiaryBase: beneficiaryBase,
         contactBank: contactBankData,
@@ -3127,6 +3566,7 @@
         date: new Date().toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })
       });
       localStorage.setItem('hm_subscribers', JSON.stringify(subscribersList));
+      saveAllToCloud(false);
       renderSubscribers();
       e.target.reset();
       showToast(`Terima kasih ${name}! Anda berhasil terdaftar untuk menerima buletin bulanan.`);
@@ -3135,6 +3575,7 @@
     function removeSubscriber(id) {
       subscribersList = subscribersList.filter(s => s.id !== id);
       localStorage.setItem('hm_subscribers', JSON.stringify(subscribersList));
+      markUnsaved();
       renderSubscribers();
       showToast('Kontak pelanggan dihapus.');
     }
@@ -3283,20 +3724,20 @@
         fs_title: 'From a Childhood Motto to the Birth of Hakuna Matata Project (HaMtaPro)',
         fs_subtitle: 'One continuous journey of service by Jerry Oliver Simunapendi alongside Co-Founder Welly and cross-cultural mentors, shaping a tangible movement for Papuan youth.',
         fs_badge: '🌱 Unified Journey (2018–2027)',
-        fs_p1: 'The seed of Hakuna Matata Project (HaMtaPro) was planted during Jerry Oliver Simunapendi’s childhood while watching The Lion King. The phrase "Hakuna Matata"—meaning no worries—became his lifelong motto in facing challenges. In 2018, he brought that spirit into a personal blog named Hakuna Matata as a creative space to share reflections and nurture his passion for writing.',
-        fs_p2: 'Driven by a commitment to education and community empowerment, he joined Yayasan Mutiara Hitam Papua (YMHP) as a volunteer in 2019, later serving as part-time Secretary in 2022 and stepping into the role of full-time Secretary in 2026. Through this service, he was selected for the 3-month APCEP exchange program run by Black Pearl Network (BPN) Australia in Perth in 2023 alongside Welly—a fellow college and church peer whose host residence during their 3-month stay in Perth was about 30 minutes away, and who later became Co-Founder of HaMtaPro.',
-        fs_p3: 'Since 2022, his spiritual growth and writing journey have also been deeply shaped by Robert Edward Hoskin, a member of Black Pearl Network (BPN) Australia in Melbourne who became a spiritual mentor and dear friend offering constant encouragement and support. Throughout their first year, they spoke by phone every Saturday while Jerry regularly sent emails to practice his writing; Robert from BPN Melbourne, alongside Richard from BPN Perth, also wrote the recommendation letters that paved the way for Jerry’s volunteer mission to Africa.',
-        fs_p4: 'During his 3-month APCEP (BPN Australia) stay in Perth in 2023, Jerry lived with the warm and harmonious Smith Family (Richard, Claire, and their son Phillip). Richard Smith is part of the BPN Perth chapter; though retired, Richard and Claire remained actively involved in church, community, and environmental action—including collecting 10-cent AUD bottles for recycling, inspiring Jerry’s fondness for bin surfing across Perth. From Richard came the philosophy "Learn from the tree," which moved Jerry to write the reflective poem "Untuk Sahabat".',
-        fs_p5: 'Returning home in May 2023, he joined Papua Trada Sampah (PTS) Nabire—leading waste clean-ups, eco-education, and planting over 1,000 trees starting in 2025. His service expanded through Ocean Youth Indonesia, the SIYLEP leadership program, and an international mission as a UEM South-South Volunteer at RDIS in Rwanda, where he gained hands-on experience in ecosystem restoration and community development while deepening his expertise as a Certified Blue Economist.',
-        fs_p6: 'Following the Indonesia phase of SIYLEP, all of these lessons—expanding scholarships for underserved youth, teaching active English, and protecting the environment—were united with Co-Founder Welly into Hakuna Matata Project (HaMtaPro), launching full community action in 2027.',
-        fs_quote_note: 'A lesson from Richard (Smith Family, BPN Perth) on deep roots, shelter for others, and living sustainably—guiding every tree-planting and youth education initiative in Nabire.',
-        fs_3_link: '📖 Read Poem "Untuk Sahabat" →',
+        fs_p1: 'The seed of Hakuna Matata Project (HaMtaPro) was planted during Jerry Oliver Simunapendi’s childhood while watching The Lion King. The phrase "Hakuna Matata"—meaning no worries—became his lifelong motto in facing challenges. In 2018, he brought this spirit into the public sphere through a personal blog named Hakuna Matata as a creative space for his passion in writing.',
+        fs_p2: 'His dedication to education and community empowerment led him to join Yayasan Mutiara Hitam Papua (YMHP) as a volunteer in 2019, progressing to Part-Time Secretary in 2022 and Full-Time Secretary in 2026. Through this service, he was selected for the 3-month APCEP exchange program hosted by Black Pearl Network (BPN) Australia in Perth in 2023 alongside Welly—a fellow university and church peer who lived roughly 30 minutes away during their APCEP stay in Perth and later became HaMtaPro’s Co-Founder.',
+        fs_p3: 'Since 2022, his spiritual and personal growth was also deeply nurtured by Robert Edward Hoskin, a Melbourne-based member of Black Pearl Network (BPN) Australia who became his spiritual mentor and steadfast friend. Throughout their first year, they spoke by phone every Saturday while Jerry regularly emailed his essays to sharpen his writing; Robert from BPN Melbourne and Richard from BPN Perth later wrote the recommendation letters that opened the door for Jerry’s service in Africa.',
+        fs_p4: 'During the 3-month APCEP (BPN Australia) program in Perth in 2023, Jerry lived with a warm host family, the Smith Family (Richard, Claire, and their son Phillip). Richard Smith is part of the Perth BPN network; though retired, both Richard and Claire remained deeply active in church, community, and environmental stewardship—including collecting recyclable bottles for 10 cents AUD each, sparking Jerry’s enthusiasm for bin surfing across Perth. From Richard came the life philosophy "Learn from the tree," inspiring Jerry’s reflective poem "Untuk Sahabat".',
+        fs_p5: 'Returning home in May 2023, Jerry immediately joined Papua Trada Sampah (PTS) Nabire—leading cleanups, environmental education, and planting over 1,000 trees since 2025. His journey expanded through Ocean Youth Indonesia, the SIYLEP leadership forum, and cross-continental service as a UEM South-South Volunteer at RDIS Rwanda, where he gained hands-on experience in ecosystem restoration, community empowerment, and Blue Economy principles (Certified Blue Economist).',
+        fs_p6: 'Following the SIYLEP Indonesia Phase, all these lessons on educational access for underserved children, active English proficiency, and environmental stewardship were woven together with Welly into Hakuna Matata Project (HaMtaPro)—ready to launch concrete action in 2027 to empower a future generation in Papua with no worries.',
+        fs_quote_note: 'A lesson from Richard (Smith Family, BPN Perth) on deep roots, sheltering others, and sustainability that drives every tree-planting and educational action in Nabire.',
+        fs_3_link: '📖 Read "Untuk Sahabat" Poem →',
         fs_milestones_title: 'Key Journey Milestones',
-        fs_m1: 'First Hakuna Matata blog born from a childhood motto.',
+        fs_m1: 'First Hakuna Matata blog launched from a childhood motto.',
         fs_m2: 'YMHP Volunteer (2019), Part-Time Secretary (2022), to Full-Time Secretary (2026).',
-        fs_m3: 'Spiritual & writing mentorship with Robert Edward Hoskin (BPN Melbourne), and 3-month BPN Australia APCEP in Perth with Welly & the Smith Family (BPN Perth).',
-        fs_m4: '>1,000 trees planted with PTS Nabire, Ocean Youth Indonesia, SIYLEP, & RDIS Rwanda mission (Blue Economy).',
-        fs_m5: 'Official launch of Hakuna Matata Project (HaMtaPro) community action in Nabire.'
+        fs_m3: 'Spiritual & writing mentorship with Robert Edward Hoskin (BPN Melbourne), plus 3-month APCEP by BPN Australia in Perth with Welly & the Smith Family (BPN Perth).',
+        fs_m4: '>1,000 trees with PTS Nabire, Ocean Youth Indonesia, SIYLEP, & RDIS Rwanda mission (Blue Economy).',
+        fs_m5: 'Launch of Hakuna Matata Project (HaMtaPro) concrete actions in Nabire.'
       }
     };
 
@@ -3311,31 +3752,31 @@
       });
     }
 
-    // --- ADMIN VIEWER LOCK CONTROLLER ---
-    const ADMIN_PASSCODE = 'hamtapro2027';
-
-    function applyAdminState(isUnlocked) {
-      document.body.classList.toggle('admin-unlocked', isUnlocked);
+    // --- ADMIN ACCESS LOCK / UNLOCK ---
+    function syncAdminUIState() {
+      const unlocked = sessionStorage.getItem('hm_admin_unlocked') === 'true';
+      document.body.classList.toggle('admin-unlocked', unlocked);
       const btn = document.getElementById('adminLockBtn');
       if (btn) {
-        btn.textContent = isUnlocked ? '🔓 Keluar Mode Admin' : '🔒 Mode Admin';
-        btn.classList.toggle('bg-sun-500', isUnlocked);
-        btn.classList.toggle('text-forest-950', isUnlocked);
-      }
-      if (!isUnlocked) {
-        manageMode = false;
-        const nlPanel = document.getElementById('newsletterAdminPanel');
-        if (nlPanel) nlPanel.classList.add('hidden');
-        renderNews();
+        btn.textContent = unlocked ? '🔓 Keluar Mode Admin' : '🔒 Mode Admin';
+        btn.classList.toggle('bg-sun-500', unlocked);
+        btn.classList.toggle('text-forest-950', unlocked);
       }
     }
 
     function toggleAdminAccess() {
-      const isCurrentlyUnlocked = document.body.classList.contains('admin-unlocked');
-      if (isCurrentlyUnlocked) {
+      const unlocked = sessionStorage.getItem('hm_admin_unlocked') === 'true';
+      if (unlocked) {
         sessionStorage.removeItem('hm_admin_unlocked');
-        applyAdminState(false);
-        showToast('Kembali ke tampilan Pelihat Umum.');
+        manageMode = false;
+        const mBtn = document.getElementById('manageModeBtn');
+        if (mBtn) {
+          mBtn.textContent = 'Mode Kelola: OFF';
+          mBtn.classList.remove('bg-sun-400');
+        }
+        syncAdminUIState();
+        renderNews();
+        showToast('Mode Admin dikunci kembali.');
       } else {
         document.getElementById('adminPasscodeInput').value = '';
         openModal('adminLoginModal');
@@ -3345,19 +3786,19 @@
 
     function verifyAdminPasscode(e) {
       e.preventDefault();
-      const input = document.getElementById('adminPasscodeInput').value.trim();
-      if (input === ADMIN_PASSCODE) {
+      const val = document.getElementById('adminPasscodeInput').value.trim();
+      if (val === 'hamtapro2027') {
         sessionStorage.setItem('hm_admin_unlocked', 'true');
-        applyAdminState(true);
+        syncAdminUIState();
         closeModal('adminLoginModal');
-        showToast('Mode Admin aktif! Seluruh tombol edit & pengelolaan telah ditampilkan.');
+        showToast('Mode Admin aktif. Sakelar Page Donasi & tombol Simpan ke Cloud siap digunakan.');
       } else {
-        showToast('Kode sandi admin tidak sesuai.');
+        showToast('Kode sandi admin tidak sesuai. Silakan coba lagi.');
       }
     }
 
-    // INIT
-    applyAdminState(sessionStorage.getItem('hm_admin_unlocked') === 'true');
+    // Initial Render on Page Load
+    applyDonationPageState();
     renderImpactCards();
     renderContactAndBank();
     renderPartners();
@@ -3368,6 +3809,7 @@
     renderNews();
     renderTeam();
     renderSubscribers();
+    syncAdminUIState();
     switchPage('home');
   </script>
 </body>
