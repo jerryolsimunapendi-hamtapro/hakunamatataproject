@@ -1507,6 +1507,64 @@
               <input type="number" id="newsTrees" min="0" value="0" class="w-full px-3 py-1.5 rounded-xl border border-forest-900/20 bg-white text-xs" />
             </div>
             <div>
+              <label class="block text-[11px] font-bold mb-1">Sampah (kg)</label>
+              <input type="number" id="newsWaste" min="0" value="0" class="w-full px-3 py-1.5 rounded-xl border border-forest-900/20 bg-white text-xs" />
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-forest-700/15">
+            <div class="text-[11px] font-extrabold text-ocean-800 mb-2">👥 Rincian Penerima Dampak Kegiatan Ini:</div>
+            <div class="grid grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold mb-1">Siswa B. Inggris</label>
+                <input type="number" id="newsEnglishStudents" min="0" value="0" class="w-full px-3 py-1.5 rounded-xl border border-forest-900/20 bg-white text-xs" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold mb-1">Sosialisasi Lingk.</label>
+                <input type="number" id="newsEnvStudents" min="0" value="0" class="w-full px-3 py-1.5 rounded-xl border border-forest-900/20 bg-white text-xs" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold mb-1">Pelatihan Lainnya</label>
+                <input type="number" id="newsOtherTrainees" min="0" value="0" class="w-full px-3 py-1.5 rounded-xl border border-forest-900/20 bg-white text-xs" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold mb-1">Isi Laporan / Ringkasan Kegiatan *</label>
+          <textarea id="newsContent" rows="4" required class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1">Foto Kegiatan (Opsional)</label>
+          <input type="file" id="newsImage" accept="image/*" class="w-full text-xs" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('newsModal')" class="px-4 py-2 rounded-full border text-xs font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white text-xs font-bold">Publikasikan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: BACA BERITA LENGKAP -->
+  <div id="readNewsModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="h-56 bg-forest-900 relative shrink-0">
+        <img id="readNewsImg" src="" alt="Foto Berita" class="w-full h-full object-cover" />
+        <button type="button" onclick="closeModal('readNewsModal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 text-white font-bold">✕</button>
+      </div>
+      <div class="p-6 sm:p-8 overflow-y-auto">
+        <div class="flex items-center gap-2 text-xs font-bold text-ocean-600">
+          <span id="readNewsMonth"></span> • <span id="readNewsCat"></span>
+        </div>
+        <h3 id="readNewsTitle" class="font-serif text-2xl font-bold text-forest-900 mt-2"></h3>
+        <div id="readNewsMetricsBadges" class="mt-3 flex flex-wrap gap-2"></div>
+        <p id="readNewsBody" class="text-sm text-forest-900/85 mt-4 leading-relaxed whitespace-pre-line"></p>
+      </div>
+    </div>
+  </div>
+
   <!-- SUPABASE CLOUD SDK + REAL-TIME CROSS-DEVICE SYNC -->
   <script type="module">
     import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
@@ -1644,7 +1702,230 @@
   </script>
 
   <script>
-// ... existing code ... -->
+    // --- APPLICATION STATE & DEFAULT DATA ---
+    let currentPage = 'home';
+    let manageMode = false;
+    let activeChildId = null;
+    let activePillarKey = null;
+    let hasUnsavedCloudChanges = false;
+    window._cloudAvailable = false;
+
+    let donationPageEnabled = localStorage.getItem('hm_donation_enabled') !== 'false';
+
+    const defaultImpactCards = [
+      {
+        id: 'ic-1',
+        icon: '🎓',
+        label: 'Penerima Beasiswa',
+        baseValue: 0,
+        unit: 'Fellow',
+        autoSource: 'scholarship',
+        linkAction: 'donation_recipients',
+        subtext: 'Klik untuk lihat profil penerima'
+      },
+      {
+        id: 'ic-2',
+        icon: '🌳',
+        label: 'Pohon Berhasil Ditanam',
+        baseValue: 0,
+        unit: 'Pohon',
+        autoSource: 'trees',
+        linkAction: 'pillar_action',
+        subtext: 'Aksi Penanaman Pohon'
+      },
+      {
+        id: 'ic-3',
+        icon: '♻️',
+        label: 'Sampah Diangkut',
+        baseValue: 0,
+        unit: 'kg',
+        autoSource: 'waste',
+        linkAction: 'pillar_action',
+        subtext: 'Aksi bersih pesisir & sekolah'
+      },
+      {
+        id: 'ic-4',
+        icon: '📍',
+        label: 'Kota / Wilayah Dijangkau',
+        baseValue: 1,
+        unit: 'Kota',
+        autoSource: 'cities',
+        linkAction: 'news',
+        subtext: 'Pusat gerakan di Nabire & sekitar'
+      },
+      {
+        id: 'ic-5',
+        icon: '🤝',
+        label: 'Total Penerima Dampak',
+        baseValue: 0,
+        unit: 'Orang',
+        autoSource: 'beneficiaries',
+        linkAction: 'beneficiary_panel',
+        subtext: 'Klik untuk rincian per kategori →'
+      }
+    ];
+
+    const defaultBeneficiaryBase = {
+      englishStudents: 0,
+      envStudents: 0,
+      otherTrainees: 0
+    };
+
+    const defaultContactBank = {
+      phoneDisplay: '+62 852-5500-0731',
+      phoneWa: '6285255000731',
+      email: 'jerryoliversimunapendi1@gmail.com',
+      address: 'KPR Nabarua, Blok D No. 9, Nabire, Central Papua',
+      bankStatus: 'pending',
+      bankName: '',
+      accountNumber: '',
+      accountHolder: 'Hakuna Matata Project',
+      bankNote: 'Nomor rekening resmi atas nama organisasi sedang dalam proses pengurusan administrasi dan perbankan.'
+    };
+
+    const defaultPartners = [
+      {
+        id: 'partner-pts',
+        name: 'Papua Trada Sampah Nabire',
+        role: 'Konservasi dan Edukasi Lingkungan',
+        url: 'https://www.instagram.com/papuatradasampah.nabire/',
+        logo: ''
+      }
+    ];
+
+    const defaultChildren = [
+      {
+        id: 'fellow-glenn',
+        name: 'Glenn Christian Yaku',
+        origin: 'BPEC Nabire (Kursus Bahasa Inggris)',
+        dream: 'Generasi Muda Papua Berwawasan Global',
+        status: 'funded',
+        startDate: 'Desember 2026',
+        target: 100000,
+        story: 'Glenn merupakan penerima beasiswa aktif Hakuna Matata Scholarship yang didukung penuh dalam program kursus bahasa Inggris di BPEC Nabire. Pembayaran biaya kursus disalurkan langsung ke pihak lembaga kursus guna memastikan kelancaran serta keberlanjutan proses belajarnya.',
+        image: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=80',
+        updates: [
+          {
+            date: 'Desember 2026',
+            amount: 'Rp 100.000 (Pembayaran Langsung ke BPEC)',
+            note: 'Penyaluran perdana biaya kursus bahasa Inggris di BPEC Nabire berjalan lancar dan Glenn mulai aktif mengikuti kelas.'
+          }
+        ]
+      }
+    ];
+
+    const defaultTeam = [
+      {
+        id: 'team-founder',
+        role: 'Founder & Ketua (Chairperson)',
+        name: 'Jerry Oliver Simunapendi',
+        bio: 'Memimpin visi strategis, kemitraan lintas lembaga, dan pengembangan program Hakuna Matata Project.',
+        photo: ''
+      },
+      {
+        id: 'team-cofounder',
+        role: 'Co-Founder & Wakil Ketua',
+        name: 'Welly',
+        bio: 'Alumni APCEP (BPN Australia) yang mengoordinasikan pelibatan pemuda dan pelaksanaan program lapangan.',
+        photo: ''
+      },
+      {
+        id: 'team-secretary',
+        role: 'Sekretaris',
+        name: 'Sekretariat HaMtaPro',
+        bio: 'Mengelola tata kelola administrasi, dokumentasi, dan pelaporan bulanan organisasi.',
+        photo: ''
+      },
+      {
+        id: 'team-treasurer',
+        role: 'Bendahara',
+        name: 'Divisi Keuangan HaMtaPro',
+        bio: 'Menjamin transparansi, pencatatan, dan akuntabilitas dana beasiswa maupun operasional.',
+        photo: ''
+      },
+      {
+        id: 'team-academy',
+        role: 'Divisi Pendidikan & Riset',
+        name: 'Koordinator Academy',
+        bio: 'Mengelola seleksi penerima beasiswa, kurikulum bahasa Inggris, dan riset aksi lokal.',
+        photo: ''
+      },
+      {
+        id: 'team-action',
+        role: 'Divisi Lingkungan & Pemberdayaan',
+        name: 'Koordinator Action',
+        bio: 'Memimpin gerakan penanaman pohon, Climate-Smart Agriculture, dan kewirausahaan kampung.',
+        photo: ''
+      }
+    ];
+
+    function safeLoadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    let impactCardsList = safeLoadJSON('hm_impact_cards', defaultImpactCards);
+    let beneficiaryBase = safeLoadJSON('hm_beneficiary_base', defaultBeneficiaryBase);
+    let contactBankData = safeLoadJSON('hm_contact_bank', defaultContactBank);
+    let partnersList = safeLoadJSON('hm_partners', defaultPartners);
+    let galleryList = safeLoadJSON('hm_gallery', []);
+    let newsList = safeLoadJSON('hm_news', []);
+    let childrenList = safeLoadJSON('hm_children', defaultChildren);
+    let donorsList = safeLoadJSON('hm_donors', []);
+    let teamList = safeLoadJSON('hm_team', defaultTeam);
+    let subscribersList = safeLoadJSON('hm_subscribers', []);
+
+    function showToast(msg) {
+      const banner = document.getElementById('toastBanner');
+      const textEl = document.getElementById('toastMessage');
+      if (!banner || !textEl) return;
+      textEl.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 4200);
+    }
+
+    function markUnsaved() {
+      hasUnsavedCloudChanges = true;
+      const ind = document.getElementById('unsavedIndicator');
+      if (ind) ind.classList.remove('hidden');
+    }
+
+    function clearUnsaved() {
+      hasUnsavedCloudChanges = false;
+      const ind = document.getElementById('unsavedIndicator');
+      if (ind) ind.classList.add('hidden');
+    }
+
+    function compressImageFile(file, maxWidth, callback) {
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
     // --- CLOUD SYNC & DONATION PAGE TOGGLE CONTROLLERS ---
     window.updateCloudStatusUI = function (status, label) {
       const badge = document.getElementById('cloudStatusBadge');
@@ -1665,7 +1946,187 @@
         }
       }
     };
-// ... existing code ... -->
+
+    function applyDonationPageState() {
+      document.body.classList.toggle('donation-disabled', !donationPageEnabled);
+      const sw = document.getElementById('donationToggleSwitch');
+      const knob = document.getElementById('donationToggleKnob');
+      const lbl = document.getElementById('donationToggleLabel');
+      const overviewGrid = document.getElementById('homeOverviewGrid');
+
+      if (sw && knob && lbl) {
+        sw.setAttribute('aria-checked', String(donationPageEnabled));
+        sw.classList.toggle('bg-forest-700', donationPageEnabled);
+        sw.classList.toggle('bg-white/25', !donationPageEnabled);
+        knob.classList.toggle('translate-x-5', donationPageEnabled);
+        knob.classList.toggle('translate-x-0', !donationPageEnabled);
+        lbl.textContent = donationPageEnabled ? 'Aktif' : 'Nonaktif';
+        lbl.className = donationPageEnabled
+          ? 'text-xs font-extrabold text-sun-400 min-w-[58px]'
+          : 'text-xs font-extrabold text-white/60 min-w-[58px]';
+      }
+
+      if (overviewGrid) {
+        overviewGrid.className = donationPageEnabled
+          ? 'grid sm:grid-cols-2 lg:grid-cols-4 gap-4'
+          : 'grid sm:grid-cols-3 gap-4';
+      }
+
+      if (!donationPageEnabled && currentPage === 'donation') {
+        switchPage('home');
+      }
+    }
+
+    function toggleDonationPage() {
+      donationPageEnabled = !donationPageEnabled;
+      localStorage.setItem('hm_donation_enabled', String(donationPageEnabled));
+      applyDonationPageState();
+      markUnsaved();
+      showToast(
+        donationPageEnabled
+          ? 'Page Donasi DIAKTIFKAN. Klik "☁️ Simpan ke Cloud" agar muncul di semua perangkat.'
+          : 'Page Donasi DINONAKTIFKAN. Klik "☁️ Simpan ke Cloud" agar perubahan tersinkron ke semua perangkat.'
+      );
+    }
+
+    function buildCloudStatePayload() {
+      return {
+        donationPageEnabled,
+        impactCards: impactCardsList,
+        beneficiaryBase,
+        contactBank: contactBankData,
+        partners: partnersList,
+        gallery: galleryList,
+        news: newsList,
+        children: childrenList,
+        donors: donorsList,
+        team: teamList,
+        subscribers: subscribersList,
+        customLogo: localStorage.getItem('hm_custom_logo') || '',
+        dashboardCover: localStorage.getItem('hm_dashboard_cover') || '',
+        canvaUrl: localStorage.getItem('hm_canva_bulletin_url') || ''
+      };
+    }
+
+    window.applyCloudPayloadToUI = function (data, notify = false) {
+      if (!data || typeof data !== 'object') return;
+      if (typeof data.donationPageEnabled === 'boolean') {
+        donationPageEnabled = data.donationPageEnabled;
+        localStorage.setItem('hm_donation_enabled', String(donationPageEnabled));
+      }
+      if (Array.isArray(data.impactCards)) {
+        impactCardsList = data.impactCards;
+        localStorage.setItem('hm_impact_cards', JSON.stringify(impactCardsList));
+      }
+      if (data.beneficiaryBase && typeof data.beneficiaryBase === 'object') {
+        beneficiaryBase = data.beneficiaryBase;
+        localStorage.setItem('hm_beneficiary_base', JSON.stringify(beneficiaryBase));
+      }
+      if (data.contactBank && typeof data.contactBank === 'object') {
+        contactBankData = data.contactBank;
+        localStorage.setItem('hm_contact_bank', JSON.stringify(contactBankData));
+      }
+      if (Array.isArray(data.partners)) {
+        partnersList = data.partners;
+        localStorage.setItem('hm_partners', JSON.stringify(partnersList));
+      }
+      if (Array.isArray(data.gallery)) {
+        galleryList = data.gallery;
+        localStorage.setItem('hm_gallery', JSON.stringify(galleryList));
+      }
+      if (Array.isArray(data.news)) {
+        newsList = data.news;
+        localStorage.setItem('hm_news', JSON.stringify(newsList));
+      }
+      if (Array.isArray(data.children)) {
+        childrenList = data.children;
+        localStorage.setItem('hm_children', JSON.stringify(childrenList));
+      }
+      if (Array.isArray(data.donors)) {
+        donorsList = data.donors;
+        localStorage.setItem('hm_donors', JSON.stringify(donorsList));
+      }
+      if (Array.isArray(data.team)) {
+        teamList = data.team;
+        localStorage.setItem('hm_team', JSON.stringify(teamList));
+      }
+      if (Array.isArray(data.subscribers)) {
+        subscribersList = data.subscribers;
+        localStorage.setItem('hm_subscribers', JSON.stringify(subscribersList));
+      }
+      if (data.customLogo) {
+        localStorage.setItem('hm_custom_logo', data.customLogo);
+        applyCustomLogo(data.customLogo);
+      }
+      if (data.dashboardCover) {
+        localStorage.setItem('hm_dashboard_cover', data.dashboardCover);
+        const covImg = document.getElementById('dashboardCoverImg');
+        if (covImg) covImg.src = data.dashboardCover;
+      }
+      if (data.canvaUrl) {
+        localStorage.setItem('hm_canva_bulletin_url', data.canvaUrl);
+        applyCanvaLink();
+      }
+      if (data.updatedAt) {
+        const lastSyncEl = document.getElementById('cloudLastSyncText');
+        if (lastSyncEl) {
+          lastSyncEl.textContent = 'Terakhir disimpan: ' + new Date(data.updatedAt).toLocaleString('id-ID');
+        }
+      }
+
+      applyDonationPageState();
+      renderImpactCards();
+      renderContactAndBank();
+      renderPartners();
+      renderGallery();
+      renderChildren();
+      renderDonors();
+      renderNews();
+      renderTeam();
+      renderSubscribers();
+      clearUnsaved();
+
+      if (notify) {
+        showToast('☁️ Data terbaru dari Cloud berhasil dimuat ke perangkat ini!');
+      }
+    };
+
+    async function loadFromCloud(notify = false) {
+      try {
+        const ns = localStorage.getItem('hm_cloud_ns') || 'hamtapro-nabire-official';
+        if (typeof window.fetchStateFromCloud === 'function') {
+          const data = await window.fetchStateFromCloud(ns);
+          if (data) {
+            window.applyCloudPayloadToUI(data, notify);
+          } else if (notify) {
+            showToast('Belum ada data tersimpan di Cloud untuk ID ruang ini.');
+          }
+        }
+      } catch (err) {
+        console.error('Load cloud error:', err);
+        if (notify) {
+          showToast('⚠️ Gagal menarik data dari Supabase. Pastikan tabel SQL sudah dibuat.');
+        }
+      }
+    }
+
+    async function saveAllToCloud(notify = true) {
+      const btn = document.getElementById('saveToCloudBtn');
+      if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>⏳ Menyimpan...</span>';
+      }
+      try {
+        const ns = localStorage.getItem('hm_cloud_ns') || 'hamtapro-nabire-official';
+        const payload = buildCloudStatePayload();
+        let synced = false;
+        if (typeof window.pushStateToCloud === 'function') {
+          synced = await window.pushStateToCloud(payload, ns);
+        }
+        const lastSyncEl = document.getElementById('cloudLastSyncText');
+        if (lastSyncEl) {
+          lastSyncEl.textContent = 'Terakhir disimpan: ' + new Date().toLocaleString('id-ID');
+        }
         if (synced) {
           clearUnsaved();
           if (notify) showToast('☁️ Berhasil disimpan ke Supabase Cloud! Sekarang HP & pengunjung Netlify akan menampilkan tampilan yang sama.');
