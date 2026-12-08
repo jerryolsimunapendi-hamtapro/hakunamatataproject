@@ -84,6 +84,19 @@
     body.donation-disabled #donation {
       display: none !important;
     }
+    /* Inline Text Editing Mode Highlights */
+    body.admin-unlocked.text-edit-active [data-editable-id] {
+      outline: 2px dashed rgba(244, 162, 97, 0.85);
+      outline-offset: 4px;
+      border-radius: 6px;
+      cursor: text;
+      transition: outline-color 0.2s ease, background-color 0.2s ease;
+    }
+    body.admin-unlocked.text-edit-active [data-editable-id]:hover,
+    body.admin-unlocked.text-edit-active [data-editable-id]:focus {
+      outline: 2px solid #E76F51;
+      background-color: rgba(253, 246, 231, 0.35);
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-sun-400 selection:text-forest-950">
@@ -187,6 +200,27 @@
 
       <!-- Right: Sakelar Page Donasi + Tombol Simpan ke Cloud -->
       <div class="flex flex-wrap items-center gap-3">
+        <!-- Sakelar Mode Edit Teks Langsung -->
+        <button
+          type="button"
+          id="textEditToggleBtn"
+          onclick="toggleTextEditMode()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-extrabold transition"
+          title="Klik langsung pada tulisan mana pun di website untuk menghapus atau mengubah isinya"
+        >
+          <span>✏️ Edit Teks: OFF</span>
+        </button>
+
+        <button
+          type="button"
+          id="resetTextOverridesBtn"
+          onclick="resetAllCustomTexts()"
+          class="hidden px-3 py-1.5 rounded-full bg-red-600/80 hover:bg-red-600 text-white text-[11px] font-bold transition"
+          title="Kembalikan semua tulisan yang diedit ke teks asli"
+        >
+          ↺ Reset Teks
+        </button>
+
         <!-- Sakelar Aktifkan / Nonaktifkan Page Donasi -->
         <div class="flex items-center gap-2.5 bg-white/10 px-3.5 py-1.5 rounded-full border border-white/15">
           <span class="text-xs font-bold text-white/90">Page Donasi:</span>
@@ -881,35 +915,42 @@
             <p class="text-xs text-forest-900/70 mt-1">Diterbitkan oleh Sekretariat Hakuna Matata Project • Nabire, Papua Tengah</p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5">
-            <button type="button" onclick="toggleCanvaPreview()" id="toggleCanvaPreviewBtn" class="px-4 py-2.5 rounded-full bg-forest-900 text-white text-xs font-extrabold hover:bg-forest-800 transition shadow-xs">
-              👁️ Pratinjau Buletin di Sini
-            </button>
-            <a id="canvaBulletinLinkBtn" href="https://giant-weta-80pg9r.my.canva.site/" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-full bg-ocean-600 text-white text-xs font-extrabold hover:bg-ocean-800 transition shadow-xs">
-              🎨 Buka Layar Penuh di Canva →
+            <a id="canvaBulletinLinkBtn" href="https://giant-weta-80pg9r.my.canva.site/" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-full bg-ocean-600 text-white text-xs font-extrabold hover:bg-ocean-800 transition shadow-sm">
+              📖 Baca Buletin Lengkap di Canva →
             </a>
+            <button type="button" id="downloadBulletinBtn" onclick="downloadOrPrintBulletin()" class="px-4 py-2.5 rounded-full bg-forest-900 text-white text-xs font-extrabold hover:bg-forest-800 transition shadow-sm">
+              ⬇️ Unduh Buletin (PDF)
+            </button>
             <button type="button" onclick="copyInauguralBulletin()" class="px-4 py-2.5 rounded-full bg-sand border border-forest-900/20 text-xs font-bold text-forest-900 hover:bg-forest-100 transition">
               📋 Salin Teks &amp; Link
             </button>
           </div>
         </div>
 
-        <!-- Interactive Embedded Canva Site Reader -->
-        <div id="canvaEmbedWrapper" class="mt-6 rounded-2xl overflow-hidden border-2 border-ocean-600/25 bg-sand shadow-inner">
-          <div class="bg-forest-900 text-white px-4 py-2.5 flex items-center justify-between text-xs">
-            <span class="font-bold">📖 Tampilan Visual Buletin Resmi (Canva Site)</span>
-            <a href="https://giant-weta-80pg9r.my.canva.site/" id="canvaEmbedExternalLink" target="_blank" rel="noopener" class="text-sun-400 font-extrabold hover:underline">Buka Tab Baru ↗</a>
+        <!-- Visual Bulletin Preview Card (Clean Direct Link Experience - Avoids Canva iframe X-Frame-Options block) -->
+        <a id="canvaPreviewCardLink" href="https://giant-weta-80pg9r.my.canva.site/" target="_blank" rel="noopener" class="mt-6 block group rounded-2xl overflow-hidden border-2 border-ocean-600/25 bg-gradient-to-br from-forest-900 via-forest-800 to-ocean-800 noken-weave-bg text-white p-6 sm:p-8 shadow-md hover:shadow-xl transition">
+          <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-2.5 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sun-500 text-forest-950 text-[11px] font-extrabold uppercase tracking-wider">
+                📖 Edisi Visual Interaktif (Canva Site)
+              </div>
+              <h4 class="font-serif text-xl sm:text-2xl font-bold text-white group-hover:text-sun-300 transition">
+                Buletin Visual Hakuna Matata Project — Nabire, Papua Tengah
+              </h4>
+              <p class="text-xs sm:text-sm text-white/85 leading-relaxed">
+                Klik kartu ini untuk membuka edisi buletin visual lengkap dalam layar penuh (tampilan interaktif responsif untuk HP &amp; Laptop).
+              </p>
+              <span id="canvaDisplayDomainBadge" class="inline-block text-[11px] font-mono text-sun-300/90 bg-white/10 px-3 py-1 rounded-lg">
+                🔗 giant-weta-80pg9r.my.canva.site
+              </span>
+            </div>
+            <div class="shrink-0 self-stretch md:self-center flex items-center">
+              <span class="w-full md:w-auto text-center px-6 py-3.5 rounded-2xl bg-white text-forest-950 font-extrabold text-xs sm:text-sm group-hover:bg-sun-400 transition shadow-md">
+                Buka Buletin Sekarang ↗
+              </span>
+            </div>
           </div>
-          <div class="w-full h-[520px] sm:h-[640px] bg-white">
-            <iframe
-              id="canvaBulletinIframe"
-              src="https://giant-weta-80pg9r.my.canva.site/"
-              title="Buletin Hakuna Matata Project"
-              class="w-full h-full border-0"
-              loading="lazy"
-              allowfullscreen
-            ></iframe>
-          </div>
-        </div>
+        </a>
 
         <div id="inauguralBulletinBody" class="mt-6 grid lg:grid-cols-12 gap-6 text-xs sm:text-sm text-forest-900/85 leading-relaxed">
           <div class="lg:col-span-7 space-y-3.5">
@@ -990,14 +1031,26 @@
 
         <!-- Admin Panel: Subscriber List, Canva Link Updater & Auto Monthly Digest Builder -->
         <div id="newsletterAdminPanel" class="hidden mt-8 pt-7 border-t border-white/20 space-y-6">
-          <div class="bg-white text-forest-950 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h4 class="font-serif text-base font-bold text-forest-900">Tautan Desain Buletin Canva</h4>
-              <p class="text-xs text-forest-900/70">Saat ini terhubung ke <strong>giant-weta-80pg9r.my.canva.site</strong>. Anda dapat menggantinya kapan saja untuk edisi buletin berikutnya.</p>
+          <div class="bg-white text-forest-950 rounded-2xl p-5 space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="font-serif text-base font-bold text-forest-900">Tautan Desain Buletin Canva</h4>
+                <p class="text-xs text-forest-900/70">Saat ini terhubung ke <strong>giant-weta-80pg9r.my.canva.site</strong>. Anda dapat menggantinya kapan saja untuk edisi buletin berikutnya.</p>
+              </div>
+              <div class="flex flex-1 max-w-md gap-2">
+                <input type="url" id="canvaUrlInput" value="https://giant-weta-80pg9r.my.canva.site/" placeholder="https://..." class="flex-1 px-3 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs" />
+                <button type="button" onclick="saveCanvaLink()" class="px-4 py-2 rounded-xl bg-ocean-600 text-white text-xs font-bold hover:bg-ocean-800 shrink-0">Simpan Link</button>
+              </div>
             </div>
-            <div class="flex flex-1 max-w-md gap-2">
-              <input type="url" id="canvaUrlInput" value="https://giant-weta-80pg9r.my.canva.site/" placeholder="https://..." class="flex-1 px-3 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs" />
-              <button type="button" onclick="saveCanvaLink()" class="px-4 py-2 rounded-xl bg-ocean-600 text-white text-xs font-bold hover:bg-ocean-800 shrink-0">Simpan Link</button>
+            <div class="pt-3 border-t border-forest-900/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="font-serif text-sm font-bold text-forest-900">Tautan File Unduhan PDF (Opsional)</h4>
+                <p class="text-[11px] text-forest-900/70">Kosongkan untuk otomatis mencetak/menyimpan naskah buletin ke PDF, atau tempel link Google Drive PDF jika ada.</p>
+              </div>
+              <div class="flex flex-1 max-w-md gap-2">
+                <input type="url" id="bulletinPdfUrlInput" placeholder="https://drive.google.com/... (Opsional)" class="flex-1 px-3 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs" />
+                <button type="button" onclick="saveBulletinPdfLink()" class="px-4 py-2 rounded-xl bg-forest-900 text-white text-xs font-bold hover:bg-forest-800 shrink-0">Simpan PDF</button>
+              </div>
             </div>
           </div>
 
@@ -2028,7 +2081,8 @@
         subscribers: subscribersList,
         customLogo: localStorage.getItem('hm_custom_logo') || '',
         dashboardCover: localStorage.getItem('hm_dashboard_cover') || '',
-        canvaUrl: localStorage.getItem('hm_canva_bulletin_url') || ''
+        canvaUrl: localStorage.getItem('hm_canva_bulletin_url') || '',
+        bulletinPdfUrl: localStorage.getItem('hm_bulletin_pdf_url') || ''
       };
     }
 
@@ -2090,6 +2144,15 @@
       if (data.canvaUrl) {
         localStorage.setItem('hm_canva_bulletin_url', data.canvaUrl);
         applyCanvaLink();
+      }
+      if (typeof data.bulletinPdfUrl === 'string') {
+        localStorage.setItem('hm_bulletin_pdf_url', data.bulletinPdfUrl);
+        applyCanvaLink();
+      }
+      if (data.customTexts && typeof data.customTexts === 'object') {
+        customTextsMap = data.customTexts;
+        localStorage.setItem('hm_custom_texts', JSON.stringify(customTextsMap));
+        applySavedCustomTexts();
       }
       if (data.updatedAt) {
         const lastSyncEl = document.getElementById('cloudLastSyncText');
@@ -2270,7 +2333,7 @@
         fundedScholars,
         activityTrees,
         activityWaste,
-        uniqueCities: citySet.size,
+        uniqueCities: Math.max(1, citySet.size),
         englishTotal,
         envTotal,
         otherTotal,
@@ -2885,33 +2948,34 @@
 
     function applyCanvaLink() {
       const savedUrl = localStorage.getItem('hm_canva_bulletin_url') || DEFAULT_CANVA_URL;
+      const savedPdfUrl = localStorage.getItem('hm_bulletin_pdf_url') || '';
       const btn = document.getElementById('canvaBulletinLinkBtn');
-      const extLink = document.getElementById('canvaEmbedExternalLink');
-      const iframe = document.getElementById('canvaBulletinIframe');
+      const cardLink = document.getElementById('canvaPreviewCardLink');
+      const domainBadge = document.getElementById('canvaDisplayDomainBadge');
       const input = document.getElementById('canvaUrlInput');
+      const pdfInput = document.getElementById('bulletinPdfUrlInput');
 
       if (btn) {
         btn.href = savedUrl;
-        btn.textContent = '🎨 Buka Layar Penuh di Canva →';
+        btn.textContent = '📖 Baca Buletin Lengkap di Canva →';
       }
-      if (extLink) {
-        extLink.href = savedUrl;
+      if (cardLink) {
+        cardLink.href = savedUrl;
       }
-      if (iframe && iframe.src !== savedUrl) {
-        iframe.src = savedUrl;
+      if (domainBadge) {
+        try {
+          const parsed = new URL(savedUrl);
+          domainBadge.textContent = '🔗 ' + parsed.hostname;
+        } catch (_) {
+          domainBadge.textContent = '🔗 ' + savedUrl;
+        }
       }
       if (input) {
         input.value = savedUrl;
       }
-    }
-
-    function toggleCanvaPreview() {
-      const wrapper = document.getElementById('canvaEmbedWrapper');
-      const btn = document.getElementById('toggleCanvaPreviewBtn');
-      if (!wrapper || !btn) return;
-      wrapper.classList.toggle('hidden');
-      const isHidden = wrapper.classList.contains('hidden');
-      btn.textContent = isHidden ? '👁️ Tampilkan Pratinjau Buletin' : '🙈 Sembunyikan Pratinjau';
+      if (pdfInput) {
+        pdfInput.value = savedPdfUrl;
+      }
     }
 
     function saveCanvaLink() {
@@ -2921,6 +2985,81 @@
       markUnsaved();
       applyCanvaLink();
       showToast('Tautan buletin Canva berhasil diperbarui ke website!');
+    }
+
+    function saveBulletinPdfLink() {
+      const pdfUrl = document.getElementById('bulletinPdfUrlInput').value.trim();
+      localStorage.setItem('hm_bulletin_pdf_url', pdfUrl);
+      markUnsaved();
+      applyCanvaLink();
+      showToast(pdfUrl ? 'Tautan unduhan PDF buletin berhasil disimpan!' : 'Tautan PDF dikosongkan (menggunakan mode Simpan PDF otomatis).');
+    }
+
+    function downloadOrPrintBulletin() {
+      const customPdfUrl = localStorage.getItem('hm_bulletin_pdf_url') || '';
+      if (customPdfUrl) {
+        window.open(customPdfUrl, '_blank', 'noopener');
+        return;
+      }
+
+      const activeCanvaUrl = localStorage.getItem('hm_canva_bulletin_url') || DEFAULT_CANVA_URL;
+      const printWin = window.open('', '_blank', 'width=840,height=960');
+      if (!printWin) {
+        showToast('Izinkan pop-up pada browser Anda untuk mengunduh/mencetak buletin PDF.');
+        return;
+      }
+
+      printWin.document.write(`<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Buletin HaMtaPro — Edisi Perdana Desember 2026</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: #1B4332; margin: 0; padding: 36px; line-height: 1.65; background: #ffffff; }
+    .header { background: linear-gradient(135deg, #1B4332, #2D6A4F, #0077B6); color: #ffffff; padding: 28px 32px; border-radius: 18px; }
+    .badge { display: inline-block; background: #F4A261; color: #0D261C; font-weight: 800; font-size: 11px; padding: 4px 12px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.06em; }
+    h1 { margin: 12px 0 6px; font-size: 24px; line-height: 1.25; }
+    .sub { font-size: 13px; opacity: 0.9; margin: 0; }
+    .section { margin-top: 24px; }
+    h2 { font-size: 16px; color: #0077B6; border-bottom: 2px solid #D8F3DC; padding-bottom: 6px; margin-bottom: 12px; }
+    p { font-size: 13.5px; margin: 0 0 12px; }
+    .box { background: #FAF8F3; border: 1px solid #D8F3DC; border-left: 4px solid #2D6A4F; padding: 16px 20px; border-radius: 12px; margin-top: 18px; }
+    ul { margin: 8px 0 0; padding-left: 18px; font-size: 13px; }
+    li { margin-bottom: 8px; }
+    .footer { margin-top: 28px; padding-top: 14px; border-top: 1px solid #D8F3DC; font-size: 12px; color: #2D6A4F; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    @media print { body { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="badge">Edisi Perdana • Desember 2026</span>
+    <h1>Buletin HaMtaPro: Menyongsong Langkah Nyata 2027 dari Nabire</h1>
+    <p class="sub">Hakuna Matata Project (No Worries) • Nabire, Papua Tengah • Empowering Generations, Nurturing the Earth, Building the Future</p>
+  </div>
+
+  <div class="section">
+    <h2>Salam Hangat dari Nabire</h2>
+    <p>Menutup tahun 2026 dan menyongsong langkah perdana <strong>Hakuna Matata Project (HaMtaPro)</strong> di tahun 2027, kami menyapa seluruh Sahabat Bumi, mitra sekolah, dan pendukung pendidikan dari Nabire, Papua Tengah. Berawal dari semangat <em>"No Worries"</em> dan filosofi <em>"Learn from the tree"</em>, kami percaya perubahan besar bagi generasi muda Papua lahir ketika akses pendidikan berjalan beriringan dengan kepedulian merawat alam.</p>
+    <p>Saat ini struktur pengurus dan sekretariat telah aktif memetakan rekomendasi calon penerima <strong>Hakuna Matata Scholarship</strong> bersama para guru sekolah di wilayah sasaran, sekaligus mempersiapkan kelengkapan administrasi dan pembukaan rekening resmi organisasi demi menjamin akuntabilitas penuh.</p>
+  </div>
+
+  <div class="box">
+    <strong>3 Fokus Aksi Menuju 2027:</strong>
+    <ul>
+      <li><strong>1. Scholarship &amp; Academy:</strong> Beasiswa berbasis rekomendasi guru (pembayaran langsung ke sekolah/lembaga kursus), <em>mentorship</em> karakter, klub bahasa Inggris aktif, dan eko-literasi.</li>
+      <li><strong>2. Climate-Smart Agriculture di Sekolah:</strong> Edukasi pertanian ramah iklim (pohon buah/pelindung &amp; hortikultura cabai, tomat, sawi) bagi siswa SD, SMP, &amp; SMA bersama DLH dan Dinas Pertanian Nabire.</li>
+      <li><strong>3. Ekonomi Pemuda Kampung:</strong> Wirausaha sosial peternakan ayam petelur komunal bersama Dinas Peternakan Kab. Nabire.</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    <div><strong>Versi Visual Interaktif:</strong> ${activeCanvaUrl}</div>
+    <div><strong>Sekretariat:</strong> ${contactBankData.address} • WA: ${contactBankData.phoneDisplay}</div>
+  </div>
+  <script>window.onload = function() { setTimeout(function() { window.print(); }, 250); };<\/script>
+</body>
+</html>`);
+      printWin.document.close();
     }
 
     function copyInauguralBulletin() {
@@ -3067,6 +3206,117 @@
       markUnsaved();
       renderTeam();
       showToast('Foto pengurus dihapus.');
+    }
+
+    // --- INLINE VISUAL TEXT EDITOR (ADMIN) ---
+    let textEditModeActive = false;
+    let customTextsMap = safeLoadJSON('hm_custom_texts', {});
+    const originalTextsCache = {};
+
+    function initInlineEditableElements() {
+      const selectors = [
+        'section h1', 'section h2', 'section h3', 'section h4',
+        'section p', 'section blockquote', 'section li',
+        'footer strong', 'footer p'
+      ];
+      const candidates = document.querySelectorAll(selectors.join(', '));
+      let idx = 0;
+
+      candidates.forEach(el => {
+        // Skip dynamic containers & interactive form/button controls
+        if (
+          el.closest('#impactCardsGrid') ||
+          el.closest('#beneficiarySubcardsGrid') ||
+          el.closest('#partnersGrid') ||
+          el.closest('#galleryGrid') ||
+          el.closest('#childrenGrid') ||
+          el.closest('#donorWallList') ||
+          el.closest('#newsGrid') ||
+          el.closest('#teamGrid') ||
+          el.closest('#subscriberList') ||
+          el.closest('#pdScopeList') ||
+          el.closest('#pdActivitiesList') ||
+          el.closest('#bankDisplayContent') ||
+          el.closest('button') ||
+          el.closest('a') ||
+          el.closest('form')
+        ) {
+          return;
+        }
+
+        const key = el.getAttribute('data-i18n') || el.id || `txt-node-${idx++}`;
+        el.setAttribute('data-editable-id', key);
+        if (!(key in originalTextsCache)) {
+          originalTextsCache[key] = el.innerHTML;
+        }
+      });
+
+      applySavedCustomTexts();
+    }
+
+    function applySavedCustomTexts() {
+      document.querySelectorAll('[data-editable-id]').forEach(el => {
+        const key = el.getAttribute('data-editable-id');
+        if (customTextsMap && Object.prototype.hasOwnProperty.call(customTextsMap, key)) {
+          el.innerHTML = customTextsMap[key];
+        } else if (Object.prototype.hasOwnProperty.call(originalTextsCache, key)) {
+          el.innerHTML = originalTextsCache[key];
+        }
+      });
+    }
+
+    function handleEditableBlur(e) {
+      const el = e.currentTarget;
+      const key = el.getAttribute('data-editable-id');
+      if (!key) return;
+      customTextsMap[key] = el.innerHTML;
+      localStorage.setItem('hm_custom_texts', JSON.stringify(customTextsMap));
+      markUnsaved();
+    }
+
+    function toggleTextEditMode() {
+      const unlocked = sessionStorage.getItem('hm_admin_unlocked') === 'true';
+      if (!unlocked) return;
+
+      textEditModeActive = !textEditModeActive;
+      document.body.classList.toggle('text-edit-active', textEditModeActive);
+
+      const btn = document.getElementById('textEditToggleBtn');
+      const resetBtn = document.getElementById('resetTextOverridesBtn');
+      if (btn) {
+        btn.innerHTML = textEditModeActive ? '<span>✏️ Edit Teks: ON (Klik Teks)</span>' : '<span>✏️ Edit Teks: OFF</span>';
+        btn.classList.toggle('bg-sun-500', textEditModeActive);
+        btn.classList.toggle('text-forest-950', textEditModeActive);
+        btn.classList.toggle('bg-white/10', !textEditModeActive);
+        btn.classList.toggle('text-white', !textEditModeActive);
+      }
+      if (resetBtn) {
+        resetBtn.classList.toggle('hidden', !textEditModeActive);
+      }
+
+      document.querySelectorAll('[data-editable-id]').forEach(el => {
+        if (textEditModeActive) {
+          el.setAttribute('contenteditable', 'true');
+          el.addEventListener('blur', handleEditableBlur);
+        } else {
+          el.removeAttribute('contenteditable');
+          el.removeEventListener('blur', handleEditableBlur);
+        }
+      });
+
+      showToast(
+        textEditModeActive
+          ? 'Mode Edit Teks AKTIF! Klik langsung pada judul atau paragraf mana pun untuk menghapus/mengubah tulisan.'
+          : 'Mode Edit Teks dimatikan. Jangan lupa klik "☁️ Simpan ke Cloud" agar perubahan tampil di semua perangkat.'
+      );
+    }
+
+    function resetAllCustomTexts() {
+      customTextsMap = {};
+      localStorage.removeItem('hm_custom_texts');
+      applySavedCustomTexts();
+      markUnsaved();
+      showToast('Semua tulisan telah dikembalikan ke teks bawaan semula.');
     }
 
     // --- CUSTOM LOGO & COVER HANDLERS ---
@@ -3926,6 +4176,14 @@
     function syncAdminUIState() {
       const unlocked = sessionStorage.getItem('hm_admin_unlocked') === 'true';
       document.body.classList.toggle('admin-unlocked', unlocked);
+      if (!unlocked && textEditModeActive) {
+        textEditModeActive = false;
+        document.body.classList.remove('text-edit-active');
+        document.querySelectorAll('[data-editable-id]').forEach(el => {
+          el.removeAttribute('contenteditable');
+          el.removeEventListener('blur', handleEditableBlur);
+        });
+      }
       const btn = document.getElementById('adminLockBtn');
       if (btn) {
         btn.textContent = unlocked ? '🔓 Keluar Mode Admin' : '🔒 Mode Admin';
@@ -3968,6 +4226,7 @@
     }
 
     // Initial Render on Page Load
+    initInlineEditableElements();
     applyDonationPageState();
     renderImpactCards();
     renderContactAndBank();
