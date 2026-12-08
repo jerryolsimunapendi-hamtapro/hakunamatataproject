@@ -881,12 +881,33 @@
             <p class="text-xs text-forest-900/70 mt-1">Diterbitkan oleh Sekretariat Hakuna Matata Project • Nabire, Papua Tengah</p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5">
-            <a id="canvaBulletinLinkBtn" href="https://www.canva.com" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-full bg-ocean-600 text-white text-xs font-extrabold hover:bg-ocean-800 transition shadow-xs">
-              🎨 Buka Versi Visual Canva →
+            <button type="button" onclick="toggleCanvaPreview()" id="toggleCanvaPreviewBtn" class="px-4 py-2.5 rounded-full bg-forest-900 text-white text-xs font-extrabold hover:bg-forest-800 transition shadow-xs">
+              👁️ Pratinjau Buletin di Sini
+            </button>
+            <a id="canvaBulletinLinkBtn" href="https://giant-weta-80pg9r.my.canva.site/" target="_blank" rel="noopener" class="px-4 py-2.5 rounded-full bg-ocean-600 text-white text-xs font-extrabold hover:bg-ocean-800 transition shadow-xs">
+              🎨 Buka Layar Penuh di Canva →
             </a>
             <button type="button" onclick="copyInauguralBulletin()" class="px-4 py-2.5 rounded-full bg-sand border border-forest-900/20 text-xs font-bold text-forest-900 hover:bg-forest-100 transition">
-              📋 Salin Teks Buletin
+              📋 Salin Teks &amp; Link
             </button>
+          </div>
+        </div>
+
+        <!-- Interactive Embedded Canva Site Reader -->
+        <div id="canvaEmbedWrapper" class="mt-6 rounded-2xl overflow-hidden border-2 border-ocean-600/25 bg-sand shadow-inner">
+          <div class="bg-forest-900 text-white px-4 py-2.5 flex items-center justify-between text-xs">
+            <span class="font-bold">📖 Tampilan Visual Buletin Resmi (Canva Site)</span>
+            <a href="https://giant-weta-80pg9r.my.canva.site/" id="canvaEmbedExternalLink" target="_blank" rel="noopener" class="text-sun-400 font-extrabold hover:underline">Buka Tab Baru ↗</a>
+          </div>
+          <div class="w-full h-[520px] sm:h-[640px] bg-white">
+            <iframe
+              id="canvaBulletinIframe"
+              src="https://giant-weta-80pg9r.my.canva.site/"
+              title="Buletin Hakuna Matata Project"
+              class="w-full h-full border-0"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
           </div>
         </div>
 
@@ -972,10 +993,10 @@
           <div class="bg-white text-forest-950 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
               <h4 class="font-serif text-base font-bold text-forest-900">Tautan Desain Buletin Canva</h4>
-              <p class="text-xs text-forest-900/70">Tempelkan link publik (<em>View-only link</em>) dari desain Canva Anda agar tombol <strong>Buka Versi Visual Canva</strong> langsung mengarah ke desain Anda.</p>
+              <p class="text-xs text-forest-900/70">Saat ini terhubung ke <strong>giant-weta-80pg9r.my.canva.site</strong>. Anda dapat menggantinya kapan saja untuk edisi buletin berikutnya.</p>
             </div>
             <div class="flex flex-1 max-w-md gap-2">
-              <input type="url" id="canvaUrlInput" placeholder="https://www.canva.com/design/..." class="flex-1 px-3 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs" />
+              <input type="url" id="canvaUrlInput" value="https://giant-weta-80pg9r.my.canva.site/" placeholder="https://..." class="flex-1 px-3 py-2 rounded-xl border border-forest-900/20 bg-sand text-xs" />
               <button type="button" onclick="saveCanvaLink()" class="px-4 py-2 rounded-xl bg-ocean-600 text-white text-xs font-bold hover:bg-ocean-800 shrink-0">Simpan Link</button>
             </div>
           </div>
@@ -1543,18 +1564,19 @@
         <img id="readNewsImg" src="" alt="Foto Berita" class="w-full h-full object-cover" />
         <button type="button" onclick="closeModal('readNewsModal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 text-white font-bold">✕</button>
       </div>
-      <div class="p-6 sm:p-8 overflow-y-auto">
-        <div class="flex items-center gap-2 text-xs font-bold text-ocean-600">
-          <span id="readNewsMonth"></span> • <span id="readNewsCat"></span>
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-extrabold">
+          <span id="readNewsMonth" class="px-3 py-1 rounded-full bg-forest-100 text-forest-900"></span>
+          <span id="readNewsCat" class="px-3 py-1 rounded-full bg-ocean-100 text-ocean-800"></span>
         </div>
-        <h3 id="readNewsTitle" class="font-serif text-2xl font-bold text-forest-900 mt-2"></h3>
-        <div id="readNewsMetricsBadges" class="mt-3 flex flex-wrap gap-2"></div>
-        <p id="readNewsBody" class="text-sm text-forest-900/85 mt-4 leading-relaxed whitespace-pre-line"></p>
+        <h3 id="readNewsTitle" class="font-serif text-2xl font-bold text-forest-900"></h3>
+        <div id="readNewsMetricsBadges" class="flex flex-wrap gap-1.5"></div>
+        <p id="readNewsBody" class="text-xs sm:text-sm text-forest-900/85 leading-relaxed whitespace-pre-line pt-2"></p>
       </div>
     </div>
   </div>
 
-  <!-- SUPABASE CLOUD SDK + REAL-TIME CROSS-DEVICE SYNC -->
+  <!-- SUPABASE CLOUD SDK + SAFE HTTPS CROSS-DEVICE SYNC -->
   <script type="module">
     import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
@@ -1562,7 +1584,8 @@
     const DEFAULT_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indla2hrY2hkbHdmZndkYnBsamtzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MDQ4MzEsImV4cCI6MjExMjA4MDgzMX0.Lvpo1UHcw_72Y0N9hhkMSe0kwhP94gclCp9VG3ahlwc";
 
     let supabase = null;
-    let realtimeChannel = null;
+    let pollingIntervalId = null;
+    let lastKnownUpdatedAt = null;
 
     function resolveSupabaseConfig() {
       const savedUrl = localStorage.getItem('hm_supabase_url');
@@ -1573,40 +1596,47 @@
       return { url: DEFAULT_SUPABASE_URL, key: DEFAULT_SUPABASE_ANON_KEY };
     }
 
-    function startRealtimeListener(namespace) {
-      if (!supabase) return;
-      if (realtimeChannel) {
-        supabase.removeChannel(realtimeChannel);
-        realtimeChannel = null;
+    function startHttpsSyncPolling(namespace) {
+      if (pollingIntervalId) {
+        clearInterval(pollingIntervalId);
+        pollingIntervalId = null;
       }
       const safeNs = (namespace || 'hamtapro-nabire-official').trim();
 
-      realtimeChannel = supabase
-        .channel('hamtapro-sync-' + safeNs)
-        .on(
-          'postgres_changes',
-          {
-            event: '*',
-            schema: 'public',
-            table: 'hamtapro_site_state',
-            filter: `id=eq.${safeNs}`
-          },
-          (payload) => {
-            if (payload && payload.new && payload.new.state && typeof window.applyCloudPayloadToUI === 'function') {
-              window.applyCloudPayloadToUI(payload.new.state, false);
+      // Use HTTPS REST polling every 12s instead of WebSockets so sandboxed iframes (Canvas) & Netlify never throw SecurityError
+      pollingIntervalId = setInterval(async () => {
+        if (!supabase || document.hidden) return;
+        try {
+          const { data, error } = await supabase
+            .from('hamtapro_site_state')
+            .select('state, updated_at')
+            .eq('id', safeNs)
+            .maybeSingle();
+
+          if (!error && data && data.state && data.updated_at && data.updated_at !== lastKnownUpdatedAt) {
+            lastKnownUpdatedAt = data.updated_at;
+            if (typeof window.applyCloudPayloadToUI === 'function') {
+              window.applyCloudPayloadToUI({ ...data.state, updatedAt: data.updated_at }, false);
             }
           }
-        )
-        .subscribe();
+        } catch (_) {
+          // Silently retry on next polling cycle
+        }
+      }, 12000);
     }
 
     window.initCloudConnection = async function () {
       try {
         const cfg = resolveSupabaseConfig();
-        supabase = createClient(cfg.url, cfg.key);
+        // Disable realtime WebSocket transport so no wss:// connection is attempted
+        supabase = createClient(cfg.url, cfg.key, {
+          realtime: {
+            params: { eventsPerSecond: 0 }
+          }
+        });
         const ns = localStorage.getItem('hm_cloud_ns') || 'hamtapro-nabire-official';
 
-        // Test connection & pull initial cloud state automatically for visitors & mobile
+        // Test connection & pull initial cloud state via standard HTTPS
         const { data, error } = await supabase
           .from('hamtapro_site_state')
           .select('state, updated_at')
@@ -1628,10 +1658,11 @@
         }
 
         if (data && data.state && typeof window.applyCloudPayloadToUI === 'function') {
+          lastKnownUpdatedAt = data.updated_at || null;
           window.applyCloudPayloadToUI({ ...data.state, updatedAt: data.updated_at }, false);
         }
 
-        startRealtimeListener(ns);
+        startHttpsSyncPolling(ns);
         return true;
       } catch (err) {
         console.error('Supabase connection error:', err);
@@ -1664,10 +1695,11 @@
         throw new Error(error.message);
       }
 
+      lastKnownUpdatedAt = nowIso;
       if (typeof window.updateCloudStatusUI === 'function') {
         window.updateCloudStatusUI('connected', '☁️ Supabase Cloud Aktif (Sinkron)');
       }
-      startRealtimeListener(safeNs);
+      startHttpsSyncPolling(safeNs);
       return true;
     };
 
@@ -1683,6 +1715,9 @@
       if (error) {
         console.error('Supabase fetch error:', error);
         throw new Error(error.message);
+      }
+      if (data && data.updated_at) {
+        lastKnownUpdatedAt = data.updated_at;
       }
       return data && data.state ? { ...data.state, updatedAt: data.updated_at } : null;
     };
@@ -2846,17 +2881,37 @@
     }
 
     // --- CANVA BULLETIN LINK CONTROLLER ---
+    const DEFAULT_CANVA_URL = 'https://giant-weta-80pg9r.my.canva.site/';
+
     function applyCanvaLink() {
-      const savedUrl = localStorage.getItem('hm_canva_bulletin_url');
+      const savedUrl = localStorage.getItem('hm_canva_bulletin_url') || DEFAULT_CANVA_URL;
       const btn = document.getElementById('canvaBulletinLinkBtn');
+      const extLink = document.getElementById('canvaEmbedExternalLink');
+      const iframe = document.getElementById('canvaBulletinIframe');
       const input = document.getElementById('canvaUrlInput');
-      if (savedUrl && btn) {
+
+      if (btn) {
         btn.href = savedUrl;
-        btn.textContent = '🎨 Lihat Buletin di Canva →';
+        btn.textContent = '🎨 Buka Layar Penuh di Canva →';
       }
-      if (savedUrl && input) {
+      if (extLink) {
+        extLink.href = savedUrl;
+      }
+      if (iframe && iframe.src !== savedUrl) {
+        iframe.src = savedUrl;
+      }
+      if (input) {
         input.value = savedUrl;
       }
+    }
+
+    function toggleCanvaPreview() {
+      const wrapper = document.getElementById('canvaEmbedWrapper');
+      const btn = document.getElementById('toggleCanvaPreviewBtn');
+      if (!wrapper || !btn) return;
+      wrapper.classList.toggle('hidden');
+      const isHidden = wrapper.classList.contains('hidden');
+      btn.textContent = isHidden ? '👁️ Tampilkan Pratinjau Buletin' : '🙈 Sembunyikan Pratinjau';
     }
 
     function saveCanvaLink() {
@@ -2865,18 +2920,19 @@
       localStorage.setItem('hm_canva_bulletin_url', url);
       markUnsaved();
       applyCanvaLink();
-      showToast('Tautan buletin Canva berhasil dihubungkan ke website!');
+      showToast('Tautan buletin Canva berhasil diperbarui ke website!');
     }
 
     function copyInauguralBulletin() {
-      const text = `🌿 *BULETIN EDISI PERDANA — HAKUNA MATATA PROJECT (HaMtaPro)*\n📍 Nabire, Papua Tengah | Edisi: Desember 2026 (Menuju Aksi 2027)\n_Empowering Generations, Nurturing the Earth, Building the Future_\n\nSalam Hangat dari Nabire,\nMenutup tahun 2026 dan menyongsong langkah perdana Hakuna Matata Project (HaMtaPro) di tahun 2027, kami tengah memetakan rekomendasi calon penerima *Hakuna Matata Scholarship* bersama para guru sekolah serta menyiapkan 3 fokus aksi utama:\n1. Scholarship & Academy (Beasiswa, mentorship, klub bahasa Inggris aktif & eko-literasi)\n2. Climate-Smart Agriculture di Sekolah (Penanaman pohon & hortikultura bersama DLH & Dinas Pertanian Nabire)\n3. Kemandirian Ekonomi Pemuda Kampung (Percontohan ayam petelur komunal bersama Dinas Peternakan Nabire)\n\n📝 Form Rekomendasi Guru: https://forms.gle/1diKJFdjxd6AtXVv5\n🌐 Website Resmi: https://hakunamatataproject.netlify.app\n📞 Sekretariat WA: ${contactBankData.phoneDisplay}`;
+      const activeCanvaUrl = localStorage.getItem('hm_canva_bulletin_url') || DEFAULT_CANVA_URL;
+      const text = `🌿 *BULETIN EDISI PERDANA — HAKUNA MATATA PROJECT (HaMtaPro)*\n📍 Nabire, Papua Tengah | Edisi: Desember 2026 (Menuju Aksi 2027)\n_Empowering Generations, Nurturing the Earth, Building the Future_\n\nSalam Hangat dari Nabire,\nMenutup tahun 2026 dan menyongsong langkah perdana Hakuna Matata Project (HaMtaPro) di tahun 2027, kami menyapa seluruh Sahabat Bumi, mitra sekolah, dan pendukung pendidikan.\n\n📖 *Baca Buletin Visual Lengkap:*\n${activeCanvaUrl}\n\n📝 *Form Rekomendasi Guru:*\nhttps://forms.gle/1diKJFdjxd6AtXVv5\n\n🌐 *Website Resmi:* https://hakunamatataproject.netlify.app\n📞 *Sekretariat WA:* ${contactBankData.phoneDisplay}`;
       const tempArea = document.createElement('textarea');
       tempArea.value = text;
       document.body.appendChild(tempArea);
       tempArea.select();
       document.execCommand('copy');
       document.body.removeChild(tempArea);
-      showToast('Naskah Buletin Edisi Perdana berhasil disalin!');
+      showToast('Naskah Buletin & Tautan Canva berhasil disalin!');
     }
 
     // --- MULTI-PAGE NAVIGATION CONTROLLER ---
