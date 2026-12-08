@@ -1090,12 +1090,442 @@
           </div>
         </div>
 
+        <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-forest-900/10">
+          <button type="button" onclick="loadFromCloud(true)" class="px-4 py-2 rounded-full bg-sand border border-forest-900/20 text-forest-900 text-xs font-bold hover:bg-forest-100 transition">
+            ↻ Tarik Data dari Cloud
+          </button>
+          <button type="button" onclick="saveCloudNamespaceAndSync()" class="px-5 py-2 rounded-full bg-forest-900 text-white text-xs font-extrabold hover:bg-forest-800 transition shadow-xs">
+            ☁️ Simpan Perubahan ke Cloud
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LOGIN ADMIN -->
+  <div id="adminLoginModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-serif text-xl font-bold text-forest-900">🔒 Masuk Mode Admin</h3>
+        <button type="button" onclick="closeModal('adminLoginModal')" class="text-forest-900 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-forest-900/75 mb-4">Masukkan kode sandi pengurus untuk mengaktifkan sakelar Page Donasi, edit data, dan sinkronisasi Cloud.</p>
+      <form onsubmit="verifyAdminPasscode(event)" class="space-y-4">
+        <input type="password" id="adminPasscodeInput" required placeholder="Kode sandi admin..." class="w-full px-4 py-2.5 rounded-xl border border-forest-900/20 bg-sand text-sm" />
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeModal('adminLoginModal')" class="px-4 py-2 rounded-full border text-xs font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white text-xs font-extrabold">Buka Akses</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH / EDIT KARTU DAMPAK -->
+  <div id="impactCardModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="impactCardModalTitle" class="font-serif text-xl font-bold text-forest-900">Edit Kartu Dampak</h3>
+        <button type="button" onclick="closeModal('impactCardModal')" class="text-forest-900 font-bold">✕</button>
+      </div>
+      <form onsubmit="saveImpactCard(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="editImpactCardId" />
+        <div class="grid grid-cols-3 gap-3">
+          <div>
+            <label class="block font-bold mb-1">Ikon Emoji</label>
+            <input type="text" id="icIcon" required class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+          <div class="col-span-2">
+            <label class="block font-bold mb-1">Judul Indikator *</label>
+            <input type="text" id="icLabel" required class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">Angka Dasar</label>
+            <input type="number" id="icBaseValue" value="0" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Satuan (cth: Pohon)</label>
+            <input type="text" id="icUnit" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+        </div>
         <div>
-          <label class="block text-xs font-bold mb-1">Isi Laporan / Ringkasan Kegiatan *</label>
+          <label class="block font-bold mb-1">Sumber Hitung Otomatis</label>
+          <select id="icAutoSource" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand">
+            <option value="scholarship">Otomatis dari Penerima Beasiswa</option>
+            <option value="trees">Otomatis dari Laporan Pohon Ditanam</option>
+            <option value="waste">Otomatis dari Laporan Sampah Diangkut</option>
+            <option value="cities">Otomatis dari Kota Kegiatan</option>
+            <option value="beneficiaries">Otomatis dari Total Penerima Dampak</option>
+            <option value="manual">Manual (Hanya Angka Dasar)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Aksi Saat Kartu Diklik</label>
+          <select id="icLinkAction" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand">
+            <option value="donation_recipients">Buka Profil Penerima Beasiswa</option>
+            <option value="pillar_action">Buka Pilar 3: Action</option>
+            <option value="pillar_academy">Buka Pilar 2: Academy</option>
+            <option value="beneficiary_panel">Buka Rincian Penerima Dampak</option>
+            <option value="news">Buka Berita &amp; Laporan</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Keterangan Singkat</label>
+          <input type="text" id="icSubtext" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('impactCardModal')" class="px-4 py-2 rounded-full border font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white font-bold">Simpan Kartu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT ANGKA DASAR PENERIMA DAMPAK -->
+  <div id="beneficiaryEditModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-xl font-bold text-forest-900">Edit Angka Dasar Penerima Dampak</h3>
+        <button type="button" onclick="closeModal('beneficiaryEditModal')" class="text-forest-900 font-bold">✕</button>
+      </div>
+      <form onsubmit="saveBeneficiaryBase(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold mb-1">Angka Dasar Siswa Diajar Bahasa Inggris</label>
+          <input type="number" id="benBaseEnglish" min="0" value="0" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Angka Dasar Penerima Sosialisasi Lingkungan</label>
+          <input type="number" id="benBaseEnv" min="0" value="0" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Angka Dasar Peserta Pelatihan Lainnya</label>
+          <input type="number" id="benBaseOther" min="0" value="0" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('beneficiaryEditModal')" class="px-4 py-2 rounded-full border font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white font-bold">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT KONTAK & REKENING -->
+  <div id="contactBankModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-xl font-bold text-forest-900">Edit Kontak &amp; Rekening Organisasi</h3>
+        <button type="button" onclick="closeModal('contactBankModal')" class="text-forest-900 font-bold">✕</button>
+      </div>
+      <form onsubmit="saveContactAndBank(event)" class="space-y-3 text-xs">
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">Nomor Telepon / WA Tampil</label>
+            <input type="text" id="cbPhoneDisplay" required class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Nomor WA (Format 628...)</label>
+            <input type="text" id="cbPhoneWa" required class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Email Resmi</label>
+          <input type="email" id="cbEmail" required class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Alamat Sekretariat</label>
+          <input type="text" id="cbAddress" required class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Status Rekening Organisasi</label>
+          <select id="cbBankStatus" onchange="toggleBankFieldsVisibility()" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand">
+            <option value="pending">Dalam Proses Penerbitan</option>
+            <option value="active">Aktif &amp; Siap Menerima Transfer</option>
+          </select>
+        </div>
+        <div id="activeBankFields" class="hidden space-y-3 p-3 rounded-2xl bg-forest-50 border border-forest-700/20">
+          <div>
+            <label class="block font-bold mb-1">Nama Bank</label>
+            <input type="text" id="cbBankName" placeholder="Contoh: Bank Papua / BRI / BNI" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-white" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block font-bold mb-1">Nomor Rekening</label>
+              <input type="text" id="cbAccountNumber" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-white" />
+            </div>
+            <div>
+              <label class="block font-bold mb-1">Atas Nama</label>
+              <input type="text" id="cbAccountHolder" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-white" />
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Catatan Keterangan Rekening</label>
+          <textarea id="cbBankNote" rows="2" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('contactBankModal')" class="px-4 py-2 rounded-full border font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white font-bold">Simpan Perubahan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH / EDIT MITRA -->
+  <div id="partnerModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="partnerModalTitle" class="font-serif text-xl font-bold text-forest-900">Tambah Mitra &amp; Kolaborasi</h3>
+        <button type="button" onclick="closeModal('partnerModal')" class="text-forest-900 font-bold">✕</button>
+      </div>
+      <form onsubmit="savePartner(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="editPartnerId" />
+        <div>
+          <label class="block font-bold mb-1">Nama Lembaga / Komunitas Mitra *</label>
+          <input type="text" id="partnerName" required class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Bidang Kolaborasi *</label>
+          <input type="text" id="partnerRole" required class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Link Website / Instagram Mitra *</label>
+          <input type="url" id="partnerUrl" required placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Unggah Logo Mitra (Opsional)</label>
+          <input type="file" id="partnerLogoFile" accept="image/*" class="w-full text-xs" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('partnerModal')" class="px-4 py-2 rounded-full border font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white font-bold">Simpan Mitra</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: UPLOAD FOTO GALERI -->
+  <div id="galleryModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-xl font-bold text-forest-900">Upload Foto Kegiatan</h3>
+        <button type="button" onclick="closeModal('galleryModal')" class="text-forest-900 font-bold">✕</button>
+      </div>
+      <form onsubmit="saveGalleryPhoto(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold mb-1">Pilih File Foto *</label>
+          <input type="file" id="galleryPhotoFile" accept="image/*" required class="w-full text-xs" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Keterangan Foto *</label>
+          <input type="text" id="galleryCaption" required placeholder="Contoh: Penanaman 50 bibit pohon di SMP Nabire" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Lokasi &amp; Bulan *</label>
+          <input type="text" id="galleryMeta" required placeholder="Contoh: Nabire • Desember 2026" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('galleryModal')" class="px-4 py-2 rounded-full border font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white font-bold">Unggah Foto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH / EDIT PROFIL ANAK ASUH -->
+  <div id="addChildModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="childFormModalTitle" class="font-serif text-xl font-bold text-forest-900">Tambah Profil Anak / Calon Fellow</h3>
+        <button type="button" onclick="closeModal('addChildModal')" class="text-forest-900 font-bold">✕</button>
+      </div>
+      <form onsubmit="saveNewChild(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="editChildId" />
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">Nama Anak / Fellow *</label>
+            <input type="text" id="newChildName" required class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Sekolah / Lembaga Kursus *</label>
+            <input type="text" id="newChildOrigin" required class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">Cita-cita *</label>
+            <input type="text" id="newChildDream" required class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Status Beasiswa</label>
+            <select id="newChildStatus" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand">
+              <option value="funded">✓ Didanai Hakuna Matata</option>
+              <option value="open">♥ Terbuka untuk Sponsor</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">Bulan Mulai Beasiswa</label>
+            <input type="text" id="newChildStartDate" placeholder="Contoh: Desember 2026" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Biaya Pendidikan/Bln (Rp)</label>
+            <input type="number" id="newChildTarget" value="100000" required class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Cerita Singkat &amp; Semangat Belajar *</label>
+          <textarea id="newChildStory" rows="3" required class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand"></textarea>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Foto Anak (Dengan Persetujuan Orang Tua/Sekolah)</label>
+          <input type="file" id="newChildPhoto" accept="image/*" class="w-full text-xs" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('addChildModal')" class="px-4 py-2 rounded-full border font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white font-bold">Simpan Profil</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: DETAIL & RIWAYAT PENYALURAN ANAK -->
+  <div id="childDetailModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="h-48 bg-forest-900 relative shrink-0">
+        <img id="childModalImg" src="" alt="Foto Fellow" class="w-full h-full object-cover" />
+        <button type="button" onclick="closeModal('childDetailModal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 text-white font-bold">✕</button>
+      </div>
+      <div class="p-6 sm:p-7 overflow-y-auto space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="childModalTag" class="px-3 py-1 rounded-full bg-forest-100 text-forest-900 text-xs font-bold"></span>
+          <span id="childModalStartBadge" class="px-3 py-1 rounded-full bg-ocean-100 text-ocean-800 text-xs font-bold"></span>
+        </div>
+        <div>
+          <h3 id="childModalName" class="font-serif text-2xl font-bold text-forest-900"></h3>
+          <p id="childModalMeta" class="text-xs font-bold text-ocean-600 mt-0.5"></p>
+        </div>
+        <p id="childModalStory" class="text-xs sm:text-sm text-forest-900/85 leading-relaxed"></p>
+
+        <div class="pt-3 border-t border-forest-900/10">
+          <h4 class="font-serif text-base font-bold text-forest-900 mb-2">Riwayat Penyaluran Langsung ke Sekolah/Kursus</h4>
+          <div id="childModalTimeline" class="space-y-2"></div>
+        </div>
+
+        <form onsubmit="saveChildProgressUpdate(event)" class="admin-only p-4 rounded-2xl bg-sand border border-forest-900/10 space-y-2.5 text-xs">
+          <div class="font-extrabold text-forest-900">+ Catat Penyaluran Bulanan Baru (Admin)</div>
+          <div class="grid sm:grid-cols-2 gap-2">
+            <input type="text" id="updateDateInput" required placeholder="Bulan & Tahun (cth: Januari 2027)" class="px-3 py-2 rounded-xl border border-forest-900/20 bg-white" />
+            <input type="text" id="updateAmountInput" required placeholder="Nominal (cth: Rp 100.000 ke BPEC)" class="px-3 py-2 rounded-xl border border-forest-900/20 bg-white" />
+          </div>
+          <input type="text" id="updateNoteInput" required placeholder="Catatan perkembangan belajar..." class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-white" />
+          <button type="submit" class="px-4 py-2 rounded-full bg-forest-900 text-white font-bold">Simpan Catatan Penyaluran</button>
+        </form>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeModal('childDetailModal')" class="px-4 py-2 rounded-full border text-xs font-bold">Tutup</button>
+          <button type="button" id="childModalSelectBtn" class="donation-nav-item px-5 py-2 rounded-full bg-sun-500 text-forest-950 text-xs font-extrabold">♥ Dukung Pendidikan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT PENGURUS -->
+  <div id="editTeamModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-serif text-xl font-bold text-forest-900">Edit Data Pengurus</h3>
+        <button type="button" onclick="closeModal('editTeamModal')" class="text-forest-900 font-bold">✕</button>
+      </div>
+      <form onsubmit="saveTeamMemberEdit(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="editTeamId" />
+        <div>
+          <label class="block font-bold mb-1">Jabatan / Divisi *</label>
+          <input type="text" id="editTeamRole" required class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Nama Pengurus *</label>
+          <input type="text" id="editTeamName" required class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Deskripsi Tugas *</label>
+          <textarea id="editTeamBio" rows="3" required class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-sand"></textarea>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Ganti Foto Pengurus (Opsional)</label>
+          <input type="file" id="editTeamPhotoFile" accept="image/*" class="w-full text-xs" />
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeModal('editTeamModal')" class="px-4 py-2 rounded-full border font-bold">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-full bg-forest-900 text-white font-bold">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: TAMBAH / EDIT BERITA & KEGIATAN -->
+  <div id="newsModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="newsModalTitle" class="font-serif text-xl font-bold text-forest-900">Tambah Berita &amp; Kegiatan Pilar</h3>
+        <button type="button" onclick="closeModal('newsModal')" class="text-forest-900 font-bold">✕</button>
+      </div>
+      <form onsubmit="saveNews(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="editNewsId" />
+        <div>
+          <label class="block font-bold mb-1">Judul Kegiatan / Berita *</label>
+          <input type="text" id="newsTitle" required class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">Bulan &amp; Tahun *</label>
+            <input type="text" id="newsMonth" required placeholder="Contoh: Desember 2026" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">Kategori Pilar *</label>
+            <select id="newsCategory" class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand">
+              <option value="Hakuna Matata Scholarship">Pilar 1: Hakuna Matata Scholarship</option>
+              <option value="Hakuna Matata Academy">Pilar 2: Hakuna Matata Academy</option>
+              <option value="Hakuna Matata Action">Pilar 3: Hakuna Matata Action</option>
+            </select>
+          </div>
+        </div>
+        <div class="p-3 rounded-2xl bg-forest-50 border border-forest-700/20 space-y-2">
+          <div class="font-extrabold text-forest-900">Metrik Dampak Otomatis (Opsional, Isi Angka jika Ada)</div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[11px] font-bold">Kota / Wilayah</label>
+              <input type="text" id="newsCity" value="Nabire" class="w-full px-2.5 py-1.5 rounded-lg border border-forest-900/20 bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold">🌳 Pohon Ditanam</label>
+              <input type="number" id="newsTrees" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-forest-900/20 bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold">♻️ Sampah (kg)</label>
+              <input type="number" id="newsWaste" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-forest-900/20 bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold">🗣️ Siswa B. Inggris</label>
+              <input type="number" id="newsEnglishStudents" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-forest-900/20 bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold">🌿 Sosialisasi Lingk.</label>
+              <input type="number" id="newsEnvStudents" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-forest-900/20 bg-white" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold">🛠️ Pelatihan Lainnya</label>
+              <input type="number" id="newsOtherTrainees" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-forest-900/20 bg-white" />
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold mb-1">Isi Laporan / Ringkasan Kegiatan *</label>
           <textarea id="newsContent" rows="4" required class="w-full px-3.5 py-2 rounded-xl border border-forest-900/20 bg-sand"></textarea>
         </div>
         <div>
-          <label class="block text-xs font-bold mb-1">Foto Kegiatan (Opsional)</label>
+          <label class="block font-bold mb-1">Foto Kegiatan (Opsional)</label>
           <input type="file" id="newsImage" accept="image/*" class="w-full text-xs" />
         </div>
         <div class="flex justify-end gap-2 pt-3">
@@ -1749,6 +2179,25 @@
       }
       openCloudSettingsModal();
       showToast('Kembali menggunakan konfigurasi Supabase utama proyek Anda.');
+    }
+
+    async function applyCustomSupabaseConfig() {
+      const urlVal = document.getElementById('supabaseUrlInput').value.trim();
+      const keyVal = document.getElementById('supabaseKeyInput').value.trim();
+      if (!urlVal || !keyVal) {
+        showToast('Isi URL Supabase dan Anon Public Key terlebih dahulu.');
+        return;
+      }
+      localStorage.setItem('hm_supabase_url', urlVal);
+      localStorage.setItem('hm_supabase_key', keyVal);
+      if (typeof window.initCloudConnection === 'function') {
+        const ok = await window.initCloudConnection();
+        if (ok) {
+          showToast('✅ Berhasil terhubung ke Supabase! Silakan klik "☁️ Simpan Perubahan ke Cloud".');
+        } else {
+          showToast('⚠️ Terhubung ke proyek Supabase, tetapi tabel SQL perlu dijalankan (klik tombol Run di SQL Editor Supabase).');
+        }
+      }
     }
 
     async function saveCloudNamespaceAndSync() {
