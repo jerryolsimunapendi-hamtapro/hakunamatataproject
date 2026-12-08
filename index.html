@@ -1069,14 +1069,17 @@
         </div>
 
         <div class="p-4 rounded-2xl bg-ocean-100/40 border border-ocean-600/20 space-y-2.5">
-          <label class="block text-xs font-extrabold text-ocean-800">2. Koneksi Cloud Mandiri (Untuk Website Netlify / Publik)</label>
+          <label class="block text-xs font-extrabold text-ocean-800">2. Koneksi Database Supabase (Tertanam Permanen)</label>
           <p class="text-[11px] text-forest-900/80 leading-relaxed">
-            Agar perubahan dari laptop otomatis muncul di HP dan pengunjung website Netlify, tempelkan objek <code>firebaseConfig</code> (JSON) proyek Anda di bawah ini satu kali:
+            Website ini sudah terhubung langsung ke proyek Supabase <code>wekhkchdlwffwdbpljks</code> sehingga laptop, HP, dan pengunjung website Netlify otomatis sinkron.
           </p>
-          <textarea id="customFirebaseConfigInput" rows="4" placeholder='{"apiKey": "...", "authDomain": "...", "projectId": "...", "storageBucket": "...", "messagingSenderId": "...", "appId": "..."}' class="w-full p-2.5 rounded-xl border border-forest-900/20 bg-white text-[11px] font-mono"></textarea>
+          <div class="space-y-2">
+            <input type="text" id="supabaseUrlInput" placeholder="https://wekhkchdlwffwdbpljks.supabase.co" class="w-full px-3 py-2 rounded-xl border border-forest-900/20 bg-white text-[11px] font-mono" />
+            <textarea id="supabaseKeyInput" rows="3" placeholder="Anon Public Key (eyJ...)" class="w-full p-2.5 rounded-xl border border-forest-900/20 bg-white text-[11px] font-mono"></textarea>
+          </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <button type="button" onclick="clearCustomFirebaseConfig()" class="text-[11px] font-bold text-red-700 hover:underline">Reset Konfigurasi</button>
-            <button type="button" onclick="applyCustomFirebaseConfig()" class="px-4 py-1.5 rounded-full bg-ocean-600 text-white text-xs font-bold hover:bg-ocean-800 transition">
+            <button type="button" onclick="resetDefaultSupabaseConfig()" class="text-[11px] font-bold text-ocean-800 hover:underline">Gunakan Config Bawaan</button>
+            <button type="button" onclick="applyCustomSupabaseConfig()" class="px-4 py-1.5 rounded-full bg-ocean-600 text-white text-xs font-bold hover:bg-ocean-800 transition">
               🔌 Hubungkan &amp; Simpan Konfigurasi
             </button>
           </div>
@@ -1504,356 +1507,144 @@
               <input type="number" id="newsTrees" min="0" value="0" class="w-full px-3 py-1.5 rounded-xl border border-forest-900/20 bg-white text-xs" />
             </div>
             <div>
-  <!-- FIREBASE CLOUD SDK (MODULAR) + REAL-TIME CROSS-DEVICE SYNC -->
+  <!-- SUPABASE CLOUD SDK + REAL-TIME CROSS-DEVICE SYNC -->
   <script type="module">
-    import { initializeApp, getApps, deleteApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let unsubscribeSnapshot = null;
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'hamtapro-web';
+    const DEFAULT_SUPABASE_URL = "https://wekhkchdlwffwdbpljks.supabase.co";
+    const DEFAULT_SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indla2hrY2hkbHdmZndkYnBsamtzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MDQ4MzEsImV4cCI6MjExMjA4MDgzMX0.Lvpo1UHcw_72Y0N9hhkMSe0kwhP94gclCp9VG3ahlwc";
 
-    function resolveFirebaseConfig() {
-      const savedCustom = localStorage.getItem('hm_custom_firebase_config');
-      if (savedCustom) {
-        try {
-          const parsed = JSON.parse(savedCustom);
-          if (parsed && parsed.apiKey && parsed.projectId) {
-            return { config: parsed, source: 'custom' };
-          }
-        } catch (e) {
-          console.warn('Invalid custom firebase config JSON');
-        }
+    let supabase = null;
+    let realtimeChannel = null;
+
+    function resolveSupabaseConfig() {
+      const savedUrl = localStorage.getItem('hm_supabase_url');
+      const savedKey = localStorage.getItem('hm_supabase_key');
+      if (savedUrl && savedKey) {
+        return { url: savedUrl, key: savedKey };
       }
-      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-        try {
-          return { config: JSON.parse(__firebase_config), source: 'env' };
-        } catch (e) {
-          console.warn('Invalid env firebase config');
-        }
-      }
-      return null;
+      return { url: DEFAULT_SUPABASE_URL, key: DEFAULT_SUPABASE_ANON_KEY };
     }
 
     function startRealtimeListener(namespace) {
-      if (!db || !currentUser) return;
-      if (typeof unsubscribeSnapshot === 'function') {
-        unsubscribeSnapshot();
-        unsubscribeSnapshot = null;
+      if (!supabase) return;
+      if (realtimeChannel) {
+        supabase.removeChannel(realtimeChannel);
+        realtimeChannel = null;
       }
-      const safeNs = (namespace || 'hamtapro-nabire-official').replace(/[^a-zA-Z0-9_-]/g, '_');
-      const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'hamtapro_site_state', safeNs);
+      const safeNs = (namespace || 'hamtapro-nabire-official').trim();
 
-      unsubscribeSnapshot = onSnapshot(
-        siteDocRef,
-        (snap) => {
-          if (snap.exists() && typeof window.applyCloudPayloadToUI === 'function') {
-            window.applyCloudPayloadToUI(snap.data(), false);
+      realtimeChannel = supabase
+        .channel('hamtapro-sync-' + safeNs)
+        .on(
+          'postgres_changes',
+          {
+            event: '*',
+            schema: 'public',
+            table: 'hamtapro_site_state',
+            filter: `id=eq.${safeNs}`
+          },
+          (payload) => {
+            if (payload && payload.new && payload.new.state && typeof window.applyCloudPayloadToUI === 'function') {
+              window.applyCloudPayloadToUI(payload.new.state, false);
+            }
           }
-        },
-        (error) => {
-          console.error('Realtime sync listener error:', error);
-        }
-      );
+        )
+        .subscribe();
     }
 
     window.initCloudConnection = async function () {
       try {
-        const resolved = resolveFirebaseConfig();
-        if (!resolved) {
-          window._cloudAvailable = false;
+        const cfg = resolveSupabaseConfig();
+        supabase = createClient(cfg.url, cfg.key);
+        const ns = localStorage.getItem('hm_cloud_ns') || 'hamtapro-nabire-official';
+
+        // Test connection & pull initial cloud state automatically for visitors & mobile
+        const { data, error } = await supabase
+          .from('hamtapro_site_state')
+          .select('state, updated_at')
+          .eq('id', ns)
+          .maybeSingle();
+
+        if (error) {
+          console.warn('Supabase table check:', error.message);
+          window._cloudAvailable = true;
           if (typeof window.updateCloudStatusUI === 'function') {
-            window.updateCloudStatusUI('offline', '⚠️ Belum Terhubung Cloud (Lokal)');
+            window.updateCloudStatusUI('needs_table', '⚠️ Cloud Terhubung (Perlu Setup Tabel SQL 1x)');
           }
           return false;
         }
 
-        const existingApps = getApps();
-        for (const existing of existingApps) {
-          await deleteApp(existing);
+        window._cloudAvailable = true;
+        if (typeof window.updateCloudStatusUI === 'function') {
+          window.updateCloudStatusUI('connected', '☁️ Supabase Cloud Aktif (Sinkron)');
         }
 
-        const app = initializeApp(resolved.config);
-        db = getFirestore(app);
-        auth = getAuth(app);
-
-        if (resolved.source === 'env' && typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
+        if (data && data.state && typeof window.applyCloudPayloadToUI === 'function') {
+          window.applyCloudPayloadToUI({ ...data.state, updatedAt: data.updated_at }, false);
         }
-        currentUser = auth.currentUser;
-        window._cloudAvailable = Boolean(db && currentUser);
 
-        if (window._cloudAvailable) {
-          const ns = localStorage.getItem('hm_cloud_ns') || 'hamtapro-nabire-official';
-          if (typeof window.updateCloudStatusUI === 'function') {
-            window.updateCloudStatusUI('connected', '☁️ Cloud Aktif (Sinkron Lintas Perangkat)');
-          }
-          startRealtimeListener(ns);
-          return true;
-        }
-        return false;
+        startRealtimeListener(ns);
+        return true;
       } catch (err) {
-        console.error('Cloud connection error:', err);
+        console.error('Supabase connection error:', err);
         window._cloudAvailable = false;
         if (typeof window.updateCloudStatusUI === 'function') {
-          window.updateCloudStatusUI('error', '⚠️ Gagal Koneksi Cloud (Cek Config)');
+          window.updateCloudStatusUI('error', '⚠️ Gagal Koneksi Supabase');
         }
         return false;
       }
     };
 
     window.pushStateToCloud = async function (payload, namespace) {
-      if (!db || !currentUser) return false;
-      const safeNs = (namespace || 'hamtapro-nabire-official').replace(/[^a-zA-Z0-9_-]/g, '_');
-      const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'hamtapro_site_state', safeNs);
-      await setDoc(siteDocRef, {
-        ...payload,
-        updatedAt: new Date().toISOString()
-      });
+      if (!supabase) return false;
+      const safeNs = (namespace || 'hamtapro-nabire-official').trim();
+      const nowIso = new Date().toISOString();
+
+      const { error } = await supabase
+        .from('hamtapro_site_state')
+        .upsert(
+          {
+            id: safeNs,
+            state: { ...payload, updatedAt: nowIso },
+            updated_at: nowIso
+          },
+          { onConflict: 'id' }
+        );
+
+      if (error) {
+        console.error('Supabase save error:', error);
+        throw new Error(error.message);
+      }
+
+      if (typeof window.updateCloudStatusUI === 'function') {
+        window.updateCloudStatusUI('connected', '☁️ Supabase Cloud Aktif (Sinkron)');
+      }
       startRealtimeListener(safeNs);
       return true;
     };
 
     window.fetchStateFromCloud = async function (namespace) {
-      if (!db || !currentUser) return null;
-      const safeNs = (namespace || 'hamtapro-nabire-official').replace(/[^a-zA-Z0-9_-]/g, '_');
-      const siteDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'hamtapro_site_state', safeNs);
-      const snap = await getDoc(siteDocRef);
-      return snap.exists() ? snap.data() : null;
+      if (!supabase) return null;
+      const safeNs = (namespace || 'hamtapro-nabire-official').trim();
+      const { data, error } = await supabase
+        .from('hamtapro_site_state')
+        .select('state, updated_at')
+        .eq('id', safeNs)
+        .maybeSingle();
+
+      if (error) {
+        console.error('Supabase fetch error:', error);
+        throw new Error(error.message);
+      }
+      return data && data.state ? { ...data.state, updatedAt: data.updated_at } : null;
     };
 
     window.initCloudConnection();
   </script>
 
   <script>
-    // --- HELPER: TOAST NOTIFICATION & IMAGE COMPRESSION ---
-    function showToast(msg) {
-      const banner = document.getElementById('toastBanner');
-      if (!banner) return;
-      document.getElementById('toastMessage').textContent = msg;
-      banner.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => banner.classList.add('hidden'), 4200);
-    }
-
-    function compressImageFile(file, maxWidth, callback) {
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        const img = new Image();
-        img.onload = function () {
-          const canvas = document.createElement('canvas');
-          let w = img.width;
-          let h = img.height;
-          if (w > maxWidth) {
-            h = Math.round((h * maxWidth) / w);
-            w = maxWidth;
-          }
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          callback(canvas.toDataURL('image/jpeg', 0.78));
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    // --- DEFAULT DATA ---
-    const defaultImpactCards = [
-      {
-        id: 'ic-scholarship',
-        icon: '🎓',
-        label: 'Penerima Beasiswa',
-        baseValue: 0,
-        unit: 'Fellow',
-        autoSource: 'scholarship',
-        linkAction: 'donation_recipients',
-        subtext: 'Klik untuk lihat profil penerima'
-      },
-      {
-        id: 'ic-trees',
-        icon: '🌳',
-        label: 'Pohon Berhasil Ditanam',
-        baseValue: 1000,
-        unit: 'Pohon',
-        autoSource: 'trees',
-        linkAction: 'pillar_action',
-        subtext: 'Rekam jejak PTS Nabire & Aksi'
-      },
-      {
-        id: 'ic-waste',
-        icon: '♻️',
-        label: 'Sampah Diangkut',
-        baseValue: 0,
-        unit: 'kg',
-        autoSource: 'waste',
-        linkAction: 'pillar_action',
-        subtext: 'Aksi bersih pesisir & sekolah'
-      },
-      {
-        id: 'ic-cities',
-        icon: '📍',
-        label: 'Kota / Wilayah Dijangkau',
-        baseValue: 1,
-        unit: 'Kota',
-        autoSource: 'cities',
-        linkAction: 'news',
-        subtext: 'Pusat gerakan di Nabire & sekitar'
-      },
-      {
-        id: 'ic-beneficiaries',
-        icon: '🤝',
-        label: 'Total Penerima Dampak',
-        baseValue: 0,
-        unit: 'Orang',
-        autoSource: 'beneficiaries',
-        linkAction: 'beneficiary_panel',
-        subtext: 'Klik untuk rincian per kategori →'
-      }
-    ];
-
-    const defaultBeneficiaryBase = {
-      englishStudents: 0,
-      envStudents: 0,
-      otherTrainees: 0
-    };
-
-    const defaultContactAndBank = {
-      phoneDisplay: '+62 852-5500-0731',
-      phoneWa: '6285255000731',
-      email: 'jerryoliversimunapendi1@gmail.com',
-      address: 'KPR Nabarua, Blok D No. 9, Nabire, Central Papua',
-      bankStatus: 'pending',
-      bankName: '',
-      accountNumber: '',
-      accountHolder: 'Hakuna Matata Project',
-      bankNote: 'Demi menjamin akuntabilitas penuh dan tata kelola keuangan yang transparan, rekening resmi atas nama Hakuna Matata Project akan dibuka segera setelah pengesahan dokumen administrasi organisasi selesai.'
-    };
-
-    const defaultPartners = [
-      {
-        id: 'partner-ymhp',
-        name: 'Yayasan Mutiara Hitam Papua (YMHP)',
-        role: 'Mitra Pendidikan & Pengembangan Masyarakat',
-        url: 'https://www.instagram.com/mutiarahitampapua/',
-        logo: ''
-      },
-      {
-        id: 'partner-bpn',
-        name: 'Black Pearl Network (BPN) Australia',
-        role: 'Jejaring Pertukaran Pemuda & Mentorship',
-        url: 'https://www.blackpearlnetwork.org.au/',
-        logo: ''
-      },
-      {
-        id: 'partner-pts',
-        name: 'Papua Trada Sampah (PTS) Nabire',
-        role: 'Kolaborator Konservasi & Aksi Lingkungan',
-        url: 'https://www.instagram.com/papuatradasampah/',
-        logo: ''
-      },
-      {
-        id: 'partner-jerrless',
-        name: 'Jerrless Eco-Literacy & Publications',
-        role: 'Media Publikasi & Literasi Lingkungan',
-        url: 'https://jerrless.blogspot.com',
-        logo: ''
-      }
-    ];
-
-    const defaultGallery = [];
-    const defaultChildren = [
-      {
-        id: 'fellow-farissa',
-        name: 'Farissa Fulgencia Pytorsienna Kayoi',
-        origin: 'BPEC Nabire (Kelas Beginner A)',
-        dream: 'Dokter Spesialis Anak',
-        status: 'funded',
-        startDate: 'Desember 2026',
-        target: 100000,
-        story: 'Farissa adalah siswi kelas 2 SD di Nabire yang memiliki semangat belajar luar biasa. Karena sudah mahir membaca sejak TK, ia berani mengikuti kelas Bahasa Inggris di BPEC Nabire yang umumnya diperuntukkan bagi siswa kelas 3 SD ke atas—dan berhasil meraih nilai 90 pada ujian akhir semester (hanya salah 2 dari 25 soal). Bercita-cita menjadi dokter spesialis anak serta menjadi garam dan terang di Tanah Papua, biaya kursus Farissa (Rp 100.000/bulan) dibayarkan langsung oleh Hakuna Matata Scholarship ke lembaga kursus BPEC Nabire.',
-        image: 'https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=800&q=85',
-        updates: [
-          {
-            date: 'Desember 2026',
-            amount: 'Rp 100.000 (Pembayaran Langsung ke BPEC Nabire)',
-            note: 'Penyaluran perdana biaya kursus Kelas Beginner A. Farissa meraih nilai 90 pada ujian akhir semester (salah 2 dari 25 soal).'
-          }
-        ]
-      }
-    ];
-    const defaultDonors = [];
-    const defaultNews = [];
-
-    const defaultTeam = [
-      {
-        id: 'team-1',
-        role: 'Founders / Board of Trustees',
-        name: 'Jerry & Welly',
-        bio: 'Menetapkan arah strategis organisasi, pengawasan tata kelola, dan menjaga keselarasan visi jangka panjang.',
-        photo: ''
-      },
-      {
-        id: 'team-2',
-        role: 'Executive Director / Chairman',
-        name: 'Jerry Oliver Simunapendi',
-        bio: 'Memimpin operasional harian, representasi eksternal, supervisi lintas divisi, dan koordinasi kemitraan.',
-        photo: ''
-      },
-      {
-        id: 'team-3',
-        role: 'Secretary',
-        name: 'Wilhelmina Anes, S.Pd.',
-        bio: 'Administrasi umum, kepatuhan legalitas Kesbangpol, dokumentasi resmi, korespondensi, dan pelaporan.',
-        photo: ''
-      },
-      {
-        id: 'team-4',
-        role: 'Treasurer / Finance Lead',
-        name: 'Divisi Keuangan & Audit',
-        bio: 'Pengelolaan arus kas, audit internal, serta pelaporan keuangan transparan bagi donor dan publik.',
-        photo: ''
-      },
-      {
-        id: 'team-5',
-        role: 'Education & Scholarship Division',
-        name: 'Divisi Pendidikan & Beasiswa',
-        bio: 'Seleksi Fellow, kurikulum bahasa Inggris aktif, modul eko-literasi, dan pelatihan riset lokal.',
-        photo: ''
-      },
-      {
-        id: 'team-6',
-        role: 'Conservation & Community Action',
-        name: 'Divisi Konservasi & Aksi Kampung',
-        bio: 'Penanaman pohon (target hidup ≥80%), pengelolaan sampah, dan program pemberdayaan ekonomi kampung.',
-        photo: ''
-      }
-    ];
-
-    // --- GLOBAL STATE INITIALIZATION ---
-    let donationPageEnabled = localStorage.getItem('hm_donation_enabled') !== 'false';
-    let impactCardsList = JSON.parse(localStorage.getItem('hm_impact_cards') || 'null') || JSON.parse(JSON.stringify(defaultImpactCards));
-    let beneficiaryBase = JSON.parse(localStorage.getItem('hm_beneficiary_base') || 'null') || JSON.parse(JSON.stringify(defaultBeneficiaryBase));
-    let contactBankData = JSON.parse(localStorage.getItem('hm_contact_bank') || 'null') || JSON.parse(JSON.stringify(defaultContactAndBank));
-    let partnersList = JSON.parse(localStorage.getItem('hm_partners') || 'null') || JSON.parse(JSON.stringify(defaultPartners));
-    let galleryList = JSON.parse(localStorage.getItem('hm_gallery') || 'null') || JSON.parse(JSON.stringify(defaultGallery));
-    let childrenList = JSON.parse(localStorage.getItem('hm_children') || 'null') || JSON.parse(JSON.stringify(defaultChildren));
-    let donorsList = JSON.parse(localStorage.getItem('hm_donors') || 'null') || JSON.parse(JSON.stringify(defaultDonors));
-    let newsList = JSON.parse(localStorage.getItem('hm_news') || 'null') || JSON.parse(JSON.stringify(defaultNews));
-    let teamList = JSON.parse(localStorage.getItem('hm_team') || 'null') || JSON.parse(JSON.stringify(defaultTeam));
-    let subscribersList = JSON.parse(localStorage.getItem('hm_subscribers') || '[]');
-
-    let currentPage = 'home';
-    let activePillarKey = null;
-    let activeChildId = null;
-    let manageMode = false;
-
+// ... existing code ... -->
     // --- CLOUD SYNC & DONATION PAGE TOGGLE CONTROLLERS ---
     window.updateCloudStatusUI = function (status, label) {
       const badge = document.getElementById('cloudStatusBadge');
@@ -1866,228 +1657,30 @@
       }
       if (modalDetail) {
         if (status === 'connected') {
-          modalDetail.textContent = '✅ Terhubung aktif! Setiap perubahan yang Anda simpan ke Cloud akan langsung tersinkron ke HP dan perangkat lain secara otomatis.';
-        } else if (status === 'offline') {
-          modalDetail.textContent = '⚠️ Belum ada konfigurasi Cloud eksternal yang dipasang. Saat ini perubahan baru tersimpan di memori browser perangkat ini saja. Tempelkan konfigurasi proyek Anda pada langkah ke-2 di bawah agar laptop dan HP selalu sinkron.';
+          modalDetail.textContent = '✅ Terhubung aktif ke Supabase (wekhkchdlwffwdbpljks)! Setiap perubahan yang Anda simpan ke Cloud akan langsung tersinkron ke HP dan pengunjung Netlify secara otomatis.';
+        } else if (status === 'needs_table') {
+          modalDetail.textContent = '⚠️ Proyek Supabase sudah terhubung, tetapi tabel "hamtapro_site_state" belum dibuat di SQL Editor Supabase. Jalankan perintah SQL setup sekali saja agar penyimpanan aktif.';
         } else {
-          modalDetail.textContent = '⚠️ Koneksi Cloud gagal. Periksa kembali format JSON konfigurasi proyek Anda.';
+          modalDetail.textContent = '⚠️ Koneksi Supabase terganggu. Periksa URL dan Anon Public Key proyek Anda.';
         }
       }
     };
-
-    window.applyCloudPayloadToUI = function (data, notify = false) {
-      if (!data) return;
-      if (typeof data.donationPageEnabled === 'boolean') {
-        donationPageEnabled = data.donationPageEnabled;
-        localStorage.setItem('hm_donation_enabled', String(donationPageEnabled));
-      }
-      if (Array.isArray(data.impactCards)) {
-        impactCardsList = data.impactCards;
-        localStorage.setItem('hm_impact_cards', JSON.stringify(impactCardsList));
-      }
-      if (data.beneficiaryBase) {
-        beneficiaryBase = data.beneficiaryBase;
-        localStorage.setItem('hm_beneficiary_base', JSON.stringify(beneficiaryBase));
-      }
-      if (data.contactBank) {
-        contactBankData = data.contactBank;
-        localStorage.setItem('hm_contact_bank', JSON.stringify(contactBankData));
-      }
-      if (Array.isArray(data.partners)) {
-        partnersList = data.partners;
-        localStorage.setItem('hm_partners', JSON.stringify(partnersList));
-      }
-      if (Array.isArray(data.gallery)) {
-        galleryList = data.gallery;
-        localStorage.setItem('hm_gallery', JSON.stringify(galleryList));
-      }
-      if (Array.isArray(data.children)) {
-        childrenList = data.children;
-        localStorage.setItem('hm_children', JSON.stringify(childrenList));
-      }
-      if (Array.isArray(data.donors)) {
-        donorsList = data.donors;
-        localStorage.setItem('hm_donors', JSON.stringify(donorsList));
-      }
-      if (Array.isArray(data.news)) {
-        newsList = data.news;
-        localStorage.setItem('hm_news', JSON.stringify(newsList));
-      }
-      if (Array.isArray(data.team)) {
-        teamList = data.team;
-        localStorage.setItem('hm_team', JSON.stringify(teamList));
-      }
-      if (Array.isArray(data.subscribers)) {
-        subscribersList = data.subscribers;
-        localStorage.setItem('hm_subscribers', JSON.stringify(subscribersList));
-      }
-      if (data.customLogo) {
-        localStorage.setItem('hm_custom_logo', data.customLogo);
-        applyCustomLogo(data.customLogo);
-      }
-      if (data.dashboardCover) {
-        localStorage.setItem('hm_dashboard_cover', data.dashboardCover);
-        const cov = document.getElementById('dashboardCoverImg');
-        if (cov) cov.src = data.dashboardCover;
-      }
-      if (data.canvaUrl) {
-        localStorage.setItem('hm_canva_bulletin_url', data.canvaUrl);
-        applyCanvaLink();
-      }
-      if (data.updatedAt) {
-        const lastEl = document.getElementById('cloudLastSyncText');
-        if (lastEl) lastEl.textContent = 'Terakhir disinkronkan: ' + new Date(data.updatedAt).toLocaleString('id-ID');
-      }
-
-      applyDonationPageState();
-      renderImpactCards();
-      renderContactAndBank();
-      renderPartners();
-      renderGallery();
-      renderChildren();
-      renderDonors();
-      renderNews();
-      renderTeam();
-      renderSubscribers();
-      clearUnsaved();
-
-      if (notify) showToast('☁️ Tampilan berhasil disinkronkan dari Cloud!');
-    };
-
-    function markUnsaved() {
-      const ind = document.getElementById('unsavedIndicator');
-      if (ind) ind.classList.remove('hidden');
-    }
-
-    function clearUnsaved() {
-      const ind = document.getElementById('unsavedIndicator');
-      if (ind) ind.classList.add('hidden');
-    }
-
-    function applyDonationPageState() {
-      document.body.classList.toggle('donation-disabled', !donationPageEnabled);
-      const sw = document.getElementById('donationToggleSwitch');
-      const knob = document.getElementById('donationToggleKnob');
-      const lbl = document.getElementById('donationToggleLabel');
-      const overviewGrid = document.getElementById('homeOverviewGrid');
-
-      if (sw) sw.setAttribute('aria-checked', String(donationPageEnabled));
-      if (sw && knob && lbl) {
-        if (donationPageEnabled) {
-          sw.classList.remove('bg-white/25');
-          sw.classList.add('bg-forest-700');
-          knob.classList.remove('translate-x-0');
-          knob.classList.add('translate-x-5');
-          lbl.textContent = 'Aktif';
-          lbl.className = 'text-xs font-extrabold text-sun-400 min-w-[58px]';
-        } else {
-          sw.classList.remove('bg-forest-700');
-          sw.classList.add('bg-white/25');
-          knob.classList.remove('translate-x-5');
-          knob.classList.add('translate-x-0');
-          lbl.textContent = 'Nonaktif';
-          lbl.className = 'text-xs font-extrabold text-white/60 min-w-[58px]';
-        }
-      }
-
-      if (overviewGrid) {
-        overviewGrid.classList.toggle('lg:grid-cols-3', !donationPageEnabled);
-        overviewGrid.classList.toggle('lg:grid-cols-4', donationPageEnabled);
-      }
-
-      if (!donationPageEnabled && currentPage === 'donation') {
-        switchPage('home');
-      }
-    }
-
-    function toggleDonationPage() {
-      donationPageEnabled = !donationPageEnabled;
-      localStorage.setItem('hm_donation_enabled', String(donationPageEnabled));
-      applyDonationPageState();
-      markUnsaved();
-      showToast(
-        donationPageEnabled
-          ? '💚 Page Donasi DIAKTIFKAN. Klik "☁️ Simpan ke Cloud" untuk menerapkan ke publik.'
-          : '🔒 Page Donasi DINONAKTIFKAN sementara. Klik "☁️ Simpan ke Cloud" untuk menyimpan.'
-      );
-    }
-
-    window.pullStateFromCloud = async function (notify = true) {
-      try {
-        if (typeof window.fetchStateFromCloud !== 'function' || !window._cloudAvailable) {
-          if (notify) showToast('⚠️ Hubungkan konfigurasi Cloud terlebih dahulu di menu ⚙️ Cloud.');
-          return false;
-        }
-        const nsInput = document.getElementById('cloudNamespaceInput');
-        const ns = (nsInput && nsInput.value.trim()) || localStorage.getItem('hm_cloud_ns') || 'hamtapro-nabire-official';
-        const data = await window.fetchStateFromCloud(ns);
-        if (!data) {
-          if (notify) showToast('Belum ada data di Cloud. Klik "☁️ Simpan ke Cloud" dari laptop Anda terlebih dahulu.');
-          return false;
-        }
-        window.applyCloudPayloadToUI(data, notify);
-        return true;
-      } catch (err) {
-        console.error('Pull cloud error:', err);
-        if (notify) showToast('Gagal memuat data dari Cloud.');
-        return false;
-      }
-    };
-
-    async function loadFromCloud(notify = true) {
-      return window.pullStateFromCloud(notify);
-    }
-
-    async function saveAllToCloud(notify = true) {
-      const btn = document.getElementById('saveToCloudBtn');
-      if (btn) {
-        btn.disabled = true;
-        btn.innerHTML = '<span>⏳ Menyimpan...</span>';
-      }
-
-      const payload = {
-        donationPageEnabled,
-        impactCards: impactCardsList,
-        beneficiaryBase,
-        contactBank: contactBankData,
-        partners: partnersList,
-        gallery: galleryList,
-        children: childrenList,
-        donors: donorsList,
-        news: newsList,
-        team: teamList,
-        subscribers: subscribersList,
-        customLogo: localStorage.getItem('hm_custom_logo') || '',
-        dashboardCover: localStorage.getItem('hm_dashboard_cover') || '',
-        canvaUrl: localStorage.getItem('hm_canva_bulletin_url') || ''
-      };
-
-      try {
-        const nsInput = document.getElementById('cloudNamespaceInput');
-        const ns = (nsInput && nsInput.value.trim()) || localStorage.getItem('hm_cloud_ns') || 'hamtapro-nabire-official';
-        localStorage.setItem('hm_cloud_ns', ns);
-
-        let synced = false;
-        if (typeof window.pushStateToCloud === 'function' && window._cloudAvailable) {
-          synced = await window.pushStateToCloud(payload, ns);
-        }
-
-        const nowLabel = new Date().toLocaleString('id-ID');
-        const lastEl = document.getElementById('cloudLastSyncText');
-        if (lastEl) lastEl.textContent = 'Terakhir disimpan: ' + nowLabel;
-
+// ... existing code ... -->
         if (synced) {
           clearUnsaved();
-          if (notify) showToast('☁️ Berhasil disimpan ke Cloud! Sekarang HP & perangkat lain akan menampilkan tampilan yang sama.');
+          if (notify) showToast('☁️ Berhasil disimpan ke Supabase Cloud! Sekarang HP & pengunjung Netlify akan menampilkan tampilan yang sama.');
         } else {
           if (notify) {
-            showToast('⚠️ Belum terhubung ke Cloud eksternal! Buka menu "⚙️ Cloud" untuk menempelkan konfigurasi proyek agar sinkron ke HP.');
+            showToast('⚠️ Belum terhubung ke Cloud! Buka menu "⚙️ Cloud" untuk memeriksa koneksi.');
             openCloudSettingsModal();
           }
         }
       } catch (err) {
         console.error('Save cloud error:', err);
-        if (notify) showToast('⚠️ Gagal menyinkronkan ke Cloud. Periksa aturan akses database Anda.');
+        if (notify) {
+          showToast('⚠️ Gagal menyimpan ke Supabase: pastikan tabel SQL sudah dibuat.');
+          openCloudSettingsModal();
+        }
       } finally {
         if (btn) {
           btn.disabled = false;
@@ -2101,46 +1694,45 @@
       const nsInput = document.getElementById('cloudNamespaceInput');
       if (savedNs && nsInput) nsInput.value = savedNs;
 
-      const savedCfg = localStorage.getItem('hm_custom_firebase_config');
-      const cfgInput = document.getElementById('customFirebaseConfigInput');
-      if (savedCfg && cfgInput) cfgInput.value = savedCfg;
+      const urlInput = document.getElementById('supabaseUrlInput');
+      const keyInput = document.getElementById('supabaseKeyInput');
+      if (urlInput) {
+        urlInput.value = localStorage.getItem('hm_supabase_url') || 'https://wekhkchdlwffwdbpljks.supabase.co';
+      }
+      if (keyInput) {
+        keyInput.value = localStorage.getItem('hm_supabase_key') || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indla2hrY2hkbHdmZndkYnBsamtzIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1MDQ4MzEsImV4cCI6MjExMjA4MDgzMX0.Lvpo1UHcw_72Y0N9hhkMSe0kwhP94gclCp9VG3ahlwc';
+      }
 
       openModal('cloudSettingsModal');
     }
 
-    async function applyCustomFirebaseConfig() {
-      const raw = document.getElementById('customFirebaseConfigInput').value.trim();
-      if (!raw) {
-        showToast('Silakan tempelkan objek JSON konfigurasi proyek terlebih dahulu.');
+    async function applyCustomSupabaseConfig() {
+      const url = document.getElementById('supabaseUrlInput').value.trim();
+      const key = document.getElementById('supabaseKeyInput').value.trim();
+      if (!url || !key) {
+        showToast('Silakan isi Project URL dan Anon Public Key terlebih dahulu.');
         return;
       }
-      try {
-        const parsed = JSON.parse(raw);
-        if (!parsed.apiKey || !parsed.projectId) {
-          showToast('Format JSON tidak lengkap (harus memiliki apiKey dan projectId).');
-          return;
+      localStorage.setItem('hm_supabase_url', url);
+      localStorage.setItem('hm_supabase_key', key);
+      if (typeof window.initCloudConnection === 'function') {
+        const ok = await window.initCloudConnection();
+        if (ok) {
+          showToast('✅ Koneksi Supabase berhasil diaktifkan! Sekarang klik "☁️ Simpan Perubahan ke Cloud".');
+        } else {
+          showToast('⚠️ Proyek terhubung, pastikan perintah SQL tabel sudah dijalankan di Supabase.');
         }
-        localStorage.setItem('hm_custom_firebase_config', JSON.stringify(parsed, null, 2));
-        if (typeof window.initCloudConnection === 'function') {
-          const ok = await window.initCloudConnection();
-          if (ok) {
-            showToast('✅ Koneksi Cloud berhasil diaktifkan! Sekarang klik "☁️ Simpan Perubahan ke Cloud".');
-          } else {
-            showToast('⚠️ Gagal terhubung. Pastikan Anonymous Auth & Firestore aktif di proyek Anda.');
-          }
-        }
-      } catch (e) {
-        showToast('Format JSON tidak valid. Pastikan menggunakan tanda kutip ganda (").');
       }
     }
 
-    async function clearCustomFirebaseConfig() {
-      localStorage.removeItem('hm_custom_firebase_config');
-      document.getElementById('customFirebaseConfigInput').value = '';
+    async function resetDefaultSupabaseConfig() {
+      localStorage.removeItem('hm_supabase_url');
+      localStorage.removeItem('hm_supabase_key');
       if (typeof window.initCloudConnection === 'function') {
         await window.initCloudConnection();
       }
-      showToast('Konfigurasi Cloud kustom telah dihapus.');
+      openCloudSettingsModal();
+      showToast('Kembali menggunakan konfigurasi Supabase utama proyek Anda.');
     }
 
     async function saveCloudNamespaceAndSync() {
@@ -2152,22 +1744,6 @@
       if (window._cloudAvailable) {
         closeModal('cloudSettingsModal');
       }
-    }
-
-    function openCloudSettingsModal() {
-      const savedNs = localStorage.getItem('hm_cloud_ns');
-      const nsInput = document.getElementById('cloudNamespaceInput');
-      if (savedNs && nsInput) nsInput.value = savedNs;
-      openModal('cloudSettingsModal');
-    }
-
-    async function saveCloudNamespaceAndSync() {
-      const nsInput = document.getElementById('cloudNamespaceInput');
-      if (nsInput && nsInput.value.trim()) {
-        localStorage.setItem('hm_cloud_ns', nsInput.value.trim());
-      }
-      await saveAllToCloud(true);
-      closeModal('cloudSettingsModal');
     }
 
     // --- INTEGRATED 5 IMPACT & REACH CARDS CONTROLLER ---
